@@ -1,5 +1,10 @@
 # Historique des versions
 
+## 0.3.0 (2026-12-04)
+
+- Barre d'onglets commune en haut de chaque outil.
+- Autoévaluation : rapport téléchargeable en PDF (score, résultats par section, écarts priorisés, détail des réponses), avec le nom de l'organisation.
+
 ## 0.2.0 (2026-12-04)
 
 - Nouvel outil : registre des incidents de confidentialité (`/registre/`), conforme aux huit éléments du Règlement, avec aide à l'évaluation du risque, exports JSON et CSV.

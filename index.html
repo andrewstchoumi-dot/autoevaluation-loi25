@@ -25,6 +25,21 @@ button:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
 </style>
 </head>
 <body>
+<style>
+.topnav{background:var(--ink);color:var(--bg);position:sticky;top:0;z-index:10}
+.topnav .wrap{display:flex;align-items:center;gap:20px;padding:0 max(5vw,16px);max-width:none}
+.topnav .in{max-width:1240px;margin:0 auto;width:100%;display:flex;align-items:center;gap:20px;min-height:60px}
+.brand{font:600 17px "Space Grotesk",Inter,sans-serif;color:var(--bg);text-decoration:none;white-space:nowrap;display:flex;align-items:center;gap:8px}
+.brand i{width:12px;height:12px;border-radius:3px;background:var(--hot);display:block}
+.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1}
+.tabs a,.tabs span{flex:none;display:flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;font-size:15px;font-weight:500;color:var(--bg);text-decoration:none;white-space:nowrap}
+.tabs a:hover{background:color-mix(in srgb,var(--bg) 14%,transparent)}
+.tabs a[aria-current=page]{background:var(--bg);color:var(--ink)}
+.tabs span{opacity:.6;font-size:14px}
+@media(max-width:700px){.topnav .in{flex-direction:column;align-items:stretch;gap:0;padding-top:8px}.tabs{padding-bottom:8px}}
+@media(min-width:900px){.side{top:76px!important;max-height:calc(100vh - 92px);overflow-y:auto;border-radius:16px}}
+</style>
+<nav class="topnav" aria-label="Outils de la trousse"><div class="in"><a class="brand" href="./"><i></i>Trousse conformité Loi 25</a><div class="tabs"><a href="./" aria-current="page">Autoévaluation Loi 25</a><a href="registre/">Registre des incidents</a><span>Contrôles cyber · bientôt</span><span>Réponse aux incidents · bientôt</span></div></div></nav>
 
 <style>
 header.band{padding-bottom:12px}
@@ -79,6 +94,8 @@ header p{max-width:68ch;color:var(--mute);margin:12px 0 0;font-size:17px}
 .acts button{min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:600}
 .acts button.ghost{background:transparent;color:var(--ink)}
 .msg{font-size:13px;color:var(--ok);min-height:18px;margin-top:8px}
+.org{display:block;font-size:14px;font-weight:600;margin-bottom:12px}.org span{font-weight:400;color:var(--mute)}
+.org input{display:block;width:100%;margin-top:6px;min-height:44px;padding:8px 12px;font:16px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px}
 textarea{width:100%;min-height:160px;margin-top:10px;font:13px/1.4 ui-monospace,monospace;display:none;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px}
 .confirm{display:none;margin-top:10px;font-size:14px}
 .confirm.on{display:block}
@@ -98,13 +115,14 @@ textarea{width:100%;min-height:160px;margin-top:10px;font:13px/1.4 ui-monospace,
       <div class="rows" id="rows"></div>
       <h3 style="font-size:16px;margin-bottom:8px">Vos priorités</h3>
       <ol class="pri" id="pri"><li class="sub">Elles apparaîtront ici dès votre premier écart.</li></ol>
+      <label class="org">Nom de l'organisation <span>(facultatif, pour le rapport)</span><input id="org" maxlength="80" autocomplete="organization"></label>
       <div class="acts">
-        <button id="copy">Copier le rapport</button>
+        <button id="pdf">Télécharger le rapport (PDF)</button>
         <button id="reset" class="ghost">Recommencer</button>
       </div>
       <div class="confirm" id="conf">Effacer toutes les réponses&nbsp;? <button id="yes" class="ghost" style="min-height:44px;padding:6px 12px;border-radius:8px;border:1px solid var(--hot);background:transparent">Oui, effacer</button> <button id="no" style="min-height:44px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:transparent">Annuler</button></div>
       <div class="msg" id="msg"></div>
-      <textarea id="out" readonly aria-label="Rapport à copier"></textarea>
+      <textarea id="out" readonly aria-label="Rapport en texte"></textarea>
     </div>
   </aside>
 </div></main>
@@ -117,7 +135,6 @@ footer a{color:var(--ink)}
 <footer class="band" style="padding-top:0"><div class="wrap">
   <p>Références : <a href="https://www.legisquebec.gouv.qc.ca/fr/document/lc/P-39.1">LPRPSP sur LégisQuébec</a> · <a href="https://www.cai.gouv.qc.ca/">Commission d'accès à l'information</a>. Les articles cités sont ceux de la LPRPSP, sauf mention contraire.</p>
   <p>Ce questionnaire couvre les obligations principales du secteur privé. Il ne remplace ni une analyse complète ni un conseil juridique, surtout pour un incident ou une décision à fort enjeu. Les organismes publics relèvent de la Loi sur l'accès.</p>
-  <p><strong>Autre outil de la trousse :</strong> <a href="registre/">Registre des incidents de confidentialité</a>.</p>
   <p>Projet open source · code sous licence MIT, contenu sous licence CC BY 4.0. Suggestions et corrections bienvenues sur GitHub.</p>
 </div></footer>
 
@@ -167,7 +184,56 @@ function report(){
   const un=ALL.filter(q=>!A[q.id]);if(un.length)t+=`\nQuestions sans réponse : ${un.length}\n`;
   return t+`\nOutil d'information, ne constitue pas un avis juridique.`;
 }
-$("copy").addEventListener("click",async()=>{const t=report();try{await navigator.clipboard.writeText(t);$("msg").textContent="Rapport copié. Collez-le dans un courriel ou un document.";$("out").style.display="none"}catch(e){const o=$("out");o.value=t;o.style.display="block";o.focus();o.select();$("msg").textContent="Copie automatique bloquée : sélectionnez le texte ci-dessous."}});
+let L=null;
+function lib(){if(window.jspdf)return Promise.resolve();if(L)return L;L=new Promise((ok,ko)=>{const x=document.createElement("script");x.src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js";x.onload=ok;x.onerror=()=>{L=null;ko()};document.head.append(x)});return L}
+function pdf(){
+  const {jsPDF}=window.jspdf,doc=new jsPDF({unit:"mm",format:"a4"}),M=18,W=174,B=280;
+  const C={ink:[6,34,46],hot:[255,46,126],ok:[11,122,90],mid:[163,95,0],mute:[70,98,110],line:[200,226,235],ice:[223,241,247]};
+  const col=c=>doc.setTextColor(...C[c]),fill=c=>doc.setFillColor(...C[c]);
+  const f=(sz,st)=>{doc.setFont("helvetica",st||"normal");doc.setFontSize(sz)};
+  const lvlC=p=>p<.4?"hot":p<.7?"mid":"ok";
+  let y=0;const need=h=>{if(y+h>B){doc.addPage();y=22}};
+  const para=(t,x,w,sz,st,c,lh)=>{f(sz,st);col(c);const ls=doc.splitTextToSize(String(t),w);for(const l of ls){need(lh);doc.text(l,x,y);y+=lh}};
+  const p=calc(ALL),n=ALL.filter(q=>A[q.id]).length,d=new Date();
+  const date=`${String(d.getDate()).padStart(2,"0")}/${String(d.getMonth()+1).padStart(2,"0")}/${d.getFullYear()}`;
+  const org=$("org").value.trim();
+  fill("ice");doc.rect(0,0,210,50,"F");fill("hot");doc.rect(M,14,4,22,"F");
+  f(22,"bold");col("ink");doc.text("Autoévaluation Loi 25",M+9,23);
+  f(11);col("mute");doc.text("Rapport de conformité · LPRPSP (RLRQ, c. P-39.1)",M+9,30);
+  f(10);col("ink");doc.text((org?org+"  ·  ":"")+"Rapport du "+date,M+9,36);
+  y=66;
+  if(p===null){para("Aucune réponse pour l'instant.",M,W,12,"bold","ink",6)}
+  else{const lv=level(p)[0];f(40,"bold");col(lvlC(p));doc.text(Math.round(p*100)+" %",M,y);
+    const sw=doc.getTextWidth(Math.round(p*100)+" %");f(15,"bold");col("ink");doc.text(lv,M+sw+8,y-8);
+    f(10);col("mute");doc.text(`${n} questions répondues sur ${ALL.length}`,M+sw+8,y-2);y+=12}
+  f(13,"bold");col("ink");doc.text("Résultat par section",M,y);y+=8;
+  for(const s of S){const r=calc(s.q);f(10);col("ink");doc.text(s.t,M,y);doc.text(r===null?"–":Math.round(r*100)+" %",M+W,y,{align:"right"});
+    fill("line");doc.roundedRect(M,y+2,W,2.6,1.3,1.3,"F");if(r){fill(lvlC(r));doc.roundedRect(M,y+2,Math.max(W*r,2.6),2.6,1.3,1.3,"F")}y+=11}
+  y+=4;const g=gaps();
+  need(16);f(13,"bold");col("ink");doc.text(g.length?`Écarts à corriger (${g.length}), par ordre de priorité`:"Écarts à corriger",M,y);y+=8;
+  if(!g.length)para(n?"Aucun écart relevé parmi les questions répondues.":"Répondez au questionnaire pour obtenir vos priorités.",M,W,10,"normal","mute",5);
+  g.forEach((q,i)=>{const lines=doc.splitTextToSize(q.x,W-8).length+doc.splitTextToSize("À faire : "+q.r,W-8).length;need(10+lines*4.8);
+    const y0=y-4;f(10,"bold");col("ink");doc.text(`${i+1}. ${q.sec}  ·  ${q.a}`,M+6,y);
+    const ans=O.find(o=>o[0]===A[q.id])[1];f(9,"bold");col(A[q.id]==="partiel"?"mid":"hot");doc.text(ans,M+W,y,{align:"right"});y+=5.5;
+    para(q.x,M+6,W-8,10,"normal","ink",4.8);y+=1;para("À faire : "+q.r,M+6,W-8,10,"bold","ink",4.8);
+    fill(A[q.id]==="partiel"?"mid":"hot");doc.rect(M,y0,1.4,y-y0-2,"F");y+=5});
+  const un=ALL.filter(q=>!A[q.id]);if(un.length){y+=2;para(`${un.length} question${un.length>1?"s":""} sans réponse : le score ne porte que sur les questions répondues.`,M,W,9,"italic","mute",4.6)}
+  doc.addPage();y=22;f(13,"bold");col("ink");doc.text("Détail des réponses",M,y);y+=9;
+  for(const s of S){need(14);f(11,"bold");col("ink");doc.text(s.t,M,y);y+=2;doc.setDrawColor(...C.line);doc.line(M,y,M+W,y);y+=5;
+    for(const q of s.q){const ls=doc.splitTextToSize(q.x,W-40);need(ls.length*4.5+5);f(9);col("ink");doc.text(ls,M,y);
+      const v=A[q.id],t=v?O.find(o=>o[0]===v)[1]:"Sans réponse";f(9,"bold");col(v==="oui"?"ok":v==="partiel"?"mid":v==="so"||!v?"mute":"hot");doc.text(t,M+W,y,{align:"right"});
+      f(8);col("mute");doc.text(q.a,M,y+ls.length*4.5);y+=ls.length*4.5+6}
+    y+=3}
+  const N=doc.getNumberOfPages();for(let i=1;i<=N;i++){doc.setPage(i);f(8);col("mute");doc.text("Outil d'information, ne constitue pas un avis juridique. Trousse conformité Loi 25, projet open source.",M,290);doc.text(`Page ${i} / ${N}`,M+W,290,{align:"right"})}
+  const dd=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+  doc.save(`autoevaluation-loi25-${dd}.pdf`);
+}
+$("pdf").addEventListener("click",async()=>{const b=$("pdf");b.disabled=true;b.textContent="Préparation du PDF…";
+  try{await lib();pdf();$("msg").style.color="var(--ok)";$("msg").textContent="Rapport PDF téléchargé.";$("out").style.display="none"}
+  catch(e){const o=$("out");o.value=report();o.style.display="block";$("msg").style.color="var(--hot)";$("msg").textContent="Le PDF n'a pas pu être créé ici (connexion ou navigateur). Voici le rapport en texte, à copier."}
+  finally{b.disabled=false;b.textContent="Télécharger le rapport (PDF)"}});
+try{$("org").value=localStorage.getItem("loi25-org")||""}catch(e){}
+$("org").addEventListener("input",()=>{try{localStorage.setItem("loi25-org",$("org").value)}catch(e){}});
 $("reset").addEventListener("click",()=>$("conf").classList.add("on"));
 $("no").addEventListener("click",()=>$("conf").classList.remove("on"));
 $("yes").addEventListener("click",()=>{A={};save();$("conf").classList.remove("on");$("msg").textContent="";$("out").style.display="none";render();window.scrollTo({top:0,behavior:"smooth"})});

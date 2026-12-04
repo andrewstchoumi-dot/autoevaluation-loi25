@@ -29,6 +29,21 @@ textarea{min-height:96px;resize:vertical}
 </style>
 </head>
 <body>
+<style>
+.topnav{background:var(--ink);color:var(--bg);position:sticky;top:0;z-index:10}
+.topnav .wrap{display:flex;align-items:center;gap:20px;padding:0 max(5vw,16px);max-width:none}
+.topnav .in{max-width:1240px;margin:0 auto;width:100%;display:flex;align-items:center;gap:20px;min-height:60px}
+.brand{font:600 17px "Space Grotesk",Inter,sans-serif;color:var(--bg);text-decoration:none;white-space:nowrap;display:flex;align-items:center;gap:8px}
+.brand i{width:12px;height:12px;border-radius:3px;background:var(--hot);display:block}
+.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1}
+.tabs a,.tabs span{flex:none;display:flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;font-size:15px;font-weight:500;color:var(--bg);text-decoration:none;white-space:nowrap}
+.tabs a:hover{background:color-mix(in srgb,var(--bg) 14%,transparent)}
+.tabs a[aria-current=page]{background:var(--bg);color:var(--ink)}
+.tabs span{opacity:.6;font-size:14px}
+@media(max-width:700px){.topnav .in{flex-direction:column;align-items:stretch;gap:0;padding-top:8px}.tabs{padding-bottom:8px}}
+@media(min-width:900px){.side{top:76px!important}}
+</style>
+<nav class="topnav" aria-label="Outils de la trousse"><div class="in"><a class="brand" href="../"><i></i>Trousse conformité Loi 25</a><div class="tabs"><a href="../">Autoévaluation Loi 25</a><a href="../registre/" aria-current="page">Registre des incidents</a><span>Contrôles cyber · bientôt</span><span>Réponse aux incidents · bientôt</span></div></div></nav>
 
 <style>
 header.band{padding-bottom:8px}
@@ -39,7 +54,6 @@ header p{max-width:70ch;color:var(--mute);margin:10px 0 0;font-size:17px}
 .priv b{white-space:nowrap;flex:none}
 </style>
 <header class="band"><div class="wrap">
-  <div class="crumb hide" id="crumb"><a href="../">← Autoévaluation Loi 25</a></div>
   <h1>Registre des incidents de confidentialité</h1>
   <p>Toute entreprise doit consigner chaque incident touchant des renseignements personnels, même sans risque de préjudice sérieux (LPRPSP, art. 3.8). Chaque fiche couvre les huit éléments exigés par le Règlement sur les incidents de confidentialité, et chaque incident doit être conservé cinq ans.</p>
   <div class="priv"><b>🔒 Local</b><span>Le registre est enregistré uniquement dans ce navigateur. Rien n'est envoyé. <strong>Exportez-le régulièrement</strong> : vider le navigateur l'effacerait. <span id="lastexp"></span></span></div>
@@ -220,7 +234,6 @@ let R=[];try{R=JSON.parse(localStorage.getItem(KEY)||"[]");if(!Array.isArray(R))
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(R))}catch(e){say("Enregistrement impossible dans ce navigateur : exportez vos données.",1)}};
 let cur=null,blob=null;
 function say(t,bad){const m=$("msg");m.textContent=t;m.style.color=bad?"var(--hot)":"var(--ok)";clearTimeout(say.t);say.t=setTimeout(()=>m.textContent="",6000)}
-if(/github\.io$/.test(location.hostname))$("crumb").classList.remove("hide");
 
 function missing(r){const m=[];
  if(!r.rp)m.push("1. Renseignements personnels visés");if(!r.circ)m.push("2. Circonstances");if(!r.dDeb)m.push("3. Date de l'incident");

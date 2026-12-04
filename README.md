@@ -15,7 +15,7 @@ Une vingtaine de questions sur les obligations de la *Loi sur la protection des 
 
 - un score global et un score par section ;
 - la liste des écarts, classés par priorité, avec l'action à faire pour chacun ;
-- un rapport à copier dans un courriel ou un document.
+- un rapport PDF à télécharger, au nom de l'organisation.
 
 Les réponses restent dans le navigateur de la personne. **Aucune donnée n'est collectée ni envoyée.**
 
