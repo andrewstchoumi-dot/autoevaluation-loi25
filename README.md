@@ -7,8 +7,9 @@
 | Autoévaluation Loi 25 | Mesurer sa conformité et obtenir ses priorités | `/` |
 | Registre des incidents de confidentialité | Consigner chaque incident comme l'exige l'art. 3.8, avec aide à l'évaluation du risque de préjudice sérieux | `/registre/` |
 | Contrôles cyber de base | Mesurer sa maturité en cybersécurité selon les 13 contrôles de base du Centre canadien pour la cybersécurité | `/cyber/` |
+| Réponse aux incidents | Bâtir son plan d'intervention (PDF à imprimer) et animer des exercices sur table avec compte rendu | `/reponse/` |
 
-D'autres outils suivront : plan de réponse aux incidents, évaluation des fournisseurs, EFVP guidée.
+D'autres outils suivront : évaluation des fournisseurs, EFVP guidée, politique d'usage de l'IA générative.
 
 ## Autoévaluation Loi 25
 
@@ -51,6 +52,13 @@ Les données restent dans le navigateur. **Exportez une sauvegarde régulièreme
 Une trentaine de questions fondées sur les *Contrôles de cybersécurité de base pour les petites et moyennes organisations* du Centre canadien pour la cybersécurité (v1.2), qui servent aussi de fondement à la certification CyberSécuritaire Canada. Chaque question renvoie à son contrôle (BC.1 à BC.13). Score par domaine, priorités et rapport PDF, comme pour l'autoévaluation Loi 25.
 
 Outil indépendant, non affilié au Centre canadien pour la cybersécurité. Les questions sont dans [`data/controles-cyber.json`](data/controles-cyber.json).
+
+## Réponse aux incidents
+
+Deux volets, en lien avec le contrôle de base BC.1 :
+
+- **Plan d'intervention** : un formulaire guidé (équipe, contacts externes, systèmes essentiels, sauvegardes, décisions réservées) qui produit un plan PDF à imprimer : premiers réflexes, niveaux de gravité, étapes de l'intervention, cinq fiches de scénario, obligations de la Loi 25 et journal d'incident.
+- **Exercices sur table** : trois scénarios prêts à animer (rançongiciel, fraude au président, fuite de renseignements personnels), avec notes de l'animateur, bilan, actions d'amélioration et compte rendu PDF.
 
 ## Utiliser les outils
 

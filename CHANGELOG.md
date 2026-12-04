@@ -1,5 +1,9 @@
 # Historique des versions
 
+## 0.5.0 (2026-12-04)
+
+- Nouvel outil : réponse aux incidents (`/reponse/`), avec générateur de plan d'intervention en PDF et trois exercices sur table animables, compte rendu PDF inclus.
+
 ## 0.4.0 (2026-12-04)
 
 - Nouvel outil : autoévaluation des contrôles cyber de base (`/cyber/`), 28 questions sur les 13 contrôles du Centre canadien pour la cybersécurité, avec rapport PDF.

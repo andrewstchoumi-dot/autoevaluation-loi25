@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Réponse aux incidents</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calme et directif — ce qu'on lit quand ça brûle, et ce qu'on répète quand tout va bien.
+   IDEA: le classeur rouge d'urgence : un plan à imprimer, et des fiches d'exercice qu'on tourne une à une.
+   PICTURE: l'outil lui-même — formulaire du plan avec jauge de complétude ; mode animateur plein écran pour les exercices.
+   COLOUR and TYPE: glace #dff1f7, encre #06222e, rose vif #ff2e7e ; Space Grotesk + Inter (identité de la trousse).
+   LAYOUT: deux vues par onglets internes ; formulaire + panneau collant au-delà de 900px, une colonne en dessous. */
+:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--card:light-dark(#fff,#0c3242);--ink:light-dark(#06222e,#e6f4f9);--mute:light-dark(#3d5a66,#9dbcc8);--line:light-dark(#b9dbe7,#1d4b5c);--hot:#ff2e7e;--ok:light-dark(#0b7a5a,#4fd1a5);--mid:light-dark(#a35f00,#ffb547)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;line-height:1.1;text-wrap:balance;margin:0}
+.band{padding:clamp(20px,3.5vw,48px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--ink);background:transparent;font-weight:500}
+button.pri{background:var(--ink);color:var(--bg);font-weight:600}button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+input,textarea{font-size:16px;min-height:44px;padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);width:100%}
+textarea{min-height:88px;resize:vertical}.hide{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.topnav{background:var(--ink);color:var(--bg);position:sticky;top:0;z-index:10}
+.topnav .in{max-width:1240px;margin:0 auto;width:100%;display:flex;align-items:center;gap:20px;min-height:60px;padding:0 max(5vw,16px)}
+.brand{font:600 17px "Space Grotesk",Inter,sans-serif;color:var(--bg);text-decoration:none;white-space:nowrap;display:flex;align-items:center;gap:8px}
+.brand i{width:12px;height:12px;border-radius:3px;background:var(--hot);display:block}
+.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1}
+.tabs a,.tabs span{flex:none;display:flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;font-size:15px;font-weight:500;color:var(--bg);text-decoration:none;white-space:nowrap}
+.tabs a:hover{background:color-mix(in srgb,var(--bg) 14%,transparent)}
+.tabs a[aria-current=page]{background:var(--bg);color:var(--ink)}
+@media(max-width:700px){.topnav .in{flex-direction:column;align-items:stretch;gap:0;padding-top:8px}.tabs{padding-bottom:8px}}
+</style>
+<nav class="topnav" aria-label="Outils de la trousse"><div class="in"><a class="brand" href="../"><i></i>Trousse conformité Loi 25</a><div class="tabs"><a href="../">Autoévaluation Loi 25</a><a href="../registre/">Registre des incidents</a><a href="../cyber/">Contrôles cyber de base</a><a href="./" aria-current="page">Réponse aux incidents</a></div></div></nav>
+
+<style>
+header.band{padding-bottom:6px}
+header h1{font-size:clamp(30px,4.6vw,46px)}
+header p{max-width:70ch;color:var(--mute);margin:10px 0 0;font-size:17px}
+.seg{display:inline-flex;gap:4px;margin-top:18px;padding:4px;border-radius:999px;background:var(--card);border:1px solid var(--line);flex-wrap:wrap}
+.seg a{min-height:44px;display:flex;align-items:center;padding:0 18px;border-radius:999px;text-decoration:none;color:var(--ink);font-weight:600}
+.seg a[aria-selected=true]{background:var(--ink);color:var(--bg)}
+</style>
+<header class="band"><div class="wrap">
+  <h1>Réponse aux incidents</h1>
+  <p>Préparez votre plan d'intervention en cas d'incident (contrôle de base BC.1), puis entraînez votre équipe avec des exercices sur table prêts à animer. Tout reste dans votre navigateur.</p>
+  <div class="seg" role="tablist"><a href="#plan" role="tab" id="t-plan">Plan d'intervention</a><a href="#exercices" role="tab" id="t-ex">Exercices sur table</a></div>
+</div></header>
+
+<style>
+.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;align-items:start}
+@media(min-width:900px){.grid{grid-template-columns:minmax(0,1fr) 340px}.side{position:sticky;top:76px}}
+fieldset{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:18px;margin:0 0 16px}
+legend{font:600 18px "Space Grotesk",Inter,sans-serif;padding:0 6px}
+.lead{font-size:14px;color:var(--mute);margin:0 0 12px}
+label.f{display:block;margin-bottom:12px;font-weight:500;font-size:15px}
+label.f>input,label.f>textarea{margin-top:6px;font-weight:400}
+.help{font-size:13px;color:var(--mute);font-weight:400;margin-top:4px}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+@media(max-width:640px){.g2,.g3{grid-template-columns:minmax(0,1fr)}}
+.person{padding:12px 0;border-top:1px solid var(--line)}.person:first-of-type{border-top:0;padding-top:0}
+.person b{display:block;font-size:15px;margin-bottom:6px}
+.person input{font-size:15px}
+.pub{font-size:14px;margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.pub li{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:8px 10px;border-radius:8px;background:color-mix(in srgb,var(--line) 30%,transparent)}
+.pub b{white-space:nowrap}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.panel h2{font-size:20px}
+.meter{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin:12px 0 6px}.meter i{display:block;height:100%;background:var(--ok);transition:width .4s}
+.sub{font-size:14px;color:var(--mute)}
+.todo{font-size:14px;padding-left:18px;margin:10px 0 16px}.todo li{margin-bottom:4px}
+.col{display:flex;flex-direction:column;gap:8px}
+.msg{font-size:14px;color:var(--ok);min-height:20px;margin-top:8px}
+.small{font-size:14px;min-height:40px;padding:6px 12px;border-color:var(--line)}
+.box{display:none;margin-top:10px}.box.on{display:block}.box textarea{font:13px/1.4 ui-monospace,monospace;min-height:120px}
+</style>
+<main class="band" style="padding-top:12px" id="v-plan"><div class="wrap grid">
+<form id="pf" autocomplete="off" onsubmit="return false">
+  <fieldset><legend>Organisation</legend>
+    <div class="g2">
+      <label class="f">Nom de l'organisation<input name="org"></label>
+      <label class="f">Date de la version du plan<input type="date" name="rev"></label>
+    </div>
+    <label class="f">Où est rangée la copie papier du plan&nbsp;?<input name="copie" placeholder="Ex. : classeur rouge, bureau de la direction, et chez le suppléant"><div class="help">Le plan doit rester accessible même si les ordinateurs sont hors service.</div></label>
+  </fieldset>
+
+  <fieldset><legend>Équipe d'intervention</legend>
+    <p class="lead">Dans une petite entreprise, une même personne peut tenir plusieurs rôles. L'important est que chacun sache qui décide.</p>
+    <div id="team"></div>
+  </fieldset>
+
+  <fieldset><legend>Contacts externes</legend>
+    <p class="lead">Notez-les maintenant : pendant un incident, le courriel et les dossiers partagés peuvent être inaccessibles.</p>
+    <div id="ext"></div>
+    <h3 style="font-size:16px;margin:14px 0 8px">Ressources publiques (ajoutées automatiquement au plan)</h3>
+    <ul class="pub">
+      <li><span>Urgence (menace pour la vie, crime en cours)</span><b>911</b></li>
+      <li><span>Centre canadien pour la cybersécurité</span><b>1-833-292-3788 · contact@cyber.gc.ca</b></li>
+      <li><span>Centre antifraude du Canada</span><b>1-888-495-8501</b></li>
+      <li><span>Commission d'accès à l'information (déclaration d'incident de confidentialité)</span><b>cai.gouv.qc.ca</b></li>
+    </ul>
+  </fieldset>
+
+  <fieldset><legend>Systèmes, données et sauvegardes</legend>
+    <label class="f">Systèmes essentiels, par ordre de priorité de rétablissement<textarea name="sys" placeholder="Ex. : 1. Courriel (Microsoft 365) 2. Logiciel comptable 3. Serveur de fichiers 4. Site Web transactionnel"></textarea></label>
+    <label class="f">Renseignements personnels ou sensibles détenus, et où<textarea name="data" placeholder="Ex. : dossiers clients (CRM infonuagique), paie et NAS des employés (logiciel de paie), cartes de paiement (terminal)"></textarea></label>
+    <div class="g3">
+      <label class="f">Où sont les sauvegardes&nbsp;?<input name="bkWhere" placeholder="Ex. : nuage + disque hors ligne"></label>
+      <label class="f">Fréquence<input name="bkFreq" placeholder="Ex. : chaque nuit"></label>
+      <label class="f">Dernier test de restauration<input type="date" name="bkTest"></label>
+    </div>
+    <label class="f">Décisions réservées et qui peut les prendre<textarea name="auth" placeholder="Ex. : couper Internet ou arrêter un système : responsable de l'intervention ou suppléant. Communication publique : direction seulement. Aucun paiement de rançon sans la direction, l'assureur et un avis juridique."></textarea></label>
+  </fieldset>
+</form>
+
+<aside class="side"><div class="panel" aria-live="polite">
+  <h2>Votre plan</h2>
+  <div class="meter"><i id="pm" style="width:0"></i></div>
+  <div class="sub" id="pc"></div>
+  <ol class="todo" id="ptodo"></ol>
+  <div class="col">
+    <button class="pri" id="ppdf">Télécharger le plan (PDF)</button>
+    <button class="small" id="pexp">Exporter une sauvegarde</button>
+    <button class="small" id="pimp">Importer une sauvegarde</button>
+    <input type="file" id="pfile" accept=".json,application/json" class="hide">
+  </div>
+  <div class="box" id="pbox"><p class="sub">Sauvegarde du plan (texte JSON) :</p><textarea id="pboxt" readonly aria-label="Sauvegarde"></textarea></div>
+  <div class="msg" id="pmsg"></div>
+  <p class="sub" style="margin-top:12px">Le PDF contient vos contacts, les premiers réflexes, les niveaux de gravité, cinq fiches de scénario, vos obligations selon la Loi 25 et un journal d'incident à imprimer.</p>
+</div></aside>
+</div></main>
+
+<style>
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:900px){.cards{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.card h3{font-size:21px}.card p{margin:0;color:var(--mute);font-size:15px}
+.meta{display:flex;gap:8px;flex-wrap:wrap}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 10px;border-radius:999px;border:1px solid currentColor;white-space:nowrap;color:var(--mute)}
+.tag.hot{color:var(--hot)}.tag.ok{color:var(--ok)}
+.card button{margin-top:auto;align-self:flex-start}
+.howto{margin-top:20px;font-size:15px;max-width:80ch}.howto li{margin-bottom:6px}
+.stage{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.stage-h{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 20px;border-bottom:1px solid var(--line)}
+.stage-h h2{font-size:20px}
+.dots{display:flex;gap:6px;flex-wrap:wrap}
+.dots button{min-height:36px;min-width:36px;padding:0 10px;border-radius:999px;border:1px solid var(--line);font-size:14px}
+.dots button[aria-current=step]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.dots button.done{border-color:var(--ok)}
+.inject{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:0}
+@media(max-width:800px){.inject{grid-template-columns:minmax(0,1fr)}}
+.sit{padding:clamp(20px,3vw,36px);background:var(--ink);color:var(--bg)}
+.sit .when{font:600 14px Inter,sans-serif;color:var(--hot);margin-bottom:10px}
+.sit p{font-size:clamp(18px,2vw,22px);line-height:1.5;margin:0}
+.qs{padding:clamp(20px,3vw,32px)}
+.qs h3{font-size:17px;margin-bottom:8px}
+.qs ol{margin:0 0 16px;padding-left:20px}.qs li{margin-bottom:6px}
+.nav2{display:flex;justify-content:space-between;gap:8px;padding:14px 20px;border-top:1px solid var(--line);flex-wrap:wrap}
+.act{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) 150px 44px;gap:8px;margin-bottom:8px}
+@media(max-width:640px){.act{grid-template-columns:minmax(0,1fr)}}
+.act button{padding:0;border-color:var(--line)}
+</style>
+<main class="band hide" style="padding-top:12px" id="v-ex"><div class="wrap">
+  <div id="ex-list">
+    <div class="cards" id="cards"></div>
+    <ol class="howto">
+      <li><b>Réunissez</b> 3 à 8 personnes : direction, TI (ou fournisseur), finances, communications, responsable de la protection des renseignements personnels.</li>
+      <li><b>Projetez cette page</b> et lisez chaque situation à voix haute. Les participants répondent avec ce qu'ils savent aujourd'hui, sans chercher la « bonne » réponse.</li>
+      <li><b>Notez</b> les décisions, les hésitations et les trous du plan. Terminez par le bilan et téléchargez le compte rendu.</li>
+    </ol>
+  </div>
+  <div id="ex-run" class="hide"></div>
+</div></main>
+
+<style>footer{font-size:14px;color:var(--mute)}footer p{max-width:78ch;margin:0 0 8px}footer a{color:var(--ink)}</style>
+<footer class="band" style="padding-top:0"><div class="wrap">
+  <p>Références : <a href="https://cyber.gc.ca/fr/orientation/controles-de-cybersecurite-de-base-pour-les-petites-et-moyennes-organisations">Contrôles de cybersécurité de base, BC.1</a> (Centre canadien pour la cybersécurité) · <a href="https://www.legisquebec.gouv.qc.ca/fr/document/lc/P-39.1">LPRPSP, art. 3.5 à 3.8</a>. Outil indépendant, non affilié au gouvernement.</p>
+  <p>Outil d'information, pas un avis juridique. Projet open source : code MIT, contenu CC BY 4.0.</p>
+</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pad=n=>String(n).padStart(2,"0");
+const today=()=>{const d=new Date();return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`};
+const fmt=s=>{if(!s)return "";const [y,m,d]=s.split("-");return `${d}/${m}/${y}`};
+const get=(k,def)=>{try{return JSON.parse(localStorage.getItem(k))??def}catch(e){return def}};
+const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+
+/* ---------- Plan ---------- */
+const ROLES=["Responsable de l'intervention (décide)","Suppléant","Responsable TI ou fournisseur TI","Responsable de la protection des renseignements personnels","Communications et relations avec la clientèle"];
+const EXT=[["ti","Fournisseur TI ou infogérance","No de contrat, heures de service"],["assur","Assureur cyber","Ligne d'urgence et numéro de police"],["ir","Firme de réponse aux incidents","Si différente du fournisseur TI ou imposée par l'assureur"],["jur","Conseiller juridique",""],["banque","Banque (service de la fraude)","Pour bloquer ou rappeler un virement"],["police","Police locale (ligne non urgente)",""]];
+let P=get("reponse-plan",{});
+if(!P.rev)P.rev=today();P.team=P.team||ROLES.map(()=>({}));P.ext=P.ext||{};
+$("team").innerHTML=ROLES.map((r,i)=>`<div class="person"><b>${r}</b><div class="g3"><input data-t="${i}" data-k="nom" placeholder="Nom" aria-label="${r} : nom"><input data-t="${i}" data-k="tel" placeholder="Téléphone (cellulaire)" inputmode="tel" aria-label="${r} : téléphone"><input data-t="${i}" data-k="mail" placeholder="Courriel personnel de secours" aria-label="${r} : courriel"></div></div>`).join("");
+$("ext").innerHTML=EXT.map(e=>`<div class="person"><b>${e[1]}</b><div class="g3"><input data-e="${e[0]}" data-k="nom" placeholder="Nom" aria-label="${e[1]} : nom"><input data-e="${e[0]}" data-k="tel" placeholder="Téléphone" inputmode="tel" aria-label="${e[1]} : téléphone"><input data-e="${e[0]}" data-k="note" placeholder="${e[2]||"Note"}" aria-label="${e[1]} : note"></div></div>`).join("");
+const PF=$("pf");
+function fillPlan(){for(const el of PF.querySelectorAll("[name]"))el.value=P[el.name]||"";
+  for(const el of PF.querySelectorAll("[data-t]"))el.value=(P.team[el.dataset.t]||{})[el.dataset.k]||"";
+  for(const el of PF.querySelectorAll("[data-e]"))el.value=(P.ext[el.dataset.e]||{})[el.dataset.k]||""}
+PF.addEventListener("input",e=>{const el=e.target;
+  if(el.name)P[el.name]=el.value;else if(el.dataset.t){(P.team[el.dataset.t]=P.team[el.dataset.t]||{})[el.dataset.k]=el.value}else if(el.dataset.e){(P.ext[el.dataset.e]=P.ext[el.dataset.e]||{})[el.dataset.k]=el.value}
+  put("reponse-plan",P);meter()});
+function checks(){const t=P.team,x=P.ext;return[
+ [!!P.org,"Nom de l'organisation"],[!!(t[0]?.nom&&t[0]?.tel),"Responsable de l'intervention (nom et téléphone)"],[!!(t[1]?.nom&&t[1]?.tel),"Suppléant (nom et téléphone)"],
+ [!!(t[2]?.nom&&t[2]?.tel),"Responsable TI ou fournisseur TI"],[!!t[3]?.nom,"Responsable de la protection des renseignements personnels"],
+ [!!(x.ti?.tel),"Téléphone du fournisseur TI"],[!!(x.assur?.nom||x.assur?.note),"Assureur cyber (ou mention « aucun »)"],[!!(x.banque?.tel),"Ligne de fraude de la banque"],
+ [!!P.copie,"Emplacement de la copie papier"],[!!P.sys,"Systèmes essentiels"],[!!P.data,"Renseignements sensibles détenus"],[!!P.bkWhere,"Emplacement des sauvegardes"],[!!P.bkTest,"Date du dernier test de restauration"],[!!P.auth,"Décisions réservées"]]}
+function meter(){const c=checks(),ok=c.filter(x=>x[0]).length;$("pm").style.width=(ok/c.length*100)+"%";
+  $("pc").textContent=`${ok} éléments essentiels remplis sur ${c.length}`;
+  const m=c.filter(x=>!x[0]);$("ptodo").innerHTML=m.length?m.slice(0,6).map(x=>`<li>${esc(x[1])}</li>`).join("")+(m.length>6?`<li>et ${m.length-6} autre${m.length-6>1?"s":""}</li>`:""):"<li style=\"list-style:none;margin-left:-18px;color:var(--ok)\">Plan complet. Imprimez-le et révisez-le chaque année.</li>"}
+fillPlan();meter();
+function pmsg(t,bad){$("pmsg").textContent=t;$("pmsg").style.color=bad?"var(--hot)":"var(--ok)"}
+function dl(name,text,type){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.append(a);a.click();a.remove()}
+$("pexp").onclick=()=>{const t=JSON.stringify({outil:"plan-intervention",version:1,plan:P},null,2);$("pboxt").value=t;$("pbox").classList.add("on");try{dl(`plan-intervention-${today()}.json`,t,"application/json");pmsg("Sauvegarde téléchargée. Le texte est aussi affiché ci-dessus.")}catch(e){pmsg("Copiez le texte ci-dessus pour le conserver.")}};
+$("pimp").onclick=()=>$("pfile").click();
+$("pfile").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!d.plan||typeof d.plan!=="object")throw 0;P={...d.plan};P.team=P.team||ROLES.map(()=>({}));P.ext=P.ext||{};put("reponse-plan",P);fillPlan();meter();pmsg("Plan importé.")}catch(err){pmsg("Fichier non reconnu.",1)}};r.readAsText(f);e.target.value=""};
+
+/* ---------- PDF commun ---------- */
+let L=null;
+function lib(){if(window.jspdf)return Promise.resolve();if(L)return L;L=new Promise((ok,ko)=>{const x=document.createElement("script");x.src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js";x.onload=ok;x.onerror=()=>{L=null;ko()};document.head.append(x)});return L}
+function mk(){const {jsPDF}=window.jspdf,doc=new jsPDF({unit:"mm",format:"a4"}),M=18,W=174,B=278;
+  const C={ink:[6,34,46],hot:[255,46,126],ok:[11,122,90],mute:[70,98,110],line:[200,226,235],ice:[223,241,247],white:[255,255,255]};
+  const o={doc,M,W,y:22,C};
+  o.col=c=>doc.setTextColor(...C[c]);o.fill=c=>doc.setFillColor(...C[c]);o.f=(s,st)=>{doc.setFont("helvetica",st||"normal");doc.setFontSize(s)};
+  o.need=h=>{if(o.y+h>B){doc.addPage();o.y=22}};
+  o.p=(t,opt={})=>{const x=opt.x??M,w=opt.w??W,lh=opt.lh??4.9;o.f(opt.sz??10,opt.st);o.col(opt.c??"ink");for(const l of doc.splitTextToSize(String(t),w)){o.need(lh);doc.text(l,x,o.y);o.y+=lh}};
+  o.h=(t,n)=>{o.need(18);o.y+=4;o.f(14,"bold");o.col("ink");doc.text((n?n+". ":"")+t,M,o.y);o.fill("hot");doc.rect(M,o.y+2,14,1,"F");o.y+=9};
+  o.h3=t=>{o.need(12);o.f(11,"bold");o.col("ink");doc.text(t,M,o.y);o.y+=5.5};
+  o.li=(t,mark)=>{const ls=doc.splitTextToSize(String(t),W-7);o.need(ls.length*4.9);o.f(10,"bold");o.col("hot");doc.text(mark||"•",M+1,o.y);o.f(10);o.col("ink");doc.text(ls,M+7,o.y);o.y+=ls.length*4.9+1.2};
+  o.head=(title,sub,line)=>{o.fill("ice");doc.rect(0,0,210,46,"F");o.fill("hot");doc.rect(M,13,4,22,"F");o.f(21,"bold");o.col("ink");doc.text(title,M+9,22);o.f(11);o.col("mute");doc.text(sub,M+9,29);o.f(10);o.col("ink");doc.text(line,M+9,35);o.y=60};
+  o.foot=t=>{const N=doc.getNumberOfPages();for(let i=1;i<=N;i++){doc.setPage(i);o.f(8);o.col("mute");doc.text(t,M,289);doc.text(`Page ${i} / ${N}`,M+W,289,{align:"right"})}};
+  o.row=(a,b,c)=>{const wa=62,wb=56;const la=doc.splitTextToSize(a||"",wa-3),lb=doc.splitTextToSize(b||"—",wb-3),lc=doc.splitTextToSize(c||"",W-wa-wb-3);const h=Math.max(la.length,lb.length,lc.length)*4.6+3;o.need(h);
+    o.f(9.5,"bold");o.col("ink");doc.text(la,M,o.y);o.f(9.5);doc.text(lb,M+wa,o.y);o.col("mute");doc.text(lc,M+wa+wb,o.y);doc.setDrawColor(...C.line);doc.line(M,o.y+h-3.6,M+W,o.y+h-3.6);o.y+=h};
+  return o}
+
+const PLAYS=[
+ ["Rançongiciel (fichiers chiffrés, note de rançon)",["Isolez immédiatement les appareils touchés du réseau (câble et Wi-Fi). Ne les éteignez pas : des preuves seraient perdues.","Avisez le responsable de l'intervention, puis le fournisseur TI et l'assureur cyber, avant toute autre démarche.","Ne contactez pas l'attaquant et ne payez rien sans l'accord de la direction, de l'assureur et d'un conseiller juridique.","Protégez les sauvegardes : déconnectez les copies encore intactes.","Vérifiez si des renseignements personnels ont pu être copiés : si oui, appliquez la section Loi 25.","Signalez l'incident au Centre canadien pour la cybersécurité et à la police."]],
+ ["Fraude par courriel ou faux virement",["Appelez immédiatement la banque pour bloquer ou rappeler le virement : chaque heure compte.","Ne répondez pas au courriel frauduleux ; conservez-le avec ses en-têtes.","Vérifiez toute demande de paiement par téléphone, à un numéro déjà connu, jamais celui du courriel.","Signalez la fraude à la police et au Centre antifraude du Canada.","Vérifiez si une boîte courriel interne a été compromise (voir fiche suivante)."]],
+ ["Compte de courriel ou infonuagique compromis",["Changez le mot de passe, révoquez toutes les sessions ouvertes et activez l'authentification multifacteur.","Supprimez les règles de transfert ou de redirection ajoutées par l'attaquant.","Consultez les journaux de connexion pour connaître la durée et l'étendue de l'accès.","Prévenez les contacts qui pourraient recevoir de faux courriels ou de fausses factures.","Évaluez si des renseignements personnels ont été consultés ou copiés : section Loi 25."]],
+ ["Perte ou vol d'un appareil",["Signalez la perte au responsable et au fournisseur TI sans délai.","Verrouillez ou effacez l'appareil à distance si possible ; changez les mots de passe des comptes utilisés sur l'appareil.","Déterminez si l'appareil était chiffré et quelles données il contenait.","En cas de vol, portez plainte à la police et notez le numéro de dossier.","Appareil non chiffré contenant des renseignements personnels : appliquez la section Loi 25."]],
+ ["Erreur d'envoi ou fuite de renseignements personnels",["Tentez de rappeler le message et demandez par écrit aux destinataires de supprimer l'information et de le confirmer.","Notez qui a reçu quoi, quand, et les confirmations de suppression.","Avisez le responsable de la protection des renseignements personnels.","Évaluez le risque de préjudice sérieux et inscrivez l'incident au registre (section Loi 25).","Corrigez la cause : vérification des destinataires, pièces jointes chiffrées, formation."]]];
+async function planPdf(){const o=mk(),{doc,M,W}=o,t=P.team,x=P.ext,next=P.rev?`${+P.rev.slice(0,4)+1}${P.rev.slice(4)}`:"";
+  o.head("Plan d'intervention en cas d'incident",P.org||"Organisation",`Version du ${fmt(P.rev)||"—"}  ·  Prochaine révision : ${fmt(next)||"—"}`);
+  o.fill("ink");doc.roundedRect(M,o.y-6,W,22,2,2,"F");o.f(11,"bold");o.col("white");doc.text("En cas d'incident, appelez d'abord :",M+5,o.y);
+  o.f(13,"bold");doc.text(`${t[0]?.nom||"Responsable de l'intervention"}  ${t[0]?.tel||""}`,M+5,o.y+7);o.f(9);doc.text(`Suppléant : ${t[1]?.nom||"—"} ${t[1]?.tel||""}   ·   Urgence vitale : 911`,M+5,o.y+12.5);o.y+=24;
+  if(P.copie)o.p("Copie papier : "+P.copie,{sz:9,c:"mute"});
+  o.h("Premiers réflexes (la première heure)",1);
+  ["Gardez votre calme et notez tout : heure, constats, actions, personnes impliquées (journal en dernière page).","Isolez l'appareil touché du réseau (câble, Wi-Fi), sans l'éteindre ni rien effacer.","Avisez le responsable de l'intervention. Personne n'agit seul ni ne communique à l'externe sans son accord.","Appelez le fournisseur TI. Vérifiez votre police d'assurance : avisez l'assureur avant de mandater une firme si elle l'exige.","Préservez les preuves : courriels suspects, captures d'écran, journaux. Ne contactez pas l'attaquant.","Évaluez si des renseignements personnels sont touchés : si oui, appliquez la section Loi 25.","Classez la gravité (section 4) et mobilisez l'équipe en conséquence."].forEach((s,i)=>o.li(s,String(i+1)));
+  o.h("Équipe d'intervention",2);ROLES.forEach((r,i)=>o.row(r,[t[i]?.nom,t[i]?.tel].filter(Boolean).join("  ·  "),t[i]?.mail));
+  o.h("Contacts externes",3);EXT.forEach(e=>o.row(e[1],[x[e[0]]?.nom,x[e[0]]?.tel].filter(Boolean).join("  ·  "),x[e[0]]?.note));
+  o.y+=2;o.h3("Ressources publiques");
+  [["Urgence (menace pour la vie, crime en cours)","911",""],["Centre canadien pour la cybersécurité","1-833-292-3788","contact@cyber.gc.ca"],["Centre antifraude du Canada","1-888-495-8501","Fraude et cybercrime"],["Commission d'accès à l'information","cai.gouv.qc.ca","Déclaration d'incident de confidentialité"]].forEach(r=>o.row(...r));
+  o.h("Niveaux de gravité",4);
+  [["Mineur","Un seul poste ou compte touché, aucune donnée sensible, activités normales. Le responsable TI traite et consigne."],["Majeur","Plusieurs postes, un système important ou des renseignements personnels touchés. Mobilisez l'équipe d'intervention, avisez l'assureur."],["Critique","Activités arrêtées, rançongiciel, fraude financière ou fuite importante. Toute l'équipe, direction, assureur, fournisseur TI, conseiller juridique ; envisagez la police et le Centre pour la cybersécurité."]].forEach(g=>{o.need(14);o.f(10,"bold");o.col(g[0]==="Mineur"?"ok":"hot");doc.text(g[0],M,o.y);const y0=o.y;o.p(g[1],{x:M+24,w:W-24});o.y=Math.max(o.y,y0+5)+1.5});
+  o.h("Étapes de l'intervention",5);
+  [["Détecter et signaler","Tout employé signale un comportement anormal sans délai et sans crainte de reproche."],["Contenir","Isoler les appareils, bloquer les comptes, couper les accès à distance si nécessaire."],["Éradiquer","Supprimer la cause : logiciel malveillant, comptes créés par l'attaquant, failles exploitées."],["Rétablir","Restaurer depuis des sauvegardes saines selon l'ordre de priorité des systèmes, puis surveiller."],["Tirer des leçons","Dans les deux semaines : ce qui a fonctionné, ce qui a manqué, mise à jour de ce plan."]].forEach(s=>{o.need(12);o.f(10,"bold");o.col("ink");doc.text(s[0],M,o.y);const y0=o.y;o.p(s[1],{x:M+40,w:W-40});o.y=Math.max(o.y,y0+5)+1.5});
+  o.h("Fiches par scénario",6);PLAYS.forEach(p=>{o.need(20);o.h3(p[0]);p[1].forEach(s=>o.li(s));o.y+=2});
+  o.h("Obligations selon la Loi 25 (incident de confidentialité)",7);
+  ["Incident de confidentialité : accès, utilisation ou communication non autorisés, perte ou toute autre atteinte à la protection d'un renseignement personnel.","Prenez des mesures raisonnables pour diminuer les risques de préjudice et éviter que l'incident se reproduise (art. 3.5).","Évaluez le risque de préjudice sérieux selon la sensibilité des renseignements, les conséquences appréhendées et la probabilité d'une utilisation préjudiciable, en consultant le responsable de la protection des renseignements personnels (art. 3.7).","Si le risque est sérieux : avisez avec diligence la Commission d'accès à l'information et les personnes concernées (art. 3.5).","Dans tous les cas, inscrivez l'incident au registre des incidents de confidentialité et conservez-le au moins cinq ans (art. 3.8).","Si l'entreprise relève aussi de lois d'autres juridictions (activités hors Québec), d'autres obligations de déclaration peuvent s'appliquer : vérifiez avec votre conseiller juridique."].forEach(s=>o.li(s));
+  o.h("Systèmes, données et décisions",8);
+  [["Systèmes essentiels (ordre de rétablissement)",P.sys],["Renseignements sensibles détenus",P.data],["Sauvegardes",[P.bkWhere,P.bkFreq&&("fréquence : "+P.bkFreq),P.bkTest&&("dernier test de restauration : "+fmt(P.bkTest))].filter(Boolean).join(" · ")],["Décisions réservées",P.auth]].forEach(r=>{o.h3(r[0]);o.p(r[1]||"À compléter.",{c:r[1]?"ink":"mute"});o.y+=3});
+  doc.addPage();o.y=22;o.h("Journal d'incident (à imprimer)",9);
+  o.f(10);o.col("ink");doc.text("Date : ____________   Incident : ____________________________________   Gravité : __________",M,o.y);o.y+=9;
+  o.fill("ice");doc.rect(M,o.y-5,W,8,"F");o.f(9,"bold");doc.text("Heure",M+2,o.y);doc.text("Constat ou action",M+24,o.y);doc.text("Par",M+W-28,o.y);o.y+=3;
+  doc.setDrawColor(...o.C.line);const ys=o.y-5;while(o.y<272){o.y+=9;doc.line(M,o.y,M+W,o.y)}doc.line(M+21,ys,M+21,o.y);doc.line(M+W-31,ys,M+W-31,o.y);
+  o.foot("Outil indépendant de la Trousse conformité Loi 25 · ne constitue pas un avis juridique · à réviser chaque année");
+  doc.save(`plan-intervention-${today()}.pdf`)}
+$("ppdf").onclick=async()=>{const b=$("ppdf");b.disabled=true;b.textContent="Préparation du PDF…";try{await lib();await planPdf();pmsg("Plan PDF téléchargé. Imprimez-le et rangez la copie papier.")}catch(e){console.error(e);pmsg("Le PDF n'a pas pu être créé (connexion ou navigateur).",1)}finally{b.disabled=false;b.textContent="Télécharger le plan (PDF)"}};
+
+/* ---------- Exercices ---------- */
+const SC=[
+ {id:"ranc",t:"Rançongiciel un lundi matin",d:"60 à 90 min",lvl:"Critique",obj:"Tester la mobilisation de l'équipe, l'accès au plan hors ligne, les sauvegardes, la décision face à la rançon et les obligations de la Loi 25.",inj:[
+  ["Lundi, 7 h 45","Une employée de la comptabilité appelle : ses fichiers portent une extension inconnue et une note de rançon s'affiche à l'écran. Deux collègues constatent la même chose.",["Qui est avisé en premier, et comment ?","Que fait-on des postes touchés : on les éteint, on les débranche, on attend ?","Qui a l'autorité de couper le réseau ou Internet ?"]],
+  ["Lundi, 8 h 30","Le serveur de fichiers est chiffré. La facturation est arrêtée. La note exige l'équivalent de 85 000 $ en cryptomonnaie d'ici 72 heures.",["Qui appelle-t-on : fournisseur TI, assureur, police ? Dans quel ordre ?","Où est le plan d'intervention ? Les coordonnées sont-elles accessibles sans le réseau ?","Comment l'équipe communique-t-elle si le courriel est hors service ?"]],
+  ["Lundi, 10 h","Le fournisseur TI confirme que la sauvegarde en ligne est elle aussi chiffrée. La dernière copie hors ligne date de trois semaines.",["Que perd-on concrètement ? Combien de temps pour rétablir les systèmes essentiels ?","Payer la rançon : qui décide, sur quelles bases ? Que dit l'assureur ?","Comment fonctionne-t-on en mode dégradé d'ici là ?"]],
+  ["Lundi, 13 h","L'attaquant envoie un échantillon de dossiers clients et menace de tout publier s'il n'est pas payé.",["Est-ce un incident de confidentialité au sens de la Loi 25 ?","Le risque de préjudice est-il sérieux ? Qui évalue, avec qui ?","Faut-il aviser la CAI et les clients ? Qui inscrit l'incident au registre ?"]],
+  ["Mardi, 9 h","Un journaliste local appelle. Des clients posent des questions sur les réseaux sociaux.",["Qui parle au nom de l'entreprise ? Quel est le message clé ?","Que dit-on aux employés, et que leur demande-t-on de ne pas dire ?","Quand et comment informer les clients touchés ?"]]]},
+ {id:"bec",t:"Fraude au président et faux virement",d:"45 à 60 min",lvl:"Majeur",obj:"Tester la validation des paiements, la réaction de la banque, la gestion d'un compte courriel compromis et l'information des clients.",inj:[
+  ["Jeudi, 16 h","La comptable reçoit un courriel du « président », en voyage : il demande un virement urgent et confidentiel de 48 500 $ pour conclure une acquisition avant 17 h.",["Quelle est notre procédure de validation des paiements inhabituels ?","Que doit faire la comptable, concrètement ?","Qui peut-elle joindre si le président ne répond pas ?"]],
+  ["Variante : 18 h","Le virement a été envoyé il y a deux heures. Le vrai président, joint par téléphone, n'a jamais rien demandé.",["Qui appelle la banque, et a-t-on le bon numéro sous la main ?","Faut-il porter plainte ? Signaler au Centre antifraude du Canada ?","Qui avise l'assureur ?"]],
+  ["Vendredi, 10 h","L'analyse montre que la boîte courriel d'un employé est compromise depuis trois semaines. Une règle transfère en secret ses courriels vers une adresse externe.",["Comment contenir : mot de passe, sessions, authentification multifacteur, règles de transfert ?","Quels autres comptes ou clients pourraient être touchés ?","Pourquoi personne ne l'a-t-il remarqué ?"]],
+  ["Vendredi, 14 h","La boîte contenait des factures, des coordonnées bancaires et des échanges avec une quarantaine de clients.",["Est-ce un incident de confidentialité ? Le risque de préjudice est-il sérieux ?","Faut-il prévenir les clients qu'ils pourraient recevoir de fausses factures ?","Que consigne-t-on au registre ?"]],
+  ["Bilan","L'argent n'a été récupéré qu'en partie.",["Quelles mesures pour que cela ne se reproduise pas : double validation, rappel à un numéro connu, MFA, formation ?","Qui est responsable de chacune, et pour quand ?"]]]},
+ {id:"fuite",t:"Fichier de paie envoyé par erreur",d:"45 min",lvl:"Majeur",obj:"Tester la réaction à une fuite de renseignements personnels, l'évaluation du risque selon l'art. 3.7, les avis et la communication interne.",inj:[
+  ["Mardi, 10 h","Un employé des RH envoie par erreur le fichier de paie (noms, NAS, salaires, coordonnées bancaires de 42 employés) à une liste de diffusion externe de 300 contacts.",["Quelles sont les premières actions ? Le rappel du message est-il possible ?","Qui avise-t-on, et dans quel ordre ?","Que doit faire, et ne pas faire, l'employé qui a commis l'erreur ?"]],
+  ["Mardi, 11 h","Deux destinataires répondent l'avoir reçu ; l'un l'a déjà transféré à un collègue. Les autres ne répondent pas.",["Comment demander la suppression et la documenter ?","Évaluez le risque : sensibilité, conséquences, probabilité d'utilisation préjudiciable (art. 3.7).","Qui prend la décision finale ?"]],
+  ["Mardi, 14 h","La décision est prise : le risque de préjudice est sérieux.",["Qui rédige l'avis à la CAI et l'avis aux employés ? Que contiennent-ils ?","Quand les envoie-t-on ? Que veut dire « avec diligence » pour nous ?","Quelles mesures offre-t-on aux employés : surveillance du crédit, accompagnement ?"]],
+  ["Mercredi","Les employés sont inquiets et demandent des comptes à la direction.",["Comment communique-t-on à l'interne ?","Que consigne-t-on au registre des incidents ?","Quelles mesures pour éviter la récurrence : vérification des destinataires, pièces jointes chiffrées, prévention des fuites ?"]]]}];
+let X=get("reponse-ex",{});let cur=null,step=0;
+const st=id=>X[id]=X[id]||{notes:[],forts:"",ameliorer:"",acts:[],part:"",date:today()};
+function cards(){$("cards").innerHTML=SC.map(s=>{const x=X[s.id],started=x&&(x.notes.some(Boolean)||x.forts||x.acts.length);return `<div class="card"><div class="meta"><span class="tag">${s.d}</span><span class="tag hot">${s.lvl}</span>${started?'<span class="tag ok">Commencé</span>':""}</div><h3>${s.t}</h3><p>${s.obj}</p><p>${s.inj.length} situations + bilan</p><button class="pri" data-run="${s.id}">${started?"Reprendre":"Animer l'exercice"}</button></div>`}).join("")}
+$("cards").addEventListener("click",e=>{const b=e.target.closest("[data-run]");if(b)run(b.dataset.run,0)});
+function run(id,s){cur=SC.find(x=>x.id===id);step=s;st(id);$("ex-list").classList.add("hide");$("ex-run").classList.remove("hide");draw();window.scrollTo({top:0})}
+function draw(){const s=cur,x=st(s.id),n=s.inj.length,fin=step===n;
+  const dots=s.inj.map((_,i)=>`<button data-step="${i}" ${i===step?'aria-current="step"':""} class="${x.notes[i]?"done":""}" aria-label="Situation ${i+1}">${i+1}</button>`).join("")+`<button data-step="${n}" ${fin?'aria-current="step"':""} class="${x.forts?"done":""}">Bilan</button>`;
+  let body;
+  if(!fin){const [w,t,q]=s.inj[step];body=`<div class="inject"><div class="sit"><div class="when">Situation ${step+1} sur ${n} · ${esc(w)}</div><p>${esc(t)}</p></div><div class="qs"><h3>Questions à discuter</h3><ol>${q.map(z=>`<li>${esc(z)}</li>`).join("")}</ol><label class="f">Notes de l'animateur : décisions, hésitations, trous du plan<textarea data-note="${step}" style="min-height:140px">${esc(x.notes[step]||"")}</textarea></label></div></div>`}
+  else body=`<div class="qs"><h3 style="font-size:20px;margin-bottom:12px">Bilan de l'exercice</h3><div class="g2"><label class="f">Date de l'exercice<input type="date" data-b="date" value="${esc(x.date)}"></label><label class="f">Participants<input data-b="part" value="${esc(x.part)}" placeholder="Noms ou rôles"></label></div>
+   <label class="f">Ce qui a bien fonctionné<textarea data-b="forts">${esc(x.forts)}</textarea></label><label class="f">Ce qui a manqué ou doit être clarifié<textarea data-b="ameliorer">${esc(x.ameliorer)}</textarea></label>
+   <h3 style="margin:8px 0">Actions d'amélioration</h3><div id="acts">${x.acts.map((a,i)=>`<div class="act"><input data-a="${i}" data-k="a" value="${esc(a.a)}" placeholder="Action" aria-label="Action"><input data-a="${i}" data-k="r" value="${esc(a.r)}" placeholder="Responsable" aria-label="Responsable"><input type="date" data-a="${i}" data-k="d" value="${esc(a.d)}" aria-label="Échéance"><button data-del="${i}" aria-label="Retirer cette action">✕</button></div>`).join("")}</div>
+   <button class="small" id="add">+ Ajouter une action</button>
+   <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:18px"><button class="pri" id="xpdf">Télécharger le compte rendu (PDF)</button><button id="xreset">Effacer les notes de cet exercice</button></div><div class="msg" id="xmsg"></div></div>`;
+  $("ex-run").innerHTML=`<div class="stage"><div class="stage-h"><div><h2>${esc(s.t)}</h2><div class="sub">${esc(s.obj)}</div></div><div class="dots">${dots}</div></div>${body}<div class="nav2"><button id="back">← Tous les exercices</button><span style="display:flex;gap:8px"><button id="prev" ${step===0?"disabled":""}>Précédent</button><button class="pri" id="next" ${fin?"disabled":""}>${step===n-1?"Aller au bilan":"Situation suivante"}</button></span></div></div>`}
+$("ex-run").addEventListener("input",e=>{const el=e.target,x=st(cur.id);
+  if(el.dataset.note!=null)x.notes[+el.dataset.note]=el.value;else if(el.dataset.b)x[el.dataset.b]=el.value;else if(el.dataset.a!=null)x.acts[+el.dataset.a][el.dataset.k]=el.value;put("reponse-ex",X)});
+$("ex-run").addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)return;const x=st(cur.id);
+  if(b.dataset.step!=null){step=+b.dataset.step;draw()}else if(b.id==="next"){step++;draw();window.scrollTo({top:0})}else if(b.id==="prev"){step--;draw()}
+  else if(b.id==="back"){cur=null;$("ex-run").classList.add("hide");$("ex-list").classList.remove("hide");cards()}
+  else if(b.id==="add"){x.acts.push({a:"",r:"",d:""});put("reponse-ex",X);draw();const ins=$("acts").querySelectorAll("input[data-k=a]");ins[ins.length-1]?.focus()}
+  else if(b.dataset.del!=null){x.acts.splice(+b.dataset.del,1);put("reponse-ex",X);draw()}
+  else if(b.id==="xreset"){if(b.dataset.c){delete X[cur.id];put("reponse-ex",X);step=0;draw()}else{b.dataset.c=1;b.textContent="Confirmer : tout effacer";b.style.borderColor="var(--hot)";b.style.color="var(--hot)"}}
+  else if(b.id==="xpdf"){b.disabled=true;try{await lib();exPdf();$("xmsg").textContent="Compte rendu téléchargé."}catch(err){console.error(err);$("xmsg").style.color="var(--hot)";$("xmsg").textContent="Le PDF n'a pas pu être créé (connexion ou navigateur)."}finally{b.disabled=false}}});
+function exPdf(){const s=cur,x=st(s.id),o=mk(),{doc,M,W}=o;
+  o.head("Compte rendu d'exercice sur table",s.t,`${P.org?P.org+"  ·  ":""}Exercice du ${fmt(x.date)||"—"}`);
+  o.p("Objectif : "+s.obj,{c:"mute"});if(x.part)o.p("Participants : "+x.part,{c:"mute"});o.y+=2;
+  o.h("Déroulement",1);s.inj.forEach((j,i)=>{o.need(24);o.h3(`Situation ${i+1} · ${j[0]}`);o.p(j[1],{sz:9.5,c:"mute"});o.y+=1;o.p(x.notes[i]||"Aucune note.",{st:x.notes[i]?"normal":"italic",c:x.notes[i]?"ink":"mute"});o.y+=4});
+  o.h("Bilan",2);o.h3("Ce qui a bien fonctionné");o.p(x.forts||"—");o.y+=3;o.h3("Ce qui a manqué ou doit être clarifié");o.p(x.ameliorer||"—");o.y+=3;
+  o.h("Actions d'amélioration",3);const A=x.acts.filter(a=>a.a);if(!A.length)o.p("Aucune action consignée.",{c:"mute"});else A.forEach(a=>o.row(a.a,a.r,a.d?"Échéance : "+fmt(a.d):""));
+  o.y+=4;o.p("Pensez à mettre à jour le plan d'intervention avec ces constats, et planifiez le prochain exercice dans six à douze mois.",{sz:9,c:"mute"});
+  o.foot("Outil indépendant de la Trousse conformité Loi 25 · exercice sur table");doc.save(`exercice-${s.id}-${x.date||today()}.pdf`)}
+
+/* ---------- Vues ---------- */
+function route(){const ex=location.hash==="#exercices";$("v-plan").classList.toggle("hide",ex);$("v-ex").classList.toggle("hide",!ex);$("t-plan").setAttribute("aria-selected",String(!ex));$("t-ex").setAttribute("aria-selected",String(ex));if(ex&&!cur)cards()}
+addEventListener("hashchange",route);route();
+}
+</script>
+</body>
+</html>
