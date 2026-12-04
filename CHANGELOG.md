@@ -1,5 +1,10 @@
 # Historique des versions
 
+## 0.9.0 (2026-12-04)
+
+- Nouvelle page d'accueil qui présente la trousse (`/`).
+- L'autoévaluation Loi 25 déménage à `/loi25/`. Les réponses déjà enregistrées sont conservées.
+
 ## 0.8.0 (2026-12-04)
 
 - Nouvel outil : politique d'usage de l'IA générative (`/ia/`), avec aperçu en direct, import des outils d'IA du registre Fournisseurs, PDF avec attestation et export texte.

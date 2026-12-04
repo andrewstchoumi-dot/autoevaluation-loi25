@@ -4,7 +4,8 @@
 
 | Outil | À quoi il sert | Adresse |
 |---|---|---|
-| Autoévaluation Loi 25 | Mesurer sa conformité et obtenir ses priorités | `/` |
+| Page d'accueil | Présentation de la trousse | `/` |
+| Conformité Loi 25 | Mesurer sa conformité et obtenir ses priorités | `/loi25/` |
 | Registre des incidents de confidentialité | Consigner chaque incident comme l'exige l'art. 3.8, avec aide à l'évaluation du risque de préjudice sérieux | `/registre/` |
 | Contrôles cyber de base | Mesurer sa maturité en cybersécurité selon les 13 contrôles de base du Centre canadien pour la cybersécurité | `/cyber/` |
 | Réponse aux incidents | Bâtir son plan d'intervention (PDF à imprimer) et animer des exercices sur table avec compte rendu | `/reponse/` |

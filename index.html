@@ -3,246 +3,135 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Autoévaluation Loi 25</title>
+<title>Trousse conformité Loi 25</title>
+<meta name="description" content="Sept outils gratuits et open source pour aider les PME du Québec à se conformer à la Loi 25 et à renforcer leur cybersécurité. Aucune donnée collectée.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE: clair, sérieux, rassurant — un outil de travail pour PME, pas une pub.
-   IDEA: une fiche d'audit que l'on coche, avec le verdict qui se met à jour en marge.
-   PICTURE: l'outil lui-même — questions à gauche, jauge de score et priorités à droite.
-   COLOUR and TYPE: glace #dff1f7, encre #06222e, rose vif #ff2e7e ; Space Grotesk + Inter.
-   LAYOUT: deux colonnes au-delà de 900px (panneau collant), une colonne en dessous. */
-:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--card:light-dark(#ffffff,#0c3242);--ink:light-dark(#06222e,#e6f4f9);--mute:light-dark(#3d5a66,#9dbcc8);--line:light-dark(#b9dbe7,#1d4b5c);--hot:#ff2e7e;--ok:light-dark(#0b7a5a,#4fd1a5);--mid:light-dark(#a35f00,#ffb547)}
+/* VOICE: confiant et sobre — un outil sérieux, gratuit, fait par quelqu'un du métier.
+   IDEA: la trousse ouverte : trois compartiments (Évaluer, Encadrer, Réagir) où chaque outil a sa place.
+   PICTURE: le tableau de la trousse, à droite du titre : trois bandes, sept outils cliquables.
+   COLOUR and TYPE: glace #dff1f7, encre #06222e, rose vif #ff2e7e ; Space Grotesk + Inter (identité de la trousse).
+   LAYOUT: héros en deux colonnes au-delà de 900px, empilé dessous ; cartes en grille ; bandes pleine largeur. */
+:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--card:light-dark(#fff,#0c3242);--ink:light-dark(#06222e,#e6f4f9);--mute:light-dark(#3d5a66,#9dbcc8);--line:light-dark(#b9dbe7,#1d4b5c);--hot:#ff2e7e;--deep:light-dark(#06222e,#031820);--onDeep:#e6f4f9}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3,.big{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;line-height:1.1;text-wrap:balance;margin:0}
-.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
-.wrap{max-width:1240px;margin:0 auto}
-button{font:inherit;color:inherit;cursor:pointer}
-button:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;line-height:1.08;text-wrap:balance;margin:0}
+.band{padding:clamp(32px,5vw,72px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+a{color:inherit}:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:10px 20px;border-radius:12px;font-weight:600;text-decoration:none;border:1px solid var(--ink)}
+.btn.pri{background:var(--ink);color:var(--bg)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <style>
 .topnav{background:var(--ink);color:var(--bg);position:sticky;top:0;z-index:10}
-.topnav .wrap{display:flex;align-items:center;gap:20px;padding:0 max(5vw,16px);max-width:none}
-.topnav .in{max-width:1240px;margin:0 auto;width:100%;display:flex;align-items:center;gap:16px;min-height:60px}
+.topnav .in{max-width:1240px;margin:0 auto;width:100%;display:flex;align-items:center;gap:16px;min-height:60px;padding:0 max(5vw,16px)}
 .brand{font:600 17px "Space Grotesk",Inter,sans-serif;color:var(--bg);text-decoration:none;white-space:nowrap;display:flex;align-items:center;gap:8px}
 .brand i{width:12px;height:12px;border-radius:3px;background:var(--hot);display:block}
 .tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1}
-.tabs a,.tabs span{flex:none;display:flex;align-items:center;min-height:44px;padding:0 10px;border-radius:999px;font-size:14.5px;font-weight:500;color:var(--bg);text-decoration:none;white-space:nowrap}
+.tabs a{flex:none;display:flex;align-items:center;min-height:44px;padding:0 10px;border-radius:999px;font-size:14.5px;font-weight:500;color:var(--bg);text-decoration:none;white-space:nowrap}
 .tabs a:hover{background:color-mix(in srgb,var(--bg) 14%,transparent)}
-.tabs a[aria-current=page]{background:var(--bg);color:var(--ink)}
-.tabs span{opacity:.6;font-size:14px}
 @media(max-width:700px){.topnav .in{flex-direction:column;align-items:stretch;gap:0;padding-top:8px}.tabs{padding-bottom:8px}}
-@media(min-width:900px){.side{top:76px!important;max-height:calc(100vh - 92px);overflow-y:auto;border-radius:16px}}
 </style>
-<nav class="topnav" aria-label="Outils de la trousse"><div class="in"><a class="brand" href="./"><i></i>Trousse Loi 25</a><div class="tabs"><a href="./" aria-current="page">Conformité Loi 25</a><a href="registre/">Registre des incidents</a><a href="cyber/">Contrôles cyber</a><a href="reponse/">Réponse aux incidents</a><a href="fournisseurs/">Fournisseurs</a><a href="efvp/">EFVP</a><a href="ia/">Politique IA</a></div></div></nav>
+<nav class="topnav" aria-label="Outils de la trousse"><div class="in"><a class="brand" href="./" aria-current="page"><i></i>Trousse Loi 25</a><div class="tabs"><a href="loi25/">Conformité Loi 25</a><a href="registre/">Registre des incidents</a><a href="cyber/">Contrôles cyber</a><a href="reponse/">Réponse aux incidents</a><a href="fournisseurs/">Fournisseurs</a><a href="efvp/">EFVP</a><a href="ia/">Politique IA</a></div></div></nav>
 
 <style>
-header.band{padding-bottom:12px}
-header h1{font-size:clamp(32px,5vw,48px)}
-header p{max-width:68ch;color:var(--mute);margin:12px 0 0;font-size:17px}
-.note{font-size:13px;color:var(--mute);margin-top:10px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+@media(min-width:900px){.hero{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}}
+.hero h1{font-size:clamp(36px,5.4vw,58px)}
+.hero p.lead{font-size:clamp(17px,1.6vw,19px);color:var(--mute);margin:16px 0 0;max-width:52ch}
+.ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.facts{display:flex;flex-wrap:wrap;gap:8px 18px;margin:22px 0 0;padding:0;list-style:none;font-size:15px;font-weight:500}
+.facts li{display:flex;gap:8px;align-items:center}.facts li::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--hot)}
+.kit{background:var(--deep);color:var(--onDeep);border-radius:22px;padding:clamp(16px,2.4vw,26px);box-shadow:0 30px 60px -30px rgba(6,34,46,.55);display:grid;gap:12px}
+.kit .row{display:grid;grid-template-columns:118px minmax(0,1fr);gap:12px;align-items:center;padding:12px;border-radius:14px;background:rgba(230,244,249,.06);border:1px solid rgba(230,244,249,.12)}
+.kit .row b{font:600 18px "Space Grotesk",Inter,sans-serif}.kit .row b small{display:block;font:400 12.5px Inter,sans-serif;opacity:.7;margin-top:2px}
+.kit .tools{display:flex;flex-wrap:wrap;gap:8px}
+.kit .tools a{display:flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;border-radius:12px;background:#e6f4f9;color:#06222e;text-decoration:none;font-weight:600;font-size:15px;transition:transform .15s}
+.kit .tools a:hover{transform:translateY(-2px)}.kit .tools a span{font-size:12px;font-weight:600;color:#ff2e7e}
+.kit .foot{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:13px;opacity:.75;padding:0 4px}
+@media(max-width:520px){.kit .row{grid-template-columns:minmax(0,1fr)}}
 </style>
-<header class="band"><div class="wrap">
-  <h1>Votre PME est-elle conforme à la Loi 25&nbsp;?</h1>
-  <p>Une vingtaine de questions sur les obligations de la Loi sur la protection des renseignements personnels dans le secteur privé (LPRPSP). Répondez honnêtement : à la fin, vous obtenez un score, vos écarts les plus importants et un rapport PDF à télécharger.</p>
-  <p class="note">Outil d'information, pas un avis juridique. Vos réponses restent dans votre navigateur.</p>
+<header class="band"><div class="wrap hero">
+  <div>
+    <h1>La conformité à la Loi 25, outil par outil</h1>
+    <p class="lead">Sept outils gratuits pour aider les PME du Québec à protéger les renseignements personnels et à renforcer leur cybersécurité : évaluer où vous en êtes, encadrer vos projets et fournisseurs, réagir quand un incident survient.</p>
+    <div class="ctas"><a class="btn pri" href="loi25/">Commencer par l'autoévaluation</a><a class="btn" href="#outils">Voir les sept outils</a></div>
+    <ul class="facts"><li>Gratuit</li><li>Aucune donnée collectée</li><li>Rapports PDF</li><li>Open source</li></ul>
+  </div>
+  <div class="kit" aria-label="Les outils de la trousse">
+    <div class="row"><b>Évaluer<small>Où en êtes-vous ?</small></b><div class="tools"><a href="loi25/">Conformité Loi 25 <span>23 q.</span></a><a href="cyber/">Contrôles cyber <span>28 q.</span></a></div></div>
+    <div class="row"><b>Encadrer<small>Avant de lancer</small></b><div class="tools"><a href="fournisseurs/">Fournisseurs</a><a href="efvp/">EFVP guidée</a><a href="ia/">Politique IA</a></div></div>
+    <div class="row"><b>Réagir<small>Quand ça arrive</small></b><div class="tools"><a href="reponse/">Plan et exercices</a><a href="registre/">Registre des incidents</a></div></div>
+    <div class="foot"><span>LPRPSP · Loi 25</span><span>Contrôles de base du Centre canadien pour la cybersécurité</span></div>
+  </div>
 </div></header>
 
 <style>
-.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;align-items:start}
-@media(min-width:900px){.grid{grid-template-columns:minmax(0,1fr) 360px}.side{position:sticky;top:16px}}
-.sec{margin-bottom:28px}
-.sec h2{font-size:22px;margin:0 0 12px;display:flex;justify-content:space-between;gap:12px;align-items:baseline}
-.sec h2 small{font:500 13px Inter,sans-serif;color:var(--mute);white-space:nowrap}
-.q{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:10px}
-.q.done{border-color:color-mix(in srgb,var(--line) 40%,var(--ok))}
-.q h3{font:500 16px/1.45 Inter,sans-serif}
-.q .ref{font-size:13px;color:var(--mute);margin:4px 0 12px}
-.opts{display:flex;flex-wrap:wrap;gap:6px}
-.opts button{min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:transparent;font-size:15px}
-.opts button:hover{border-color:var(--ink)}
-.opts button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.opts button[data-v=non][aria-pressed=true],.opts button[data-v=nsp][aria-pressed=true]{background:var(--hot);border-color:var(--hot);color:#fff}
-.tip{display:none;margin-top:12px;font-size:14px;padding:10px 12px;border-radius:8px;background:color-mix(in srgb,var(--hot) 10%,transparent);border-left:3px solid var(--hot)}
-.q.gap .tip{display:block}
+.sec-h{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.sec-h h2{font-size:clamp(28px,3.6vw,40px)}.sec-h p{color:var(--mute);margin:0;max-width:56ch}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:10px;text-decoration:none;color:var(--ink);transition:border-color .15s,transform .15s}
+.card:hover{border-color:var(--ink);transform:translateY(-2px)}
+.card .k{font-size:13px;font-weight:600;color:var(--hot)}
+.card h3{font-size:22px}.card p{margin:0;color:var(--mute);font-size:15px}
+.card ul{margin:2px 0 0;padding-left:18px;font-size:14.5px}.card li{margin-bottom:3px}
+.card .go{margin-top:auto;font-weight:600;font-size:15px}
 </style>
+<section class="band" id="outils" style="padding-top:8px"><div class="wrap">
+  <div class="sec-h"><h2>Les sept outils</h2><p>Chacun fonctionne seul, et ils se répondent : les fournisseurs évalués alimentent l'EFVP et la politique IA, les écarts pointent vers l'outil qui les corrige.</p></div>
+  <div class="cards">
+    <a class="card" href="loi25/"><span class="k">Évaluer</span><h3>Conformité Loi 25</h3><p>23 questions sur les obligations de la LPRPSP, avec l'article de loi et l'action à faire pour chaque écart.</p><ul><li>Score par section et priorités</li><li>Rapport PDF au nom de votre organisation</li></ul><span class="go">Faire l'autoévaluation →</span></a>
+    <a class="card" href="cyber/"><span class="k">Évaluer</span><h3>Contrôles cyber de base</h3><p>28 questions fondées sur les 13 contrôles de base recommandés aux PME par le Centre canadien pour la cybersécurité.</p><ul><li>Préparation pour la certification CyberSécuritaire Canada</li><li>Rapport PDF</li></ul><span class="go">Mesurer ma maturité →</span></a>
+    <a class="card" href="fournisseurs/"><span class="k">Encadrer</span><h3>Évaluation des fournisseurs</h3><p>Logiciels en ligne, infonuagique, TI externalisée, outils d'IA : le risque de chacun, et ce qu'il faut exiger.</p><ul><li>Clauses à prévoir (art. 17 et 18.3)</li><li>Questionnaire de sécurité à envoyer</li></ul><span class="go">Évaluer un fournisseur →</span></a>
+    <a class="card" href="efvp/"><span class="k">Encadrer</span><h3>EFVP guidée</h3><p>L'évaluation des facteurs relatifs à la vie privée, étape par étape, avant de lancer un projet.</p><ul><li>Analyse hors Québec (art. 17) et volet IA</li><li>Registre des risques et rapport PDF</li></ul><span class="go">Commencer une EFVP →</span></a>
+    <a class="card" href="ia/"><span class="k">Encadrer</span><h3>Politique IA générative</h3><p>Une politique claire pour vos employés : quels outils, quelles données, quels usages.</p><ul><li>Obligations de la Loi 25 intégrées</li><li>PDF avec attestation à signer</li></ul><span class="go">Générer ma politique →</span></a>
+    <a class="card" href="reponse/"><span class="k">Réagir</span><h3>Réponse aux incidents</h3><p>Votre plan d'intervention à imprimer, et trois exercices sur table prêts à animer avec votre équipe.</p><ul><li>Rançongiciel, fraude au président, fuite de données</li><li>Compte rendu d'exercice en PDF</li></ul><span class="go">Préparer mon plan →</span></a>
+    <a class="card" href="registre/"><span class="k">Réagir</span><h3>Registre des incidents</h3><p>Le registre obligatoire de tous les incidents de confidentialité (art. 3.8), conforme aux huit éléments du règlement.</p><ul><li>Aide à l'évaluation du risque de préjudice sérieux</li><li>Exports pour Excel ou la CAI</li></ul><span class="go">Ouvrir le registre →</span></a>
+  </div>
+</div></section>
 
 <style>
-.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
-.panel h2{font-size:20px}
-.gauge{display:flex;align-items:center;gap:16px;margin:16px 0}
-.gauge svg{width:120px;height:120px;flex:none}
-.big{font-size:44px}
-.lvl{font-weight:600;font-size:17px}
-.sub{font-size:14px;color:var(--mute)}
-.prog{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin:6px 0 16px}
-.prog i{display:block;height:100%;background:var(--ink);transition:width .4s}
-.rows{display:grid;gap:8px;margin-bottom:18px}
-.row{font-size:14px}
-.row div{display:flex;justify-content:space-between;gap:8px}
-.bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin-top:3px}
-.bar i{display:block;height:100%;transition:width .4s}
-.pri{margin:0 0 16px;padding-left:20px;font-size:14px}
-.pri li{margin-bottom:8px}
-.pri b{font-weight:600}
-.acts{display:flex;flex-wrap:wrap;gap:8px}
-.acts button{min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:600}
-.acts button.ghost{background:transparent;color:var(--ink)}
-.msg{font-size:13px;color:var(--ok);min-height:18px;margin-top:8px}
-.org{display:block;font-size:14px;font-weight:600;margin-bottom:12px}.org span{font-weight:400;color:var(--mute)}
-.org input{display:block;width:100%;margin-top:6px;min-height:44px;padding:8px 12px;font:16px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px}
-textarea{width:100%;min-height:160px;margin-top:10px;font:13px/1.4 ui-monospace,monospace;display:none;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px}
-.confirm{display:none;margin-top:10px;font-size:14px}
-.confirm.on{display:block}
+.deep{background:var(--deep);color:var(--onDeep)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:24px;counter-reset:s}
+@media(max-width:800px){.steps{grid-template-columns:minmax(0,1fr)}}
+.steps div{padding:20px;border-radius:16px;border:1px solid rgba(230,244,249,.16)}
+.steps div::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#ff2e7e;color:#fff;font:600 16px "Space Grotesk",Inter,sans-serif;margin-bottom:12px}
+.steps h3{font-size:19px;margin-bottom:6px}.steps p{margin:0;opacity:.8;font-size:15px}
+.deep h2{font-size:clamp(28px,3.6vw,40px)}
 </style>
-
-<main class="band" style="padding-top:12px"><div class="wrap grid">
-  <div id="qs"></div>
-  <aside class="side">
-    <div class="panel" aria-live="polite">
-      <h2>Votre résultat</h2>
-      <div class="gauge">
-        <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" fill="none" stroke="var(--line)" stroke-width="12"/><circle id="arc" cx="60" cy="60" r="50" fill="none" stroke="var(--hot)" stroke-width="12" stroke-linecap="round" stroke-dasharray="0 314.16" transform="rotate(-90 60 60)" style="transition:stroke-dasharray .5s"/></svg>
-        <div><div class="big" id="pct">–</div><div class="lvl" id="lvl">Commencez à répondre</div></div>
-      </div>
-      <div class="sub" id="count"></div>
-      <div class="prog"><i id="progbar" style="width:0"></i></div>
-      <div class="rows" id="rows"></div>
-      <h3 style="font-size:16px;margin-bottom:8px">Vos priorités</h3>
-      <ol class="pri" id="pri"><li class="sub">Elles apparaîtront ici dès votre premier écart.</li></ol>
-      <label class="org">Nom de l'organisation <span>(facultatif, pour le rapport)</span><input id="org" maxlength="80" autocomplete="organization"></label>
-      <div class="acts">
-        <button id="pdf">Télécharger le rapport (PDF)</button>
-        <button id="reset" class="ghost">Recommencer</button>
-      </div>
-      <div class="confirm" id="conf">Effacer toutes les réponses&nbsp;? <button id="yes" class="ghost" style="min-height:44px;padding:6px 12px;border-radius:8px;border:1px solid var(--hot);background:transparent">Oui, effacer</button> <button id="no" style="min-height:44px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:transparent">Annuler</button></div>
-      <div class="msg" id="msg"></div>
-      <textarea id="out" readonly aria-label="Rapport en texte"></textarea>
-    </div>
-  </aside>
-</div></main>
+<section class="band deep"><div class="wrap">
+  <h2>Par où commencer</h2>
+  <div class="steps">
+    <div><h3>Faites les deux autoévaluations</h3><p>Une vingtaine de minutes pour savoir où vous en êtes sur la Loi 25 et sur la cybersécurité de base. Téléchargez les rapports.</p></div>
+    <div><h3>Traitez les priorités</h3><p>Chaque écart renvoie à une action, et souvent à un outil de la trousse : registre, plan d'intervention, évaluation d'un fournisseur.</p></div>
+    <div><h3>Gardez le rythme</h3><p>Consignez chaque incident, évaluez chaque nouveau fournisseur ou projet, faites un exercice par année et révisez vos documents.</p></div>
+  </div>
+</div></section>
 
 <style>
-footer{font-size:14px;color:var(--mute)}
-footer p{max-width:75ch;margin:0 0 8px}
-footer a{color:var(--ink)}
+.trust{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+@media(max-width:800px){.trust{grid-template-columns:minmax(0,1fr)}}
+.trust h3{font-size:19px;margin-bottom:6px}.trust p{margin:0;color:var(--mute);font-size:15px}
+.who{margin-top:36px;padding:22px;border-radius:18px;background:var(--card);border:1px solid var(--line);display:flex;justify-content:space-between;gap:18px;align-items:center;flex-wrap:wrap}
+.who p{margin:0;max-width:70ch}
 </style>
+<section class="band"><div class="wrap">
+  <div class="trust">
+    <div><h3>Vos données restent chez vous</h3><p>Tout fonctionne dans votre navigateur. Aucune réponse, aucun incident, aucun fournisseur n'est envoyé à un serveur. Exportez vos sauvegardes régulièrement.</p></div>
+    <div><h3>Fondé sur les textes officiels</h3><p>Chaque question renvoie à un article de la LPRPSP ou à un contrôle du Centre canadien pour la cybersécurité. Outil indépendant, non affilié au gouvernement.</p></div>
+    <div><h3>Ouvert et amélioré par la communauté</h3><p>Le code et le contenu sont publics sur GitHub. Professionnels de la conformité, de la vie privée et de la cybersécurité : vos corrections sont les bienvenues.</p></div>
+  </div>
+  <div class="who"><p><b>Pour qui ?</b> Dirigeants de PME, responsables de la protection des renseignements personnels, fournisseurs de services TI gérés et conseillers qui accompagnent des PME.</p><a class="btn" href="https://github.com/andrewstchoumi-dot/autoevaluation-loi25">Voir le projet sur GitHub</a></div>
+</div></section>
+
+<style>footer{font-size:14px;color:var(--mute)}footer p{max-width:80ch;margin:0 0 8px}</style>
 <footer class="band" style="padding-top:0"><div class="wrap">
-  <p>Références : <a href="https://www.legisquebec.gouv.qc.ca/fr/document/lc/P-39.1">LPRPSP sur LégisQuébec</a> · <a href="https://www.cai.gouv.qc.ca/">Commission d'accès à l'information</a>. Les articles cités sont ceux de la LPRPSP, sauf mention contraire.</p>
-  <p>Ce questionnaire couvre les obligations principales du secteur privé. Il ne remplace ni une analyse complète ni un conseil juridique, surtout pour un incident ou une décision à fort enjeu. Les organismes publics relèvent de la Loi sur l'accès.</p>
-  <p>Projet open source · code sous licence MIT, contenu sous licence CC BY 4.0. Suggestions et corrections bienvenues sur GitHub.</p>
+  <p>Ces outils fournissent de l'information et une structure de travail ; ils ne constituent pas un avis juridique. Pour un incident important ou une décision à fort enjeu, consultez un conseiller juridique.</p>
+  <p>Projet open source · code sous licence MIT, contenu sous licence CC BY 4.0.</p>
 </div></footer>
-
-<script>
-{
-const CFG={data:"data/questions.json",key:"loi25-auto",title:"Autoévaluation Loi 25",sub:"Rapport de conformité · LPRPSP (RLRQ, c. P-39.1)",file:"autoevaluation-loi25",txt:"AUTOÉVALUATION LOI 25 (LPRPSP)",foot:"Outil d'information, ne constitue pas un avis juridique. Trousse conformité Loi 25, projet open source."};
-let S=[];
-const O=[["oui","Oui",1],["partiel","En partie",.5],["non","Non",0],["nsp","Je ne sais pas",0],["so","Sans objet",null]];
-let ALL=[];
-let A={};
-try{A=JSON.parse(localStorage.getItem(CFG.key)||"{}")||{}}catch(e){A={}}
-const save=()=>{try{localStorage.setItem(CFG.key,JSON.stringify(A))}catch(e){}};
-const $=id=>document.getElementById(id);
-const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-
-function build(){
-ALL=S.flatMap(s=>s.q.map(q=>({...q,sec:s.t})));
-$("qs").innerHTML=S.map(s=>`<section class="sec"><h2>${esc(s.t)}<small>${s.q.length} questions</small></h2>${s.q.map(q=>`<div class="q" id="q-${esc(q.id)}"><h3>${esc(q.x)}</h3><div class="ref">${esc(q.a)}</div><div class="opts" role="group" aria-label="Réponse">${O.filter(o=>o[0]!=="so"||q.na).map(o=>`<button type="button" data-q="${esc(q.id)}" data-v="${o[0]}" aria-pressed="false">${o[1]}</button>`).join("")}</div><div class="tip"><b>À faire :</b> ${esc(q.r)}</div></div>`).join("")}</section>`).join("");
-}
-
-const val=v=>(O.find(o=>o[0]===v)||[])[2];
-function calc(list){let got=0,max=0;for(const q of list){const v=A[q.id];if(!v||v==="so")continue;max+=q.w;got+=q.w*val(v)}return max?got/max:null}
-function level(p){return p<.4?["Exposé","var(--hot)"]:p<.7?["En chantier","var(--mid)"]:p<.9?["Solide, à peaufiner","var(--ok)"]:["Bien avancé","var(--ok)"]}
-function gaps(){return ALL.filter(q=>["non","nsp","partiel"].includes(A[q.id])).sort((a,b)=>b.w-a.w||(val(A[a.id])-val(A[b.id])))}
-
-function render(){
-  for(const q of ALL){const el=$("q-"+q.id),v=A[q.id];el.classList.toggle("done",!!v);el.classList.toggle("gap",["non","nsp","partiel"].includes(v));
-    el.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.v===v)))}
-  const n=ALL.filter(q=>A[q.id]).length,p=calc(ALL);
-  $("count").textContent=`${n} sur ${ALL.length} questions répondues`;
-  $("progbar").style.width=(n/ALL.length*100)+"%";
-  if(p===null){$("pct").textContent="–";$("lvl").textContent="Commencez à répondre";$("arc").setAttribute("stroke-dasharray","0 314.16")}
-  else{const [l,c]=level(p);$("pct").textContent=Math.round(p*100)+" %";$("lvl").textContent=l;$("lvl").style.color=c;$("arc").setAttribute("stroke",c);$("arc").setAttribute("stroke-dasharray",(p*314.16).toFixed(1)+" 314.16")}
-  $("rows").innerHTML=S.map(s=>{const r=calc(s.q);const w=r===null?0:Math.round(r*100);const c=r===null?"var(--line)":level(r)[1];return `<div class="row"><div><span>${esc(s.t)}</span><span>${r===null?"–":w+" %"}</span></div><div class="bar"><i style="width:${w}%;background:${c}"></i></div></div>`}).join("");
-  const g=gaps().slice(0,5);
-  $("pri").innerHTML=g.length?g.map(q=>`<li><b>${esc(q.sec)} (${esc(q.a)})</b> : ${esc(q.r)}</li>`).join(""):`<li class="sub">${n?"Aucun écart pour l'instant. Continuez !":"Elles apparaîtront ici dès votre premier écart."}</li>`;
-}
-
-$("qs").addEventListener("click",e=>{const b=e.target.closest("button[data-q]");if(!b)return;const id=b.dataset.q;A[id]=A[id]===b.dataset.v?undefined:b.dataset.v;if(!A[id])delete A[id];save();render()});
-
-function report(){
-  const p=calc(ALL),n=ALL.filter(q=>A[q.id]).length,d=new Date();
-  const date=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
-  let t=`${CFG.txt}, ${date}\nQuestions répondues : ${n}/${ALL.length}\nScore global : ${p===null?"–":Math.round(p*100)+" % ("+level(p)[0]+")"}\n\nPar section :\n`;
-  for(const s of S){const r=calc(s.q);t+=`- ${s.t} : ${r===null?"–":Math.round(r*100)+" %"}\n`}
-  const g=gaps();t+=`\nÉcarts à corriger (${g.length}), par ordre de priorité :\n`;
-  g.forEach((q,i)=>{t+=`${i+1}. [${q.a}] ${q.x}\n   Réponse : ${O.find(o=>o[0]===A[q.id])[1]}\n   À faire : ${q.r}\n`});
-  const un=ALL.filter(q=>!A[q.id]);if(un.length)t+=`\nQuestions sans réponse : ${un.length}\n`;
-  return t+`\nOutil d'information, ne constitue pas un avis juridique.`;
-}
-let L=null;
-function lib(){if(window.jspdf)return Promise.resolve();if(L)return L;L=new Promise((ok,ko)=>{const x=document.createElement("script");x.src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js";x.onload=ok;x.onerror=()=>{L=null;ko()};document.head.append(x)});return L}
-function pdf(){
-  const {jsPDF}=window.jspdf,doc=new jsPDF({unit:"mm",format:"a4"}),M=18,W=174,B=280;
-  const C={ink:[6,34,46],hot:[255,46,126],ok:[11,122,90],mid:[163,95,0],mute:[70,98,110],line:[200,226,235],ice:[223,241,247]};
-  const col=c=>doc.setTextColor(...C[c]),fill=c=>doc.setFillColor(...C[c]);
-  const f=(sz,st)=>{doc.setFont("helvetica",st||"normal");doc.setFontSize(sz)};
-  const lvlC=p=>p<.4?"hot":p<.7?"mid":"ok";
-  let y=0;const need=h=>{if(y+h>B){doc.addPage();y=22}};
-  const para=(t,x,w,sz,st,c,lh)=>{f(sz,st);col(c);const ls=doc.splitTextToSize(String(t),w);for(const l of ls){need(lh);doc.text(l,x,y);y+=lh}};
-  const p=calc(ALL),n=ALL.filter(q=>A[q.id]).length,d=new Date();
-  const date=`${String(d.getDate()).padStart(2,"0")}/${String(d.getMonth()+1).padStart(2,"0")}/${d.getFullYear()}`;
-  const org=$("org").value.trim();
-  fill("ice");doc.rect(0,0,210,50,"F");fill("hot");doc.rect(M,14,4,22,"F");
-  f(22,"bold");col("ink");doc.text(CFG.title,M+9,23);
-  f(11);col("mute");doc.text(CFG.sub,M+9,30);
-  f(10);col("ink");doc.text((org?org+"  ·  ":"")+"Rapport du "+date,M+9,36);
-  y=66;
-  if(p===null){para("Aucune réponse pour l'instant.",M,W,12,"bold","ink",6)}
-  else{const lv=level(p)[0];f(40,"bold");col(lvlC(p));doc.text(Math.round(p*100)+" %",M,y);
-    const sw=doc.getTextWidth(Math.round(p*100)+" %");f(15,"bold");col("ink");doc.text(lv,M+sw+8,y-8);
-    f(10);col("mute");doc.text(`${n} questions répondues sur ${ALL.length}`,M+sw+8,y-2);y+=12}
-  f(13,"bold");col("ink");doc.text("Résultat par section",M,y);y+=8;
-  for(const s of S){const r=calc(s.q);f(10);col("ink");doc.text(s.t,M,y);doc.text(r===null?"–":Math.round(r*100)+" %",M+W,y,{align:"right"});
-    fill("line");doc.roundedRect(M,y+2,W,2.6,1.3,1.3,"F");if(r){fill(lvlC(r));doc.roundedRect(M,y+2,Math.max(W*r,2.6),2.6,1.3,1.3,"F")}y+=11}
-  y+=4;const g=gaps();
-  need(16);f(13,"bold");col("ink");doc.text(g.length?`Écarts à corriger (${g.length}), par ordre de priorité`:"Écarts à corriger",M,y);y+=8;
-  if(!g.length)para(n?"Aucun écart relevé parmi les questions répondues.":"Répondez au questionnaire pour obtenir vos priorités.",M,W,10,"normal","mute",5);
-  g.forEach((q,i)=>{const lines=doc.splitTextToSize(q.x,W-8).length+doc.splitTextToSize("À faire : "+q.r,W-8).length;need(10+lines*4.8);
-    const y0=y-4;f(10,"bold");col("ink");doc.text(`${i+1}. ${q.sec}  ·  ${q.a}`,M+6,y);
-    const ans=O.find(o=>o[0]===A[q.id])[1];f(9,"bold");col(A[q.id]==="partiel"?"mid":"hot");doc.text(ans,M+W,y,{align:"right"});y+=5.5;
-    para(q.x,M+6,W-8,10,"normal","ink",4.8);y+=1;para("À faire : "+q.r,M+6,W-8,10,"bold","ink",4.8);
-    fill(A[q.id]==="partiel"?"mid":"hot");doc.rect(M,y0,1.4,y-y0-2,"F");y+=5});
-  const un=ALL.filter(q=>!A[q.id]);if(un.length){y+=2;para(`${un.length} question${un.length>1?"s":""} sans réponse : le score ne porte que sur les questions répondues.`,M,W,9,"italic","mute",4.6)}
-  doc.addPage();y=22;f(13,"bold");col("ink");doc.text("Détail des réponses",M,y);y+=9;
-  for(const s of S){need(14);f(11,"bold");col("ink");doc.text(s.t,M,y);y+=2;doc.setDrawColor(...C.line);doc.line(M,y,M+W,y);y+=5;
-    for(const q of s.q){const ls=doc.splitTextToSize(q.x,W-40);need(ls.length*4.5+5);f(9);col("ink");doc.text(ls,M,y);
-      const v=A[q.id],t=v?O.find(o=>o[0]===v)[1]:"Sans réponse";f(9,"bold");col(v==="oui"?"ok":v==="partiel"?"mid":v==="so"||!v?"mute":"hot");doc.text(t,M+W,y,{align:"right"});
-      f(8);col("mute");doc.text(q.a,M,y+ls.length*4.5);y+=ls.length*4.5+6}
-    y+=3}
-  const N=doc.getNumberOfPages();for(let i=1;i<=N;i++){doc.setPage(i);f(8);col("mute");doc.text(CFG.foot,M,290);doc.text(`Page ${i} / ${N}`,M+W,290,{align:"right"})}
-  const dd=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
-  doc.save(`${CFG.file}-${dd}.pdf`);
-}
-$("pdf").addEventListener("click",async()=>{const b=$("pdf");b.disabled=true;b.textContent="Préparation du PDF…";
-  try{await lib();pdf();$("msg").style.color="var(--ok)";$("msg").textContent="Rapport PDF téléchargé.";$("out").style.display="none"}
-  catch(e){const o=$("out");o.value=report();o.style.display="block";$("msg").style.color="var(--hot)";$("msg").textContent="Le PDF n'a pas pu être créé ici (connexion ou navigateur). Voici le rapport en texte, à copier."}
-  finally{b.disabled=false;b.textContent="Télécharger le rapport (PDF)"}});
-try{$("org").value=localStorage.getItem("loi25-org")||""}catch(e){}
-$("org").addEventListener("input",()=>{try{localStorage.setItem("loi25-org",$("org").value)}catch(e){}});
-$("reset").addEventListener("click",()=>$("conf").classList.add("on"));
-$("no").addEventListener("click",()=>$("conf").classList.remove("on"));
-$("yes").addEventListener("click",()=>{A={};save();$("conf").classList.remove("on");$("msg").textContent="";$("out").style.display="none";render();window.scrollTo({top:0,behavior:"smooth"})});
-fetch(CFG.data).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
-  S=d.sections.map(s=>({t:s.titre,q:s.questions.map(q=>({id:q.id,w:q.poids,a:q.article,x:q.question,r:q.action,na:q.sans_objet_possible}))}));
-  build();render();
-}).catch(()=>{$("qs").innerHTML='<div class="q"><h3>Impossible de charger les questions.</h3><div class="ref">Ouvrez cette page par GitHub Pages ou un petit serveur local (par exemple « python3 -m http.server »), pas en double-cliquant sur le fichier.</div></div>'});
-}
-</script>
 </body>
 </html>
