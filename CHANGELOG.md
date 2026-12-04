@@ -1,5 +1,10 @@
 # Historique des versions
 
+## 0.6.0 (2026-12-04)
+
+- Nouvel outil : évaluation des fournisseurs (`/fournisseurs/`), avec risque inhérent, questions conditionnelles (Loi 25, art. 17, IA), recommandation, clauses contractuelles, rapport PDF et questionnaire PDF à envoyer.
+- Barre d'onglets resserrée pour accueillir cinq outils.
+
 ## 0.5.0 (2026-12-04)
 
 - Nouvel outil : réponse aux incidents (`/reponse/`), avec générateur de plan d'intervention en PDF et trois exercices sur table animables, compte rendu PDF inclus.

@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Évaluation des fournisseurs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: méthodique, sans alarmisme — une grille d'achat qu'un dirigeant comprend et qu'un auditeur respecte.
+   IDEA: le dossier fournisseur : une chemise par fournisseur, avec sa cote de risque en haut à droite.
+   PICTURE: l'outil lui-même — registre en tableau, fiche d'évaluation avec verdict en marge.
+   COLOUR and TYPE: glace #dff1f7, encre #06222e, rose vif #ff2e7e ; Space Grotesk + Inter (identité de la trousse).
+   LAYOUT: liste pleine largeur ; fiche en deux colonnes au-delà de 900px, une colonne en dessous. */
+:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--card:light-dark(#fff,#0c3242);--ink:light-dark(#06222e,#e6f4f9);--mute:light-dark(#3d5a66,#9dbcc8);--line:light-dark(#b9dbe7,#1d4b5c);--hot:#ff2e7e;--ok:light-dark(#0b7a5a,#4fd1a5);--mid:light-dark(#a35f00,#ffb547)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.num{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;line-height:1.1;text-wrap:balance;margin:0}
+.band{padding:clamp(20px,3.5vw,48px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--ink);background:transparent;font-weight:500}
+button.pri{background:var(--ink);color:var(--bg);font-weight:600}button.danger{border-color:var(--hot);color:var(--hot)}button:disabled{opacity:.5}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+input,select,textarea{font-size:16px;min-height:44px;padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);width:100%}
+textarea{min-height:80px;resize:vertical}.hide{display:none!important}.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.topnav{background:var(--ink);color:var(--bg);position:sticky;top:0;z-index:10}
+.topnav .in{max-width:1240px;margin:0 auto;width:100%;display:flex;align-items:center;gap:16px;min-height:60px;padding:0 max(5vw,16px)}
+.brand{font:600 17px "Space Grotesk",Inter,sans-serif;color:var(--bg);text-decoration:none;white-space:nowrap;display:flex;align-items:center;gap:8px}
+.brand i{width:12px;height:12px;border-radius:3px;background:var(--hot);display:block}
+.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1}
+.tabs a{flex:none;display:flex;align-items:center;min-height:44px;padding:0 12px;border-radius:999px;font-size:14.5px;font-weight:500;color:var(--bg);text-decoration:none;white-space:nowrap}
+.tabs a:hover{background:color-mix(in srgb,var(--bg) 14%,transparent)}
+.tabs a[aria-current=page]{background:var(--bg);color:var(--ink)}
+@media(max-width:700px){.topnav .in{flex-direction:column;align-items:stretch;gap:0;padding-top:8px}.tabs{padding-bottom:8px}}
+</style>
+<nav class="topnav" aria-label="Outils de la trousse"><div class="in"><a class="brand" href="../"><i></i>Trousse conformité Loi 25</a><div class="tabs"><a href="../">Autoévaluation Loi 25</a><a href="../registre/">Registre des incidents</a><a href="../cyber/">Contrôles cyber</a><a href="../reponse/">Réponse aux incidents</a><a href="./" aria-current="page">Fournisseurs</a></div></div></nav>
+
+<style>
+header.band{padding-bottom:8px}
+header h1{font-size:clamp(30px,4.6vw,46px)}
+header p{max-width:72ch;color:var(--mute);margin:10px 0 0;font-size:17px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.stat{background:var(--card);padding:16px 18px}.num{font-size:clamp(28px,4vw,40px)}.stat span{display:block;font-size:14px;color:var(--mute)}
+.stat.alert .num{color:var(--hot)}
+@media(max-width:640px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<header class="band"><div class="wrap">
+  <h1>Évaluation des fournisseurs</h1>
+  <p>Logiciels en ligne, hébergement infonuagique, TI externalisée, outils d'IA : vos fournisseurs détiennent souvent vos données et celles de vos clients. Évaluez le risque de chacun, préparez vos ententes (Loi 25, art. 17 et 18.3) et envoyez-leur un questionnaire de sécurité.</p>
+</div></header>
+
+<section class="band" style="padding-block:12px" id="v-stats"><div class="wrap stats" id="stats"></div></section>
+
+<style>
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}.bar .grow{flex:1 1 220px}.bar select{width:auto}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:13px;font-weight:600;color:var(--mute)}
+tbody tr{cursor:pointer}tbody tr:hover{background:color-mix(in srgb,var(--line) 35%,transparent)}
+td.n{text-align:right;white-space:nowrap}.nw{white-space:nowrap}.sm{font-size:13px;color:var(--mute)}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;border:1px solid currentColor;white-space:nowrap}
+.t-hot{color:var(--hot)}.t-ok{color:var(--ok)}.t-mid{color:var(--mid)}.t-mute{color:var(--mute)}
+.empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:32px;text-align:center}.empty p{color:var(--mute);margin:8px auto 16px;max-width:54ch}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.tools button{font-size:14px;min-height:40px;padding:6px 12px;border-color:var(--line)}
+.panelx{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:14px}.panelx textarea{font:13px/1.4 ui-monospace,monospace;min-height:130px}
+.msg{font-size:14px;color:var(--ok);min-height:20px;margin-top:8px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 12px;padding-inline-start:9em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:8.5em;margin-inline-start:-9em;color:var(--mute);white-space:normal}.stack td:empty{display:none}}
+</style>
+<main class="band" style="padding-top:8px" id="v-list"><div class="wrap">
+  <div class="bar">
+    <button class="pri" id="new">+ Ajouter un fournisseur</button>
+    <input class="grow" id="q" type="search" placeholder="Rechercher un fournisseur ou un service" aria-label="Rechercher">
+    <select id="fr" aria-label="Filtrer"><option value="">Tous</option><option value="eleve">Risque inhérent élevé</option><option value="retard">Révision en retard</option><option value="remplacer">À remplacer</option><option value="aevaluer">À évaluer</option></select>
+  </div>
+  <div id="list"></div>
+  <div class="tools">
+    <button id="b-exp">Exporter (sauvegarde)</button><button id="b-csv">Exporter en CSV</button><button id="b-imp">Importer une sauvegarde</button>
+    <input type="file" id="file" accept=".json,application/json" class="hide"><button id="b-ex">Charger des exemples</button>
+  </div>
+  <div class="panelx hide" id="out"><h3 style="font-size:17px" id="out-t"></h3><p class="sm" id="out-d" style="margin:6px 0 10px"></p><textarea id="out-x" readonly aria-label="Contenu exporté"></textarea>
+    <div class="tools"><button class="pri" id="out-dl" style="border-color:var(--ink)">Télécharger</button><button id="out-cp">Copier</button><button id="out-close">Fermer</button></div></div>
+  <div class="msg" id="msg" aria-live="polite"></div>
+</div></main>
+
+<style>
+.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;align-items:start}
+@media(min-width:900px){.grid{grid-template-columns:minmax(0,1fr) 350px}.side{position:sticky;top:76px;max-height:calc(100vh - 92px);overflow-y:auto;border-radius:16px}}
+.fh{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:14px}.fh h2{font-size:clamp(24px,3.4vw,32px)}
+fieldset{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:18px;margin:0 0 16px}
+legend{font:600 18px "Space Grotesk",Inter,sans-serif;padding:0 6px}
+label.f{display:block;margin-bottom:12px;font-weight:500;font-size:15px}label.f>input,label.f>select,label.f>textarea{margin-top:6px;font-weight:400}
+.help{font-size:13px;color:var(--mute);font-weight:400;margin-top:4px}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}@media(max-width:640px){.g2{grid-template-columns:minmax(0,1fr)}}
+.q{padding:14px 0;border-top:1px solid var(--line)}.q:first-of-type{border-top:0;padding-top:4px}
+.q h3{font:500 15.5px/1.45 Inter,sans-serif}.q .ref{font-size:13px;color:var(--mute);margin:3px 0 10px}
+.q .crit{color:var(--hot);font-weight:600}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.opts button{min-height:40px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);font-size:14px}
+.opts button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.opts button[data-v=non][aria-pressed=true],.opts button[data-v=nsp][aria-pressed=true]{background:var(--hot);border-color:var(--hot);color:#fff}
+.tip{display:none;margin-top:10px;font-size:14px;padding:8px 12px;border-radius:8px;background:color-mix(in srgb,var(--hot) 10%,transparent);border-left:3px solid var(--hot)}
+.q.gap .tip{display:block}
+.na{font-size:14px;color:var(--mute);margin:0}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.verd{border-radius:12px;padding:14px;margin:12px 0;border-left:5px solid var(--line);background:color-mix(in srgb,var(--line) 30%,transparent)}
+.verd b{display:block;font:600 20px "Space Grotesk",Inter,sans-serif}.verd.hot{border-color:var(--hot)}.verd.mid{border-color:var(--mid)}.verd.ok{border-color:var(--ok)}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:14px;margin:0}.kv dt{color:var(--mute)}.kv dd{margin:0;font-weight:600;text-align:right}
+.prog{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin:10px 0}.prog i{display:block;height:100%;background:var(--ink)}
+.col{display:flex;flex-direction:column;gap:8px;margin-top:14px}.col button{font-size:15px}
+.clauses{font-size:14px;padding-left:18px;margin:8px 0 0}.clauses li{margin-bottom:6px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+</style>
+<section class="band hide" style="padding-top:8px" id="v-form"><div class="wrap">
+  <div class="fh"><h2 id="f-title">Nouveau fournisseur</h2><button id="f-back">← Retour au registre</button></div>
+  <div class="grid">
+  <div>
+    <fieldset id="prof"><legend>Profil du fournisseur</legend>
+      <div class="g2">
+        <label class="f">Nom du fournisseur<input name="nom" maxlength="80"></label>
+        <label class="f">Service fourni<input name="service" maxlength="120" placeholder="Ex. : logiciel de paie en ligne"></label>
+        <label class="f">Catégorie<select name="cat"><option value="saas">Logiciel en ligne (SaaS)</option><option value="cloud">Hébergement infonuagique</option><option value="ti">TI externalisée ou infogérance</option><option value="ia">Outil d'intelligence artificielle</option><option value="autre">Autre</option></select></label>
+        <label class="f">Où sont hébergées vos données&nbsp;?<select name="heb"><option value="qc">Au Québec</option><option value="ca">Ailleurs au Canada</option><option value="hors">Hors du Canada</option><option value="nsp">Inconnu</option></select></label>
+        <label class="f">Données confiées au fournisseur<select name="data"><option value="0">Aucune donnée de l'entreprise</option><option value="1">Données internes, sans renseignements personnels</option><option value="2">Renseignements personnels</option><option value="3">Renseignements personnels sensibles (santé, finances, NAS…)</option></select></label>
+        <label class="f">Dépendance de vos activités<select name="dep"><option value="1">Faible : on peut s'en passer quelques jours</option><option value="2">Moyenne : perturbation importante</option><option value="3">Élevée : activités arrêtées sans lui</option></select></label>
+        <label class="f">Personne-ressource chez le fournisseur<input name="contact" placeholder="Nom, courriel"></label>
+        <label class="f">Date de l'évaluation<input type="date" name="date"></label>
+      </div>
+      <label class="f">Notes et pièces reçues<textarea name="notes" placeholder="Ex. : rapport SOC 2 Type II reçu le 15 mars, valide jusqu'en mars prochain ; contrat signé en 2024."></textarea></label>
+    </fieldset>
+    <div id="qs"></div>
+    <div class="acts"><button class="danger" id="f-del">Supprimer ce fournisseur</button><span class="hide" id="f-conf" style="display:flex;gap:8px;align-items:center;font-size:14px">Supprimer définitivement ? <button class="danger" id="f-yes">Oui</button><button id="f-no">Non</button></span></div>
+  </div>
+  <aside class="side"><div class="panel" aria-live="polite">
+    <h3 style="font-size:20px">Résultat</h3>
+    <div class="verd" id="verd"></div>
+    <dl class="kv" id="kv"></dl>
+    <div class="prog"><i id="prog" style="width:0"></i></div>
+    <h3 style="font-size:16px;margin-top:14px">Clauses à prévoir au contrat</h3>
+    <ul class="clauses" id="cl"></ul>
+    <div class="col">
+      <button class="pri" id="pdf-r">Rapport d'évaluation (PDF)</button>
+      <button id="pdf-q">Questionnaire à envoyer au fournisseur (PDF)</button>
+      <button id="cp-cl">Copier les clauses</button>
+    </div>
+    <div class="msg" id="fmsg"></div>
+  </div></aside>
+  </div>
+</div></section>
+
+<style>footer{font-size:14px;color:var(--mute)}footer p{max-width:78ch;margin:0 0 8px}footer a{color:var(--ink)}</style>
+<footer class="band" style="padding-top:0"><div class="wrap">
+  <p>Références : <a href="https://www.legisquebec.gouv.qc.ca/fr/document/lc/P-39.1">LPRPSP, art. 17 et 18.3</a> · Contrôles de cybersécurité de base, BC.10 (Centre canadien pour la cybersécurité). Outil indépendant, non affilié au gouvernement.</p>
+  <p>Les clauses proposées sont des points à couvrir, pas un contrat : faites-les réviser par un conseiller juridique. Outil d'information, pas un avis juridique. Projet open source : code MIT, contenu CC BY 4.0.</p>
+</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pad=n=>String(n).padStart(2,"0");
+const today=()=>{const d=new Date();return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`};
+const fmt=s=>{if(!s)return "";const [y,m,d]=s.split("-");return `${d}/${m}/${y}`};
+const addM=(s,m)=>{if(!s)return "";const [y,mo,d]=s.split("-").map(Number);const t=new Date(y,mo-1+m,d);return `${t.getFullYear()}-${pad(t.getMonth()+1)}-${pad(t.getDate())}`};
+const KEY="fournisseurs-registre",KX="fournisseurs-export";
+let R=[];try{R=JSON.parse(localStorage.getItem(KEY)||"[]");if(!Array.isArray(R))R=[]}catch(e){R=[]}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(R))}catch(e){}};
+const CATL={saas:"Logiciel en ligne",cloud:"Hébergement infonuagique",ti:"TI externalisée",ia:"Outil d'IA",autre:"Autre"};
+const HEBL={qc:"Québec",ca:"Canada (hors Québec)",hors:"Hors du Canada",nsp:"Inconnu"};
+const O=[["oui","Oui",1],["partiel","En partie",.5],["non","Non",0],["nsp","Je ne sais pas",0],["so","Sans objet",null]];
+const S=[
+ {t:"Gouvernance et attestations",q:[
+  {id:"g1",w:3,a:"BC.10",x:"Le fournisseur détient un rapport SOC 2 Type II ou une certification ISO/IEC 27001 à jour, qui couvre le service que vous utilisez.",r:"Demandez le rapport ou le certificat, vérifiez sa date et son périmètre, et redemandez-le chaque année.",c:"C7"},
+  {id:"g2",w:2,a:"Bonne pratique",x:"Il a une politique de sécurité de l'information et une personne responsable de la sécurité.",r:"Demandez sa politique de sécurité et le nom de son responsable de la sécurité."},
+  {id:"g3",w:2,a:"Bonne pratique",x:"Il divulgue ses sous-traitants qui ont accès à vos données et vous avise avant d'en ajouter.",r:"Obtenez la liste de ses sous-traitants et un engagement à vous aviser de tout changement.",c:"C5"}]},
+ {t:"Protection des données",q:[
+  {id:"d1",w:3,crit:1,a:"BC.10",x:"Vos données sont chiffrées en transit et au repos.",r:"Exigez le chiffrement en transit (TLS) et au repos ; sinon, n'y confiez pas de données sensibles.",c:"C2"},
+  {id:"d2",w:2,a:"art. 17",x:"Le lieu d'hébergement de vos données (pays, région) est connu et précisé au contrat.",r:"Faites préciser au contrat le lieu d'hébergement et l'interdiction de le changer sans votre accord.",c:"C4"},
+  {id:"d3",w:3,crit:1,when:"rp",a:"art. 18.3",x:"Vos données servent uniquement aux fins du contrat : ni revente, ni profilage, ni entraînement de modèles d'IA sans votre accord.",r:"Faites inscrire au contrat que les données ne servent qu'à l'exécution du service.",c:"C1"},
+  {id:"d4",w:2,a:"BC.10",x:"À la fin du contrat, vos données vous sont restituées puis détruites, avec confirmation écrite.",r:"Ajoutez une clause de restitution et de destruction certifiée en fin de contrat.",c:"C6"},
+  {id:"d5",w:1,a:"Bonne pratique",x:"Vos données sont isolées de celles des autres clients du fournisseur.",r:"Demandez comment le fournisseur sépare les données de ses clients."}]},
+ {t:"Accès et identités",q:[
+  {id:"a1",w:3,crit:1,a:"BC.10",x:"L'authentification multifacteur est offerte pour les comptes qui accèdent au service, et vous l'avez activée, surtout pour les administrateurs.",r:"Activez l'authentification multifacteur ; si le service ne l'offre pas, envisagez un autre fournisseur.",c:"C2"},
+  {id:"a2",w:2,a:"BC.12",x:"L'accès du personnel du fournisseur à vos données est limité au strict besoin et journalisé.",r:"Demandez comment les accès de son personnel sont contrôlés, journalisés et révisés.",c:"C2"},
+  {id:"a3",w:1,a:"Bonne pratique",x:"Le service vous donne accès à des journaux d'activité (connexions, modifications, exportations).",r:"Vérifiez que vous pouvez consulter et conserver les journaux d'activité de votre compte."}]},
+ {t:"Incidents et continuité",q:[
+  {id:"i1",w:3,crit:1,a:"art. 3.5",x:"Le contrat oblige le fournisseur à vous aviser sans délai de tout incident de sécurité ou de confidentialité touchant vos données.",r:"Ajoutez une obligation d'avis sans délai : sans elle, vous ne pourrez pas respecter vos propres obligations.",c:"C3"},
+  {id:"i2",w:2,a:"BC.10",x:"Le fournisseur a un plan de continuité, des sauvegardes testées et un engagement de disponibilité (SLA).",r:"Demandez son engagement de disponibilité et sa façon de sauvegarder et de rétablir le service."},
+  {id:"i3",w:1,a:"art. 27",x:"Vous pouvez exporter vos données dans un format structuré et couramment utilisé si vous changez de fournisseur.",r:"Vérifiez les options d'exportation avant de vous engager, pour éviter d'être captif.",c:"C8"}]},
+ {t:"Loi 25",when:"rp",q:[
+  {id:"l1",w:3,crit:1,when:"rp",a:"art. 18.3",x:"Une entente écrite encadre les renseignements personnels confiés : mesures de protection, usage limité au mandat, conservation et destruction.",r:"Signez une entente écrite avec ce fournisseur avant de lui confier des renseignements personnels.",c:"C9"},
+  {id:"l2",w:3,crit:1,when:"hors",a:"art. 17",x:"Avant de communiquer des renseignements personnels hors Québec, vous avez réalisé une EFVP qui conclut à une protection adéquate.",r:"Réalisez une EFVP (sensibilité, finalité, mesures de protection, régime juridique du lieu d'hébergement) avant le transfert.",c:"C4"},
+  {id:"l3",w:2,when:"rp",a:"art. 27 et suiv.",x:"Le fournisseur peut vous aider à répondre aux demandes d'accès, de rectification et de portabilité dans les délais.",r:"Faites prévoir au contrat son assistance pour les demandes des personnes concernées.",c:"C8"}]},
+ {t:"Intelligence artificielle",when:"ia",q:[
+  {id:"x1",w:3,crit:1,when:"ia",a:"art. 18.3",x:"Vos requêtes et documents ne servent pas à entraîner les modèles du fournisseur (option désactivée ou exclusion au contrat).",r:"Désactivez l'entraînement sur vos données ou choisissez une offre entreprise qui l'exclut par contrat.",c:"C1"},
+  {id:"x2",w:2,when:"ia",a:"Bonne pratique",x:"La durée de conservation de vos requêtes et des résultats est connue et limitée.",r:"Vérifiez la politique de conservation et réglez-la au minimum nécessaire."},
+  {id:"x3",w:2,when:"ia",na:1,a:"art. 12.1",x:"Si l'outil sert à prendre des décisions fondées exclusivement sur un traitement automatisé, vous pouvez en expliquer les facteurs et offrir une révision par un humain.",r:"Prévoyez l'avis, l'explication des facteurs et la révision humaine exigés par l'art. 12.1."},
+  {id:"x4",w:1,when:"ia",a:"Bonne pratique",x:"Le fournisseur documente les limites connues de son modèle (erreurs, biais) et vos employés en sont informés.",r:"Obtenez la documentation des limites du modèle et formez vos employés à vérifier les résultats."}]}];
+const CL={C1:"Usage limité : les données ne servent qu'à l'exécution du contrat ; aucune revente, aucun profilage, aucun entraînement de modèles d'IA sans accord écrit.",
+ C2:"Mesures de sécurité : chiffrement en transit et au repos, authentification multifacteur, accès du personnel limité au besoin et journalisé.",
+ C3:"Avis d'incident : avis sans délai au responsable de la protection des renseignements personnels de tout incident ou tentative, et collaboration à l'enquête.",
+ C4:"Lieu d'hébergement : pays et région précisés ; aucun transfert ailleurs sans accord écrit préalable.",
+ C5:"Sous-traitance : liste des sous-traitants fournie ; tout ajout soumis à avis préalable et aux mêmes obligations.",
+ C6:"Fin de contrat : restitution des données dans un format utilisable, puis destruction confirmée par écrit.",
+ C7:"Vérification : remise annuelle d'un rapport SOC 2 Type II ou d'un certificat ISO/IEC 27001, ou droit d'audit.",
+ C8:"Assistance : aide pour répondre aux demandes d'accès, de rectification et de portabilité, et exportation des données sur demande.",
+ C9:"Confidentialité : engagement de confidentialité du fournisseur et de son personnel ; renseignements conservés seulement le temps du mandat."};
+const ctx=f=>({rp:+f.data>=2,hors:+f.data>=2&&f.heb!=="qc",ia:f.cat==="ia"});
+const applies=(q,f)=>{const c=ctx(f);return !q.when||c[q.when]};
+const AQ=f=>S.flatMap(s=>(!s.when||ctx(f)[s.when])?s.q.filter(q=>applies(q,f)).map(q=>({...q,sec:s.t})):[]);
+function inh(f){const d=+f.data,p=+f.dep;if(d>=3||(d>=2&&p>=2)||p>=3)return["Élevé","hot",12];if(d>=2||p>=2)return["Modéré","mid",24];return["Faible","ok",36]}
+function score(f){let g=0,m=0;for(const q of AQ(f)){const v=(f.ans||{})[q.id];if(!v||v==="so")continue;const k=O.find(o=>o[0]===v)[2];m+=q.w;g+=q.w*k}return m?g/m:null}
+function answered(f){const L=AQ(f);return[L.filter(q=>(f.ans||{})[q.id]).length,L.length]}
+function verdict(f){const s=score(f),[n,t]=answered(f),[lv]=inh(f);if(s===null||n<t/2)return["À évaluer","mute","Répondez à au moins la moitié des questions pour obtenir une recommandation."];
+ const th={"Élevé":[.85,.6],"Modéré":[.75,.5],"Faible":[.6,.35]}[lv];const critGap=AQ(f).some(q=>q.crit&&["non","nsp"].includes((f.ans||{})[q.id]));
+ if(s<th[1])return["Remplacer ou ne pas retenir","hot","Les écarts sont trop importants pour le niveau de risque. Cherchez une solution de rechange ou limitez fortement les données confiées."];
+ if(s<th[0]||(critGap&&lv!=="Faible"))return["Accepter sous conditions","mid",critGap?"Au moins une exigence essentielle n'est pas satisfaite : obtenez les correctifs ou les clauses avant de confier des données.":"Obtenez les correctifs et les clauses manquantes, puis réévaluez."];
+ return["Accepter","ok","Le niveau de protection est cohérent avec le risque. Conservez les preuves et réévaluez à la date prévue."]}
+function gaps(f){return AQ(f).filter(q=>["non","nsp","partiel"].includes((f.ans||{})[q.id])).sort((a,b)=>(b.crit||0)-(a.crit||0)||b.w-a.w)}
+function clauses(f){const set=new Set();for(const q of AQ(f)){if(q.c&&(f.ans||{})[q.id]!=="oui")set.add(q.c)}if(ctx(f).rp){set.add("C9");set.add("C3");set.add("C1")}return [...set].sort().map(k=>CL[k])}
+const due=f=>addM(f.date,inh(f)[2]);const late=f=>f.date&&due(f)<today();
+
+let cur=null;
+function say(t,bad,el){const m=$(el||"msg");m.textContent=t;m.style.color=bad?"var(--hot)":"var(--ok)";clearTimeout(say[el]);say[el]=setTimeout(()=>m.textContent="",6000)}
+function stats(){const v=R.map(verdict);$("stats").innerHTML=[[R.length,"Fournisseurs"],[R.filter(f=>inh(f)[0]==="Élevé").length,"À risque inhérent élevé"],[v.filter(x=>x[0].startsWith("Remplacer")).length,"À remplacer",1],[R.filter(late).length,"Révisions en retard",1]].map(s=>`<div class="stat${s[2]&&s[0]?" alert":""}"><div class="num">${s[0]}</div><span>${s[1]}</span></div>`).join("")}
+function list(){stats();const q=$("q").value.trim().toLowerCase(),fr=$("fr").value;
+ $("b-ex").textContent=R.some(r=>r.exemple)?"Supprimer les exemples":"Charger des exemples";
+ if(!R.length){$("list").innerHTML=`<div class="empty"><h3 style="font-size:20px">Aucun fournisseur pour l'instant</h3><p>Commencez par ceux qui détiennent des renseignements personnels : logiciel de paie, CRM, messagerie, hébergement, comptable externe, outils d'IA.</p><button class="pri" data-new>+ Ajouter un premier fournisseur</button></div>`;return}
+ const L=R.filter(f=>{const v=verdict(f)[0];return(!q||[f.nom,f.service].join(" ").toLowerCase().includes(q))&&(!fr||(fr==="eleve"&&inh(f)[0]==="Élevé")||(fr==="retard"&&late(f))||(fr==="remplacer"&&v.startsWith("Remplacer"))||(fr==="aevaluer"&&v==="À évaluer"))})
+  .sort((a,b)=>inh(b)[2]===inh(a)[2]?(a.nom||"").localeCompare(b.nom||""):inh(a)[2]-inh(b)[2]);
+ if(!L.length){$("list").innerHTML=`<div class="empty"><p>Aucun fournisseur ne correspond.</p></div>`;return}
+ $("list").innerHTML=`<div class="scroll"><table class="stack"><thead><tr><th>Fournisseur</th><th>Catégorie</th><th>Hébergement</th><th>Risque inhérent</th><th>Score</th><th>Recommandation</th><th>Prochaine révision</th></tr></thead><tbody>${L.map(f=>{const i=inh(f),s=score(f),v=verdict(f);
+  return `<tr data-id="${esc(f.id)}" tabindex="0"><td><b>${esc(f.nom||"(sans nom)")}</b>${f.exemple?' <span class="tag t-mute">Exemple</span>':""}<div class="sm">${esc(f.service)}</div></td><td>${esc(CATL[f.cat]||"")}</td><td class="nw">${esc(HEBL[f.heb]||"")}</td><td><span class="tag t-${i[1]}">${i[0]}</span></td><td class="n">${s===null?"–":Math.round(s*100)+" %"}</td><td><span class="tag t-${v[1]}">${esc(v[0])}</span></td><td class="nw${late(f)?" t-hot":""}">${fmt(due(f))||"–"}${late(f)?" · en retard":""}</td></tr>`}).join("")}</tbody></table></div>`}
+
+const PF=$("prof");
+function show(v){$("v-list").classList.toggle("hide",v!=="list");$("v-stats").classList.toggle("hide",v!=="list");$("v-form").classList.toggle("hide",v!=="form");window.scrollTo({top:0})}
+function openF(id){let f=R.find(x=>x.id===id);if(!f){f={id:"f"+Date.now().toString(36)+Math.random().toString(36).slice(2,5),nom:"",service:"",cat:"saas",heb:"nsp",data:"2",dep:"2",contact:"",date:today(),notes:"",ans:{}};R.push(f);save()}
+ cur=f.id;for(const el of PF.querySelectorAll("[name]"))el.value=f[el.name]??"";$("f-conf").classList.add("hide");$("f-del").classList.remove("hide");drawQ();side();show("form")}
+const F=()=>R.find(x=>x.id===cur);
+function drawQ(){const f=F(),c=ctx(f);$("f-title").textContent=f.nom||"Nouveau fournisseur";
+ $("qs").innerHTML=S.map(s=>{const sec=!s.when||c[s.when];const qs=s.q.filter(q=>applies(q,f));
+  return `<fieldset><legend>${esc(s.t)}</legend>${!sec||!qs.length?`<p class="na">${s.when==="ia"?"S'applique seulement aux outils d'intelligence artificielle.":"S'applique seulement si le fournisseur reçoit des renseignements personnels."}</p>`:qs.map(q=>{const v=(f.ans||{})[q.id];return `<div class="q${["non","nsp","partiel"].includes(v)?" gap":""}"><h3>${esc(q.x)}</h3><div class="ref">${esc(q.a)}${q.crit?' · <span class="crit">exigence essentielle</span>':""}</div><div class="opts" role="group" aria-label="Réponse">${O.filter(o=>o[0]!=="so"||q.na).map(o=>`<button type="button" data-q="${q.id}" data-v="${o[0]}" aria-pressed="${v===o[0]}">${o[1]}</button>`).join("")}</div><div class="tip"><b>À faire :</b> ${esc(q.r)}</div></div>`}).join("")}</fieldset>`}).join("")}
+function side(){const f=F(),i=inh(f),s=score(f),v=verdict(f),[n,t]=answered(f);
+ $("verd").className="verd "+v[1];$("verd").innerHTML=`<b>${esc(v[0])}</b><span style="font-size:14px">${esc(v[2])}</span>`;
+ $("kv").innerHTML=`<dt>Risque inhérent</dt><dd class="t-${i[1]}">${i[0]}</dd><dt>Score de sécurité</dt><dd>${s===null?"–":Math.round(s*100)+" %"}</dd><dt>Questions répondues</dt><dd>${n} / ${t}</dd><dt>Prochaine révision</dt><dd>${fmt(due(f))||"–"}</dd>`;
+ $("prog").style.width=(t?n/t*100:0)+"%";const c=clauses(f);$("cl").innerHTML=c.length?c.map(x=>`<li>${esc(x)}</li>`).join(""):'<li style="list-style:none;margin-left:-18px;color:var(--mute)">Aucune clause particulière à ce stade.</li>'}
+PF.addEventListener("input",e=>{const f=F();f[e.target.name]=e.target.value;f.modifie=new Date().toISOString();save();if(["cat","heb","data"].includes(e.target.name))drawQ();if(e.target.name==="nom")$("f-title").textContent=f.nom||"Nouveau fournisseur";side()});
+$("qs").addEventListener("click",e=>{const b=e.target.closest("button[data-q]");if(!b)return;const f=F();f.ans=f.ans||{};f.ans[b.dataset.q]=f.ans[b.dataset.q]===b.dataset.v?undefined:b.dataset.v;if(!f.ans[b.dataset.q])delete f.ans[b.dataset.q];save();
+ const box=b.closest(".q"),v=f.ans[b.dataset.q];box.classList.toggle("gap",["non","nsp","partiel"].includes(v));box.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.v===v)));side()});
+$("f-back").onclick=()=>{const f=F();if(f&&!f.nom&&!Object.keys(f.ans||{}).length){R=R.filter(x=>x.id!==f.id);save()}cur=null;show("list");list()};
+$("f-del").onclick=()=>{$("f-conf").classList.remove("hide");$("f-del").classList.add("hide")};$("f-no").onclick=()=>{$("f-conf").classList.add("hide");$("f-del").classList.remove("hide")};
+$("f-yes").onclick=()=>{R=R.filter(x=>x.id!==cur);save();cur=null;show("list");list();say("Fournisseur supprimé.")};
+$("new").onclick=()=>openF();
+$("list").addEventListener("click",e=>{if(e.target.closest("[data-new]"))return openF();const tr=e.target.closest("tr[data-id]");if(tr)openF(tr.dataset.id)});
+$("list").addEventListener("keydown",e=>{const tr=e.target.closest("tr[data-id]");if(tr&&(e.key==="Enter"||e.key===" ")){e.preventDefault();openF(tr.dataset.id)}});
+$("q").oninput=list;$("fr").oninput=list;
+
+/* exports */
+let blob=null;
+function out(t,d,x,file){$("out-t").textContent=t;$("out-d").textContent=d;$("out-x").value=x;blob=file;$("out").classList.remove("hide");$("out").scrollIntoView({block:"nearest"})}
+$("out-close").onclick=()=>$("out").classList.add("hide");
+async function copy(t,ok,el){try{await navigator.clipboard.writeText(t);say(ok,0,el)}catch(e){if(el==="fmsg"){say("Copie bloquée : sélectionnez les clauses dans le panneau.",1,el)}else{$("out-x").select();say("Sélectionnez le texte et copiez-le.",1)}}}
+$("out-cp").onclick=()=>copy($("out-x").value,"Copié.");
+$("out-dl").onclick=()=>{try{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([$("out-x").value],{type:blob[1]}));a.download=blob[0];document.body.append(a);a.click();a.remove();if(blob[0].endsWith(".json")){try{localStorage.setItem(KX,today())}catch(e){}}say("Téléchargement lancé. S'il ne démarre pas, utilisez Copier.")}catch(e){say("Téléchargement bloqué : utilisez Copier.",1)}};
+$("b-exp").onclick=()=>{if(!R.length)return say("Le registre est vide.",1);out("Sauvegarde du registre des fournisseurs (JSON)","Conservez ce fichier : il permet de tout restaurer avec « Importer une sauvegarde ».",JSON.stringify({outil:"fournisseurs",version:1,exporte:today(),fournisseurs:R},null,2),[`fournisseurs-${today()}.json`,"application/json"])};
+$("b-csv").onclick=()=>{if(!R.length)return say("Le registre est vide.",1);const q=v=>`"${String(v??"").replace(/"/g,'""')}"`;const H=["Fournisseur","Service","Catégorie","Hébergement","Données confiées","Dépendance","Risque inhérent","Score","Recommandation","Date d'évaluation","Prochaine révision","Écarts"];
+ const DL=["Aucune","Internes","Renseignements personnels","Renseignements personnels sensibles"],PL=["","Faible","Moyenne","Élevée"];
+ const rows=R.map(f=>{const s=score(f);return[f.nom,f.service,CATL[f.cat],HEBL[f.heb],DL[+f.data],PL[+f.dep],inh(f)[0],s===null?"":Math.round(s*100)+" %",verdict(f)[0],f.date,due(f),gaps(f).length].map(q).join(";")});
+ out("Registre des fournisseurs (CSV)","Pour Excel. Séparateur : point-virgule.","﻿"+[H.map(q).join(";"),...rows].join("\n"),[`fournisseurs-${today()}.csv`,"text/csv"])};
+$("b-imp").onclick=()=>$("file").click();
+$("file").onchange=e=>{const fl=e.target.files[0];if(!fl)return;const rd=new FileReader();rd.onload=()=>{try{const d=JSON.parse(rd.result),L=Array.isArray(d)?d:d.fournisseurs;if(!Array.isArray(L))throw 0;let n=0;for(const x of L){if(!x||!x.id)continue;const i=R.findIndex(r=>r.id===x.id);if(i>=0)R[i]=x;else R.push(x);n++}save();list();say(`${n} fournisseur${n>1?"s":""} importé${n>1?"s":""}.`)}catch(err){say("Fichier non reconnu.",1)}};rd.readAsText(fl);e.target.value=""};
+const EX=[{nom:"PaieNuage",service:"Logiciel de paie en ligne",cat:"saas",heb:"ca",data:"3",dep:"3",contact:"securite@exemple.com",notes:"Rapport SOC 2 Type II reçu.",ans:{g1:"oui",g2:"oui",g3:"partiel",d1:"oui",d2:"oui",d3:"oui",d4:"partiel",d5:"oui",a1:"oui",a2:"oui",a3:"oui",i1:"partiel",i2:"oui",i3:"oui",l1:"oui",l2:"non",l3:"oui"}},
+ {nom:"RédacIA",service:"Assistant de rédaction par IA",cat:"ia",heb:"hors",data:"2",dep:"1",contact:"",notes:"Version gratuite utilisée par l'équipe marketing.",ans:{g1:"nsp",g2:"partiel",g3:"nsp",d1:"oui",d2:"non",d3:"non",d4:"nsp",a1:"non",a2:"nsp",i1:"nsp",i2:"partiel",i3:"partiel",l1:"non",l2:"non",x1:"non",x2:"nsp",x4:"partiel"}}];
+$("b-ex").onclick=()=>{if(R.some(r=>r.exemple)){R=R.filter(r=>!r.exemple);save();list();return say("Exemples supprimés.")}const d=today();EX.forEach((e,i)=>R.push({...e,id:"ex"+i+Math.random().toString(36).slice(2,6),date:d,exemple:true}));save();list();say("Deux fournisseurs fictifs ajoutés, marqués « Exemple ».")};
+$("cp-cl").onclick=()=>{const f=F(),c=clauses(f);if(!c.length)return say("Aucune clause à copier.",1,"fmsg");copy(`Points à couvrir au contrat avec ${f.nom||"le fournisseur"} (à faire réviser par un conseiller juridique) :\n\n`+c.map((x,i)=>`${i+1}. ${x}`).join("\n"),"Clauses copiées.","fmsg")};
+
+/* PDF */
+let L=null;
+function lib(){if(window.jspdf)return Promise.resolve();if(L)return L;L=new Promise((ok,ko)=>{const x=document.createElement("script");x.src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js";x.onload=ok;x.onerror=()=>{L=null;ko()};document.head.append(x)});return L}
+function mk(){const {jsPDF}=window.jspdf,doc=new jsPDF({unit:"mm",format:"a4"}),M=18,W=174,B=278;
+ const C={ink:[6,34,46],hot:[255,46,126],ok:[11,122,90],mid:[163,95,0],mute:[70,98,110],line:[200,226,235],ice:[223,241,247],white:[255,255,255]};
+ const o={doc,M,W,y:22,C};o.col=c=>doc.setTextColor(...C[c]);o.fill=c=>doc.setFillColor(...C[c]);o.f=(s,st)=>{doc.setFont("helvetica",st||"normal");doc.setFontSize(s)};
+ o.need=h=>{if(o.y+h>B){doc.addPage();o.y=22}};
+ o.p=(t,op={})=>{const x=op.x??M,w=op.w??W,lh=op.lh??4.9;o.f(op.sz??10,op.st);o.col(op.c??"ink");for(const l of doc.splitTextToSize(String(t),w)){o.need(lh);doc.text(l,x,o.y);o.y+=lh}};
+ o.h=(t,n)=>{o.need(18);o.y+=4;o.f(14,"bold");o.col("ink");doc.text((n?n+". ":"")+t,M,o.y);o.fill("hot");doc.rect(M,o.y+2,14,1,"F");o.y+=9};
+ o.head=(t,s,l)=>{o.fill("ice");doc.rect(0,0,210,46,"F");o.fill("hot");doc.rect(M,13,4,22,"F");o.f(21,"bold");o.col("ink");doc.text(t,M+9,22);o.f(11);o.col("mute");doc.text(s,M+9,29);o.f(10);o.col("ink");doc.text(l,M+9,35);o.y=60};
+ o.foot=t=>{const N=doc.getNumberOfPages();for(let i=1;i<=N;i++){doc.setPage(i);o.f(8);o.col("mute");doc.text(t,M,289);doc.text(`Page ${i} / ${N}`,M+W,289,{align:"right"})}};
+ o.kv=(k,v,c)=>{o.need(7);o.f(10);o.col("mute");doc.text(k,M,o.y);o.f(10,"bold");o.col(c||"ink");doc.text(String(v||"—"),M+60,o.y);o.y+=6};
+ return o}
+const DL=["Aucune donnée de l'entreprise","Données internes, sans renseignements personnels","Renseignements personnels","Renseignements personnels sensibles"],PL=["","Faible","Moyenne","Élevée"];
+function rapport(){const f=F(),o=mk(),{doc,M,W}=o,i=inh(f),s=score(f),v=verdict(f),[n,t]=answered(f);let org="";try{org=localStorage.getItem("loi25-org")||""}catch(e){}
+ o.head("Évaluation de fournisseur",f.nom||"Fournisseur",`${org?org+"  ·  ":""}Évaluation du ${fmt(f.date)||"—"}  ·  Prochaine révision : ${fmt(due(f))||"—"}`);
+ const vc={hot:"hot",mid:"mid",ok:"ok",mute:"mute"}[v[1]];o.fill(vc);doc.roundedRect(M,o.y-6,W,20,2,2,"F");o.f(15,"bold");o.col("white");doc.text(v[0],M+5,o.y+1.5);o.f(9);doc.text(doc.splitTextToSize(v[2],W-10),M+5,o.y+7);o.y+=22;
+ o.h("Profil",1);o.kv("Service",f.service);o.kv("Catégorie",CATL[f.cat]);o.kv("Hébergement des données",HEBL[f.heb]);o.kv("Données confiées",DL[+f.data]);o.kv("Dépendance",PL[+f.dep]);o.kv("Personne-ressource",f.contact);
+ o.kv("Risque inhérent",i[0],i[1]);o.kv("Score de sécurité",s===null?"–":Math.round(s*100)+" %");o.kv("Questions répondues",`${n} / ${t}`);if(f.notes){o.y+=2;o.p("Notes : "+f.notes,{sz:9.5,c:"mute"})}
+ const g=gaps(f);o.h(g.length?`Écarts à corriger (${g.length})`:"Écarts à corriger",2);if(!g.length)o.p(n?"Aucun écart parmi les questions répondues.":"Évaluation non commencée.",{c:"mute"});
+ g.forEach((q,k)=>{const y0=o.y-4;o.need(18);o.f(10,"bold");o.col("ink");doc.text(`${k+1}. ${q.sec}  ·  ${q.a}${q.crit?"  ·  exigence essentielle":""}`,M+5,o.y);const a=O.find(z=>z[0]===f.ans[q.id])[1];o.f(9,"bold");o.col(f.ans[q.id]==="partiel"?"mid":"hot");doc.text(a,M+W,o.y,{align:"right"});o.y+=5.5;
+  o.p(q.x,{x:M+5,w:W-6});o.p("À faire : "+q.r,{x:M+5,w:W-6,st:"bold"});o.fill(f.ans[q.id]==="partiel"?"mid":"hot");doc.rect(M,y0,1.3,o.y-y0-2,"F");o.y+=4});
+ const c=clauses(f);o.h("Clauses à prévoir au contrat",3);if(!c.length)o.p("Aucune clause particulière.",{c:"mute"});c.forEach((x,k)=>{o.p(`${k+1}. ${x}`);o.y+=1.5});
+ o.y+=2;o.p("Ces points sont à couvrir dans l'entente avec le fournisseur ; ils ne constituent pas un contrat. Faites-les réviser par un conseiller juridique.",{sz:9,c:"mute",st:"italic"});
+ if(ctx(f).hors&&f.ans?.l2!=="oui"){o.y+=2;o.p("Rappel Loi 25, art. 17 : une EFVP est requise avant de communiquer des renseignements personnels hors Québec. Elle tient compte de la sensibilité des renseignements, de la finalité, des mesures de protection (y compris contractuelles) et du régime juridique applicable dans l'État de destination.",{sz:9.5})}
+ o.foot("Outil indépendant de la Trousse conformité Loi 25 · ne constitue pas un avis juridique");doc.save(`evaluation-${(f.nom||"fournisseur").toLowerCase().replace(/[^a-z0-9]+/g,"-")}-${today()}.pdf`)}
+function questionnaire(){const f=F(),o=mk(),{doc,M,W}=o;let org="";try{org=localStorage.getItem("loi25-org")||""}catch(e){}
+ o.head("Questionnaire de sécurité fournisseur",`À l'intention de : ${f.nom||"________________"}`,`${org?"Demandé par "+org+"  ·  ":""}${f.service?"Service : "+f.service+"  ·  ":""}${fmt(today())}`);
+ o.p("Merci de répondre à chaque question en cochant une case, et d'ajouter tout commentaire ou pièce justificative utile (rapport SOC 2, certificat ISO/IEC 27001, politique de sécurité, modèle de contrat). Vos réponses nous aident à respecter nos obligations, notamment selon la Loi 25 du Québec.",{c:"mute"});o.y+=2;
+ o.f(10);o.col("ink");o.need(20);doc.text("Nom et fonction du répondant : ______________________________________________",M,o.y);o.y+=8;doc.text("Courriel : ______________________________    Date : _______________",M,o.y);o.y+=4;
+ let sec="",k=0;for(const q of AQ(f)){if(q.sec!==sec){sec=q.sec;o.h(sec)}k++;o.f(10);const ls=doc.splitTextToSize(`${k}. ${q.x}`,W);o.need(ls.length*4.8+16);o.f(10);o.col("ink");doc.text(ls,M,o.y);o.y+=ls.length*4.8+1.5;
+  let x=M;doc.setDrawColor(...o.C.ink);for(const l of ["Oui","En partie","Non",...(q.na?["Sans objet"]:[])]){doc.rect(x,o.y-3,3.4,3.4);o.f(9);doc.text(l,x+5,o.y);x+=doc.getTextWidth(l)+13}
+  o.y+=6;doc.setDrawColor(...o.C.line);doc.line(M,o.y,M+W,o.y);o.f(8);o.col("mute");doc.text("Commentaire ou pièce jointe",M,o.y-1.2);o.y+=6}
+ o.foot("Questionnaire généré par la Trousse conformité Loi 25 (outil open source)");doc.save(`questionnaire-${(f.nom||"fournisseur").toLowerCase().replace(/[^a-z0-9]+/g,"-")}.pdf`)}
+for(const [id,fn,label] of [["pdf-r",rapport,"Rapport d'évaluation (PDF)"],["pdf-q",questionnaire,"Questionnaire à envoyer au fournisseur (PDF)"]])
+ $(id).onclick=async()=>{const b=$(id);b.disabled=true;b.textContent="Préparation du PDF…";try{await lib();fn();say("PDF téléchargé.",0,"fmsg")}catch(e){console.error(e);say("Le PDF n'a pas pu être créé (connexion ou navigateur).",1,"fmsg")}finally{b.disabled=false;b.textContent=label}};
+list();
+}
+</script>
+</body>
+</html>
