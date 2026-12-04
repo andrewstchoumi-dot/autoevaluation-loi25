@@ -1,5 +1,9 @@
 # Historique des versions
 
+## 0.7.0 (2026-12-04)
+
+- Nouvel outil : EFVP guidée (`/efvp/`), en étapes, avec analyse de l'art. 17, volet IA, lien avec le registre des fournisseurs, registre des risques généré à partir des écarts et rapport PDF.
+
 ## 0.6.0 (2026-12-04)
 
 - Nouvel outil : évaluation des fournisseurs (`/fournisseurs/`), avec risque inhérent, questions conditionnelles (Loi 25, art. 17, IA), recommandation, clauses contractuelles, rapport PDF et questionnaire PDF à envoyer.

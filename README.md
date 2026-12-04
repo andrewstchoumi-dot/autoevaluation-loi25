@@ -9,8 +9,9 @@
 | Contrôles cyber de base | Mesurer sa maturité en cybersécurité selon les 13 contrôles de base du Centre canadien pour la cybersécurité | `/cyber/` |
 | Réponse aux incidents | Bâtir son plan d'intervention (PDF à imprimer) et animer des exercices sur table avec compte rendu | `/reponse/` |
 | Évaluation des fournisseurs | Évaluer le risque de chaque fournisseur, préparer les clauses contractuelles et envoyer un questionnaire de sécurité | `/fournisseurs/` |
+| EFVP guidée | Réaliser une évaluation des facteurs relatifs à la vie privée pas à pas, avec registre des risques et rapport PDF | `/efvp/` |
 
-D'autres outils suivront : EFVP guidée, politique d'usage de l'IA générative.
+Prochain outil prévu : politique d'usage de l'IA générative.
 
 ## Autoévaluation Loi 25
 
@@ -70,6 +71,15 @@ Un registre de vos fournisseurs (logiciels en ligne, infonuagique, TI externalis
 - une **recommandation** (accepter, accepter sous conditions, remplacer) et les **clauses à prévoir au contrat** selon les écarts ;
 - deux PDF : le **rapport d'évaluation** et le **questionnaire de sécurité** à envoyer au fournisseur.
 
+## EFVP guidée
+
+Une évaluation des facteurs relatifs à la vie privée (LPRPSP, art. 3.3 et 17) en huit ou neuf étapes : projet, renseignements visés, flux et hébergement, collecte et consentement, nécessité et conservation, sécurité et droits, intelligence artificielle (si le projet en utilise), risques, avis et décision.
+
+- Les fournisseurs évalués dans l'outil Fournisseurs peuvent être reliés au projet.
+- L'analyse de l'art. 17 apparaît dès qu'une communication hors Québec est prévue.
+- Les écarts se transforment en un clic en registre de risques (probabilité, gravité, mesure, responsable, niveau résiduel).
+- Le rapport PDF reprend toute l'analyse, l'avis du responsable et la décision.
+
 ## Utiliser les outils
 
 **En ligne :** activez GitHub Pages sur ce dépôt (voir plus bas), puis ouvrez l'adresse fournie.
@@ -98,7 +108,8 @@ Les contributions sont les bienvenues, surtout de la part de professionnels de l
 - [ ] Version anglaise
 - [ ] Profils par taille d'entreprise (travailleur autonome, PME, entreprise de 100 employés et plus)
 - [ ] Rapport téléchargeable en PDF
-- [ ] Gabarits liés à chaque écart : politique de confidentialité, registre des incidents, EFVP
+- [ ] Gabarits liés à chaque écart : politique de confidentialité, politique de gouvernance
+- [x] Registre des incidents et EFVP guidée
 - [ ] Module pour les organismes publics (Loi sur l'accès)
 - [x] Autoévaluation des contrôles de base du Centre canadien pour la cybersécurité
 

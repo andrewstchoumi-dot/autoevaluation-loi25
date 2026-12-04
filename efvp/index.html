@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EFVP guidée</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: pédagogue et rigoureux — on guide un non-juriste sans rien perdre de ce qu'un auditeur attend.
+   IDEA: le dossier d'analyse d'un projet, chapitre par chapitre, avec la balance des risques en marge.
+   PICTURE: l'outil lui-même — étapes numérotées en haut, une étape à la fois, synthèse vivante à droite.
+   COLOUR and TYPE: glace #dff1f7, encre #06222e, rose vif #ff2e7e ; Space Grotesk + Inter (identité de la trousse).
+   LAYOUT: liste des EFVP ; éditeur en deux colonnes au-delà de 900px, une colonne en dessous. */
+:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--card:light-dark(#fff,#0c3242);--ink:light-dark(#06222e,#e6f4f9);--mute:light-dark(#3d5a66,#9dbcc8);--line:light-dark(#b9dbe7,#1d4b5c);--hot:#ff2e7e;--ok:light-dark(#0b7a5a,#4fd1a5);--mid:light-dark(#a35f00,#ffb547)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.num{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;line-height:1.1;text-wrap:balance;margin:0}
+.band{padding:clamp(20px,3.5vw,48px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--ink);background:transparent;font-weight:500}
+button.pri{background:var(--ink);color:var(--bg);font-weight:600}button.danger{border-color:var(--hot);color:var(--hot)}button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+input,select,textarea{font-size:16px;min-height:44px;padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);width:100%}
+textarea{min-height:84px;resize:vertical}.hide{display:none!important}.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.topnav{background:var(--ink);color:var(--bg);position:sticky;top:0;z-index:10}
+.topnav .in{max-width:1240px;margin:0 auto;width:100%;display:flex;align-items:center;gap:16px;min-height:60px;padding:0 max(5vw,16px)}
+.brand{font:600 17px "Space Grotesk",Inter,sans-serif;color:var(--bg);text-decoration:none;white-space:nowrap;display:flex;align-items:center;gap:8px}
+.brand i{width:12px;height:12px;border-radius:3px;background:var(--hot);display:block}
+.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1}
+.tabs a{flex:none;display:flex;align-items:center;min-height:44px;padding:0 12px;border-radius:999px;font-size:14.5px;font-weight:500;color:var(--bg);text-decoration:none;white-space:nowrap}
+.tabs a:hover{background:color-mix(in srgb,var(--bg) 14%,transparent)}
+.tabs a[aria-current=page]{background:var(--bg);color:var(--ink)}
+@media(max-width:700px){.topnav .in{flex-direction:column;align-items:stretch;gap:0;padding-top:8px}.tabs{padding-bottom:8px}}
+</style>
+<nav class="topnav" aria-label="Outils de la trousse"><div class="in"><a class="brand" href="../"><i></i>Trousse conformité Loi 25</a><div class="tabs"><a href="../">Autoévaluation Loi 25</a><a href="../registre/">Registre des incidents</a><a href="../cyber/">Contrôles cyber</a><a href="../reponse/">Réponse aux incidents</a><a href="../fournisseurs/">Fournisseurs</a><a href="./" aria-current="page">EFVP</a></div></div></nav>
+
+<style>
+header.band{padding-bottom:8px}header h1{font-size:clamp(30px,4.6vw,46px)}
+header p{max-width:74ch;color:var(--mute);margin:10px 0 0;font-size:17px}
+.when{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.when span{font-size:14px;padding:6px 12px;border-radius:999px;background:var(--card);border:1px solid var(--line)}
+</style>
+<header class="band"><div class="wrap">
+  <h1>EFVP guidée</h1>
+  <p>L'évaluation des facteurs relatifs à la vie privée (EFVP) analyse, avant de le lancer, l'effet d'un projet sur les renseignements personnels. Elle doit être proportionnée à la sensibilité, à la finalité, à la quantité, à la répartition et au support des renseignements (LPRPSP, art. 3.3).</p>
+  <div class="when"><span>Obligatoire pour un projet d'acquisition, de développement ou de refonte d'un système impliquant des renseignements personnels (art. 3.3)</span><span>Avant toute communication hors Québec (art. 17)</span></div>
+</div></header>
+
+<style>
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:13px;font-weight:600;color:var(--mute)}
+tbody tr{cursor:pointer}tbody tr:hover{background:color-mix(in srgb,var(--line) 35%,transparent)}.nw{white-space:nowrap}.sm{font-size:13px;color:var(--mute)}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;border:1px solid currentColor;white-space:nowrap}
+.t-hot{color:var(--hot)}.t-ok{color:var(--ok)}.t-mid{color:var(--mid)}.t-mute{color:var(--mute)}
+.empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:32px;text-align:center}.empty p{color:var(--mute);margin:8px auto 16px;max-width:56ch}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.tools button{font-size:14px;min-height:40px;padding:6px 12px;border-color:var(--line)}
+.msg{font-size:14px;color:var(--ok);min-height:20px;margin-top:8px}
+.box{display:none;margin-top:12px}.box.on{display:block}.box textarea{font:13px/1.4 ui-monospace,monospace;min-height:120px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 12px;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<main class="band" style="padding-top:8px" id="v-list"><div class="wrap">
+  <div class="bar"><button class="pri" id="new">+ Nouvelle EFVP</button></div>
+  <div id="list"></div>
+  <div class="tools"><button id="b-exp">Exporter (sauvegarde)</button><button id="b-imp">Importer une sauvegarde</button><input type="file" id="file" accept=".json,application/json" class="hide"><button id="b-ex">Charger un exemple</button></div>
+  <div class="box" id="box"><textarea id="boxt" readonly aria-label="Sauvegarde"></textarea></div>
+  <div class="msg" id="msg" aria-live="polite"></div>
+</div></main>
+
+<style>
+.steps{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:16px;scrollbar-width:thin}
+.steps button{flex:none;min-height:40px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);font-size:14px;display:flex;gap:6px;align-items:center;background:var(--card)}
+.steps button b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--line);font-size:12px}
+.steps button.done b{background:var(--ok);color:#fff}
+.steps button[aria-current=step]{background:var(--ink);color:var(--bg);border-color:var(--ink)}.steps button[aria-current=step] b{background:var(--hot);color:#fff}
+.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;align-items:start}
+@media(min-width:900px){.grid{grid-template-columns:minmax(0,1fr) 330px}.side{position:sticky;top:76px;max-height:calc(100vh - 92px);overflow-y:auto;border-radius:16px}}
+.card{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:clamp(16px,2.4vw,24px)}
+.card h2{font-size:clamp(22px,3vw,28px);margin-bottom:6px}.intro{color:var(--mute);margin:0 0 16px;max-width:70ch}
+label.f{display:block;margin-bottom:14px;font-weight:500;font-size:15px}label.f>input,label.f>select,label.f>textarea{margin-top:6px;font-weight:400}
+.help{font-size:13px;color:var(--mute);font-weight:400;margin-top:4px}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}@media(max-width:640px){.g2{grid-template-columns:minmax(0,1fr)}}
+.grp{margin-bottom:16px}.grp>b{display:block;font-size:15px;font-weight:500;margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{display:flex;gap:6px;align-items:center;border:1px solid var(--line);border-radius:999px;padding:6px 12px;min-height:40px;font-size:14px;cursor:pointer;background:var(--card)}
+.chips input{width:18px;min-height:18px;height:18px;flex:none}.chips label:has(input:checked){background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chips .s{font-size:11px;font-weight:700;color:var(--hot)}.chips label:has(input:checked) .s{color:#ffb3cf}
+.sw{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border:1px solid var(--line);border-radius:10px;margin-bottom:14px;cursor:pointer}
+.sw input{width:20px;min-height:20px;height:20px;flex:none;margin-top:2px}.sw span{font-size:15px}.sw small{display:block;color:var(--mute);font-size:13px}
+.q{padding:14px 0;border-top:1px solid var(--line)}.q:first-of-type{border-top:0}
+.q h3{font:500 15.5px/1.45 Inter,sans-serif}.q .ref{font-size:13px;color:var(--mute);margin:3px 0 10px}.crit{color:var(--hot);font-weight:600}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.opts button{min-height:40px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);font-size:14px}
+.opts button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.opts button[data-v=non][aria-pressed=true],.opts button[data-v=nsp][aria-pressed=true]{background:var(--hot);border-color:var(--hot);color:#fff}
+.tip{display:none;margin-top:10px;font-size:14px;padding:8px 12px;border-radius:8px;background:color-mix(in srgb,var(--hot) 10%,transparent);border-left:3px solid var(--hot)}.q.gap .tip{display:block}
+.note{font-size:14px;padding:10px 12px;border-radius:8px;background:color-mix(in srgb,var(--line) 35%,transparent);margin:0 0 14px}
+.sup{display:grid;gap:6px;margin-top:6px}.sup label{display:flex;gap:10px;align-items:center;padding:8px 12px;border:1px solid var(--line);border-radius:10px;font-size:14px;cursor:pointer}
+.sup input{width:18px;min-height:18px;height:18px;flex:none}.sup small{color:var(--mute)}
+.risk{border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px}
+.risk .rh{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:8px}
+.r4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}@media(max-width:640px){.r4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.r4 label{font-size:13px;font-weight:500}.r4 select,.r4 input{margin-top:4px;font-size:15px}
+.nav2{display:flex;justify-content:space-between;gap:8px;margin-top:18px;flex-wrap:wrap}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:14px;margin:12px 0}.kv dt{color:var(--mute)}.kv dd{margin:0;font-weight:600;text-align:right}
+.prog{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin:6px 0 12px}.prog i{display:block;height:100%;background:var(--ok);transition:width .3s}
+.hint{font-size:14px;padding:10px 12px;border-radius:8px;border-left:3px solid var(--mid);background:color-mix(in srgb,var(--mid) 10%,transparent);margin:10px 0}
+.hint.hot{border-color:var(--hot);background:color-mix(in srgb,var(--hot) 10%,transparent)}.hint.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 10%,transparent)}
+.col{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+</style>
+<section class="band hide" style="padding-top:8px" id="v-ed"><div class="wrap">
+  <div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:14px"><h2 id="e-title" style="font-size:clamp(22px,3vw,30px)"></h2><button id="back">← Toutes les EFVP</button></div>
+  <div class="steps" id="steps" role="tablist" aria-label="Étapes"></div>
+  <div class="grid">
+    <div><div class="card" id="body"></div>
+      <div class="nav2"><button id="prev">← Étape précédente</button><button class="pri" id="next">Étape suivante →</button></div></div>
+    <aside class="side"><div class="panel" aria-live="polite">
+      <h3 style="font-size:19px">Synthèse</h3>
+      <div class="prog"><i id="sprog"></i></div>
+      <dl class="kv" id="skv"></dl>
+      <div id="shint"></div>
+      <div class="col"><button class="pri" id="pdf">Télécharger le rapport d'EFVP (PDF)</button><button class="danger" id="del">Supprimer cette EFVP</button>
+      <span class="hide" id="conf" style="font-size:14px;display:flex;gap:8px;align-items:center;flex-wrap:wrap">Supprimer définitivement ? <button class="danger" id="yes">Oui</button><button id="no">Non</button></span></div>
+      <div class="msg" id="emsg"></div>
+    </div></aside>
+  </div>
+</div></section>
+
+<style>footer{font-size:14px;color:var(--mute)}footer p{max-width:78ch;margin:0 0 8px}footer a{color:var(--ink)}</style>
+<footer class="band" style="padding-top:0"><div class="wrap">
+  <p>Références : <a href="https://www.legisquebec.gouv.qc.ca/fr/document/lc/P-39.1">LPRPSP</a>, notamment art. 3.3, 8, 8.1, 9.1, 12, 12.1, 14, 17, 18.3, 23 et 27 · <a href="https://www.cai.gouv.qc.ca/">Commission d'accès à l'information</a> (guide d'accompagnement sur l'EFVP).</p>
+  <p>Cet outil structure l'analyse ; il ne remplace pas le jugement du responsable de la protection des renseignements personnels ni un avis juridique pour un projet à fort enjeu. Projet open source : code MIT, contenu CC BY 4.0.</p>
+</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pad=n=>String(n).padStart(2,"0");
+const today=()=>{const d=new Date();return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`};
+const fmt=s=>{if(!s)return "";const [y,m,d]=s.split("-");return `${d}/${m}/${y}`};
+const KEY="efvp-liste";let E=[];try{E=JSON.parse(localStorage.getItem(KEY)||"[]");if(!Array.isArray(E))E=[]}catch(e){E=[]}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(E))}catch(e){}};
+let SUP=[];try{SUP=JSON.parse(localStorage.getItem("fournisseurs-registre")||"[]");if(!Array.isArray(SUP))SUP=[]}catch(e){SUP=[]}
+const HEBL={qc:"Québec",ca:"Canada (hors Québec)",hors:"Hors du Canada",nsp:"Inconnu"};
+const O=[["oui","Oui",1],["partiel","En partie",.5],["non","Non",0],["nsp","Je ne sais pas",0],["so","Sans objet",null]];
+const CATS=[["id","Identité et coordonnées",0],["gouv","Identifiants gouvernementaux (NAS, permis, passeport)",1],["fin","Renseignements financiers ou bancaires",1],["sante","Santé",1],["bio","Biométrie (empreintes, visage, voix)",1],["loc","Géolocalisation",0],["comp","Comportement, navigation ou profilage",0],["rh","Emploi et dossiers RH",0],["enf","Renseignements sur des mineurs de moins de 14 ans",1],["autre","Autres",0]];
+const VOL=[["1","Moins de 100 personnes"],["2","De 100 à 1 000"],["3","De 1 000 à 10 000"],["4","Plus de 10 000"]];
+const TYPES=[["acq","Acquisition d'un système ou d'un logiciel"],["dev","Développement d'un système"],["ref","Refonte d'un système"],["pes","Prestation électronique de services"],["hq","Communication de renseignements hors Québec"],["autre","Autre projet"]];
+const Q=[
+ {st:"projet",id:"p1",w:3,crit:1,a:"art. 3.3",x:"Le responsable de la protection des renseignements personnels a été consulté dès le début du projet.",r:"Consultez le responsable maintenant et notez la date ; documentez son avis à l'étape « Avis et décision ».",rk:"Analyse menée sans le responsable de la protection des renseignements personnels"},
+ {st:"flux",id:"f1",w:3,crit:1,when:"hors",a:"art. 17",x:"L'évaluation tient compte de la sensibilité des renseignements, de la finalité, des mesures de protection, y compris contractuelles, et du régime juridique applicable dans l'État de destination, dont ses principes de protection.",r:"Complétez l'analyse des quatre facteurs de l'art. 17 et consignez la conclusion sur le caractère adéquat de la protection.",rk:"Protection insuffisante des renseignements communiqués hors Québec"},
+ {st:"flux",id:"f2",w:3,crit:1,when:"hors",a:"art. 17",x:"Une entente écrite encadre la communication hors Québec et tient compte des résultats de l'évaluation.",r:"Concluez une entente écrite avec le destinataire avant la communication.",rk:"Communication hors Québec sans entente écrite"},
+ {st:"flux",id:"f3",w:2,when:"sup",a:"art. 18.3",x:"Les fournisseurs qui traiteront les renseignements sont liés par une entente écrite : mesures de protection, usage limité au mandat, destruction en fin de contrat.",r:"Faites signer une entente écrite à chaque fournisseur (voir l'outil Fournisseurs).",rk:"Fournisseur non encadré par contrat"},
+ {st:"collecte",id:"c1",w:3,crit:1,a:"art. 8",x:"Les personnes sont informées, au moment de la collecte, des fins, des moyens, de leurs droits, des tiers concernés et, s'il y a lieu, d'une communication hors Québec.",r:"Rédigez l'avis de collecte et intégrez-le au formulaire ou à l'interface.",rk:"Personnes mal informées de l'utilisation de leurs renseignements"},
+ {st:"collecte",id:"c2",w:3,crit:1,a:"art. 14",x:"Le consentement est manifeste, libre, éclairé, demandé pour chaque fin, et exprès pour les renseignements sensibles ; sinon, une exception prévue par la loi s'applique et elle est documentée.",r:"Revoyez les consentements : une demande par fin, en termes simples, exprès pour les renseignements sensibles.",rk:"Consentement invalide ou absent"},
+ {st:"collecte",id:"c3",w:2,a:"art. 12",x:"Si des renseignements déjà détenus sont réutilisés à une nouvelle fin, celle-ci est compatible avec la fin initiale, ou un nouveau consentement est obtenu.",na:1,r:"Vérifiez la compatibilité de la nouvelle fin ou obtenez un consentement.",rk:"Usage secondaire non autorisé"},
+ {st:"collecte",id:"c4",w:2,when:"enf",a:"art. 4.1",x:"Pour les mineurs de moins de 14 ans, le consentement est donné par le titulaire de l'autorité parentale.",r:"Prévoyez le consentement parental et sa vérification.",rk:"Renseignements de mineurs recueillis sans consentement parental"},
+ {st:"collecte",id:"c5",w:2,na:1,a:"art. 8.1",x:"Les fonctions permettant d'identifier, de localiser ou de profiler une personne sont désactivées par défaut, et la personne en est informée.",r:"Désactivez ces fonctions par défaut et informez la personne de la façon de les activer.",rk:"Profilage ou localisation activés à l'insu des personnes"},
+ {st:"collecte",id:"c6",w:2,na:1,a:"art. 9.1",x:"Si le produit ou service technologique est offert au public, ses paramètres assurent par défaut le plus haut niveau de confidentialité.",r:"Réglez les paramètres par défaut au niveau le plus protecteur.",rk:"Paramètres de confidentialité trop permissifs par défaut"},
+ {st:"collecte",id:"c7",w:1,a:"art. 8.2",x:"La politique de confidentialité sera mise à jour pour refléter ce projet.",r:"Mettez à jour la politique de confidentialité avant le lancement.",rk:"Politique de confidentialité non à jour"},
+ {st:"necess",id:"n1",w:3,crit:1,a:"Principe de nécessité",x:"Chaque renseignement recueilli est nécessaire aux fins du projet ; les renseignements « utiles un jour » sont exclus.",r:"Retirez du projet tout renseignement qui n'est pas nécessaire aux fins déclarées.",rk:"Collecte excessive de renseignements"},
+ {st:"necess",id:"n2",w:2,a:"Bonne pratique",x:"Des solutions moins intrusives ont été envisagées : moins de données, données agrégées, pseudonymisation.",r:"Documentez les solutions moins intrusives envisagées et pourquoi elles ont été retenues ou écartées.",rk:"Atteinte à la vie privée plus grande que nécessaire"},
+ {st:"necess",id:"n3",w:3,crit:1,a:"art. 23",x:"Une durée de conservation est fixée, et les renseignements seront détruits ou anonymisés une fois les fins accomplies.",r:"Fixez la durée de conservation et le mode de destruction ou d'anonymisation.",rk:"Conservation au-delà du nécessaire"},
+ {st:"necess",id:"n4",w:1,na:1,a:"art. 23",x:"Si des données anonymisées sont utilisées, l'anonymisation est irréversible et suit les meilleures pratiques.",r:"Validez la méthode d'anonymisation selon le règlement applicable.",rk:"Réidentification possible de données dites anonymes"},
+ {st:"secu",id:"s1",w:3,crit:1,a:"art. 10",x:"Des mesures de sécurité proportionnées à la sensibilité sont prévues : chiffrement, contrôle des accès, authentification multifacteur.",r:"Définissez les mesures de sécurité avec le responsable TI (voir l'outil Contrôles cyber).",rk:"Accès non autorisé ou fuite de renseignements"},
+ {st:"secu",id:"s2",w:2,a:"art. 10",x:"Les accès sont limités aux personnes qui en ont besoin, et ils sont journalisés.",r:"Établissez les profils d'accès et activez la journalisation.",rk:"Consultation abusive par des employés"},
+ {st:"secu",id:"s3",w:3,crit:1,a:"art. 3.5 à 3.8",x:"Le projet est couvert par la procédure de gestion des incidents de confidentialité et par le registre des incidents.",r:"Intégrez le projet à la procédure d'incident et au registre (voir l'outil Registre).",rk:"Incident mal géré ou non déclaré"},
+ {st:"secu",id:"s4",w:2,a:"art. 3.3",x:"Le système permet de communiquer à une personne ses renseignements informatisés dans un format technologique structuré et couramment utilisé.",r:"Prévoyez une fonction d'exportation des données d'une personne (portabilité).",rk:"Impossibilité de respecter le droit à la portabilité"},
+ {st:"secu",id:"s5",w:2,a:"art. 27 et suiv.",x:"Les demandes d'accès et de rectification pourront être traitées dans les 30 jours.",r:"Vérifiez que le système permet de retrouver, extraire et corriger les renseignements d'une personne.",rk:"Droits d'accès et de rectification non respectés"},
+ {st:"ia",id:"x1",w:3,crit:1,a:"art. 12",x:"La réutilisation de renseignements déjà détenus pour entraîner ou alimenter le système d'IA repose sur un consentement ou une exception documentée.",na:1,r:"Documentez la base de la réutilisation ou obtenez un consentement.",rk:"Réutilisation non autorisée de renseignements pour l'IA"},
+ {st:"ia",id:"x2",w:3,crit:1,a:"art. 18.3",x:"Le fournisseur d'IA n'utilise pas vos données pour entraîner ses propres modèles, par paramètre ou par contrat.",r:"Désactivez l'entraînement ou choisissez une offre qui l'exclut par contrat.",rk:"Renseignements réutilisés par le fournisseur d'IA"},
+ {st:"ia",id:"x3",w:3,na:1,a:"art. 12.1",x:"Pour toute décision fondée exclusivement sur un traitement automatisé : la personne en est informée, peut connaître les renseignements utilisés et les principaux facteurs, et peut obtenir une révision par un membre du personnel.",r:"Prévoyez l'avis, l'explication sur demande et la révision humaine exigés par l'art. 12.1.",rk:"Décision automatisée opaque ou sans recours"},
+ {st:"ia",id:"x4",w:2,a:"Bonne pratique",x:"Les risques de biais et d'erreurs ont été évalués, et un humain vérifie les résultats importants.",r:"Testez le système sur des cas variés et instaurez une vérification humaine.",rk:"Résultats biaisés ou erronés"},
+ {st:"ia",id:"x5",w:2,a:"Bonne pratique",x:"La conservation des requêtes, des résultats et des journaux est limitée et documentée.",r:"Réglez et documentez les durées de conservation du fournisseur d'IA.",rk:"Conservation excessive des requêtes et journaux"}];
+const STEPS=[["projet","Projet"],["rp","Renseignements"],["flux","Flux et hébergement"],["collecte","Collecte et consentement"],["necess","Nécessité et conservation"],["secu","Sécurité et droits"],["ia","Intelligence artificielle"],["risques","Risques"],["decision","Avis et décision"]];
+const lvl=n=>n>=6?["Élevé","hot"]:n>=3?["Modéré","mid"]:["Faible","ok"];
+let cur=null,step=0;const X=()=>E.find(e=>e.id===cur);
+const flags=e=>({hors:!!e.hors,ia:!!e.ia,enf:(e.cats||[]).includes("enf"),sup:(e.sup||[]).length>0});
+const qs=e=>{const f=flags(e);return Q.filter(q=>!q.when||f[q.when]).filter(q=>q.st!=="ia"||e.ia)};
+function sens(e){const c=e.cats||[];const s=CATS.filter(x=>x[2]&&c.includes(x[0])).length;if(s||(+e.vol>=4&&c.length))return["Élevée","hot"];if(+e.vol>=3||c.includes("loc")||c.includes("comp")||e.ia)return["Moyenne","mid"];return c.length?["Faible","ok"]:["À préciser","mute"]}
+function score(e){let g=0,m=0;for(const q of qs(e)){const v=(e.ans||{})[q.id];if(!v||v==="so")continue;m+=q.w;g+=q.w*O.find(o=>o[0]===v)[2]}return m?g/m:null}
+const gaps=e=>qs(e).filter(q=>["non","nsp","partiel"].includes((e.ans||{})[q.id]));
+const resid=e=>(e.risques||[]).map(r=>r.res||lvl((+r.p||0)*(+r.g||0))[0]);
+function done(e,k){const a=e.ans||{};if(k==="projet")return !!(e.titre&&e.fins&&a.p1);if(k==="rp")return (e.cats||[]).length&&!!e.vol;if(k==="flux")return !!e.stock&&qs(e).filter(q=>q.st==="flux").every(q=>a[q.id]);if(k==="risques")return (e.risques||[]).length>0;if(k==="decision")return !!e.decision;return qs(e).filter(q=>q.st===k).every(q=>a[q.id])}
+const visSteps=e=>STEPS.filter(s=>s[0]!=="ia"||e.ia);
+
+/* liste */
+function say(t,bad,el){const m=$(el||"msg");m.textContent=t;m.style.color=bad?"var(--hot)":"var(--ok)"}
+const DEC={"":["En cours","mute"],ok:["Approuvé","ok"],cond:["Approuvé sous conditions","mid"],non:["Non approuvé","hot"],rev:["À revoir","mid"]};
+function list(){$("b-ex").textContent=E.some(e=>e.exemple)?"Supprimer l'exemple":"Charger un exemple";
+ if(!E.length){$("list").innerHTML=`<div class="empty"><h3 style="font-size:20px">Aucune EFVP pour l'instant</h3><p>Nouveau logiciel de paie, CRM, outil d'IA, site transactionnel, migration vers le nuage : commencez une EFVP dès le début du projet, quand il est encore facile d'en changer la conception.</p><button class="pri" data-new>+ Commencer une EFVP</button></div>`;return}
+ $("list").innerHTML=`<div class="scroll"><table class="stack"><thead><tr><th>Projet</th><th>Sensibilité</th><th>Conformité</th><th>Risques résiduels élevés</th><th>Décision</th><th>Mise à jour</th></tr></thead><tbody>${E.slice().sort((a,b)=>(b.modifie||"").localeCompare(a.modifie||"")).map(e=>{const s=sens(e),sc=score(e),hi=resid(e).filter(x=>x==="Élevé").length,d=DEC[e.decision||""];
+  return `<tr data-id="${esc(e.id)}" tabindex="0"><td><b>${esc(e.titre||"(sans titre)")}</b>${e.exemple?' <span class="tag t-mute">Exemple</span>':""}${e.ia?' <span class="tag t-mid">IA</span>':""}${e.hors?' <span class="tag t-mid">Hors Québec</span>':""}</td><td><span class="tag t-${s[1]}">${s[0]}</span></td><td class="nw">${sc===null?"–":Math.round(sc*100)+" %"}</td><td>${hi?`<span class="tag t-hot">${hi}</span>`:"0"}</td><td><span class="tag t-${d[1]}">${d[0]}</span></td><td class="nw">${fmt((e.modifie||"").slice(0,10))}</td></tr>`}).join("")}</tbody></table></div>`}
+
+/* éditeur */
+function show(v){$("v-list").classList.toggle("hide",v!=="list");$("v-ed").classList.toggle("hide",v!=="ed");window.scrollTo({top:0})}
+function openE(id){let e=E.find(x=>x.id===id);if(!e){e={id:"e"+Date.now().toString(36)+Math.random().toString(36).slice(2,5),titre:"",types:[],cats:[],sources:[],sup:[],ans:{},risques:[],debut:today(),modifie:new Date().toISOString()};E.push(e);save()}cur=e.id;step=0;$("conf").classList.add("hide");$("del").classList.remove("hide");draw();show("ed")}
+const chk=(arr,val,label,extra="")=>`<label><input type="checkbox" data-arr="${arr}" value="${val}" ${(X()[arr]||[]).includes(val)?"checked":""}> ${label}${extra}</label>`;
+const inp=(k,label,ph="",type="text",help="")=>`<label class="f">${label}<input type="${type}" data-k="${k}" value="${esc(X()[k]||"")}" placeholder="${esc(ph)}">${help?`<div class="help">${help}</div>`:""}</label>`;
+const ta=(k,label,ph="",help="")=>`<label class="f">${label}<textarea data-k="${k}" placeholder="${esc(ph)}">${esc(X()[k]||"")}</textarea>${help?`<div class="help">${help}</div>`:""}</label>`;
+const sel=(k,label,opts,help="")=>`<label class="f">${label}<select data-k="${k}"><option value="">Choisir…</option>${opts.map(o=>`<option value="${o[0]}" ${X()[k]===o[0]?"selected":""}>${o[1]}</option>`).join("")}</select>${help?`<div class="help">${help}</div>`:""}</label>`;
+const sw=(k,label,small)=>`<label class="sw"><input type="checkbox" data-bool="${k}" ${X()[k]?"checked":""}><span>${label}<small>${small}</small></span></label>`;
+function qhtml(k){const e=X();const L=qs(e).filter(q=>q.st===k);return L.map(q=>{const v=e.ans[q.id];return `<div class="q${["non","nsp","partiel"].includes(v)?" gap":""}"><h3>${esc(q.x)}</h3><div class="ref">${esc(q.a)}${q.crit?' · <span class="crit">exigence essentielle</span>':""}</div><div class="opts" role="group" aria-label="Réponse">${O.filter(o=>o[0]!=="so"||q.na).map(o=>`<button type="button" data-q="${q.id}" data-v="${o[0]}" aria-pressed="${v===o[0]}">${o[1]}</button>`).join("")}</div><div class="tip"><b>À faire :</b> ${esc(q.r)}</div></div>`}).join("")}
+function body(){const e=X(),k=visSteps(e)[step][0];
+ if(k==="projet")return `<h2>1. Description du projet</h2><p class="intro">Décrivez le projet et ses fins. Des fins précises permettent ensuite de juger ce qui est nécessaire.</p>
+  ${inp("titre","Nom du projet","Ex. : Nouveau logiciel de recrutement")}${ta("desc","Description","Ce que fait le système, qui l'utilisera, quand il sera lancé.")}
+  <div class="grp"><b>Type de projet</b><div class="chips">${TYPES.map(t=>chk("types",t[0],t[1])).join("")}</div></div>
+  ${ta("fins","Fins poursuivies","Ex. : sélectionner des candidats pour les postes affichés ; communiquer avec eux pendant le processus.","Soyez précis : « améliorer nos services » est trop vague.")}
+  <div class="g2">${inp("chef","Responsable du projet")}${inp("debut","Date de début de l'analyse","","date")}</div>
+  ${sw("ia","Le projet utilise de l'intelligence artificielle","Ajoute une étape consacrée à l'IA (entraînement, décisions automatisées, biais).")}
+  ${qhtml("projet")}${inp("rprpDate","Date de la consultation du responsable","","date")}`;
+ if(k==="rp")return `<h2>2. Renseignements personnels visés</h2><p class="intro">Quels renseignements, sur qui, combien et d'où viennent-ils ? Les catégories marquées « sensible » rendent le consentement exprès obligatoire (art. 14) et alourdissent l'analyse.</p>
+  <div class="grp"><b>Catégories de renseignements</b><div class="chips">${CATS.map(c=>chk("cats",c[0],c[1],c[2]?' <span class="s">SENSIBLE</span>':"")).join("")}</div></div>
+  ${ta("catDetail","Précisions sur les renseignements","Ex. : nom, courriel, téléphone, CV, lettre de motivation, résultats de tests d'aptitude.")}
+  <div class="g2">${inp("pers","Personnes concernées","Ex. : candidats, employés, clients")}${sel("vol","Nombre de personnes",VOL)}</div>
+  <div class="grp"><b>Sources des renseignements</b><div class="chips">${chk("sources","pers","Auprès de la personne elle-même")}${chk("sources","tiers","Auprès de tiers")}${chk("sources","gen","Générés par le système (ex. : notes, profils)")}${chk("sources","exist","Renseignements déjà détenus")}</div></div>`;
+ if(k==="flux"){const hs=SUP.filter(s=>(e.sup||[]).includes(s.id)&&s.heb!=="qc");return `<h2>3. Flux et hébergement</h2><p class="intro">Où les renseignements sont-ils conservés, qui y a accès et sortent-ils du Québec ?</p>
+  ${sel("stock","Lieu de conservation des renseignements",[["qc","Au Québec"],["ca","Ailleurs au Canada"],["hors","Hors du Canada"],["mix","Plusieurs endroits"],["nsp","Inconnu"]])}
+  ${ta("acces","Qui aura accès aux renseignements ?","Ex. : 3 personnes des RH, gestionnaires concernés en lecture seule, fournisseur pour le soutien technique.")}
+  ${ta("tiers","Communications à des tiers","Ex. : aucune ; firme de vérification d'antécédents avec consentement.")}
+  <div class="grp"><b>Fournisseurs impliqués</b>${SUP.length?`<div class="sup">${SUP.map(s=>`<label><input type="checkbox" data-arr="sup" value="${esc(s.id)}" ${(e.sup||[]).includes(s.id)?"checked":""}><span><b>${esc(s.nom||"(sans nom)")}</b> <small>· ${esc(s.service||"")} · hébergement : ${esc(HEBL[s.heb]||"?")}</small></span></label>`).join("")}</div>`:`<p class="note">Aucun fournisseur enregistré dans l'outil <a href="../fournisseurs/">Fournisseurs</a>. Évaluez-y vos fournisseurs pour les relier ici.</p>`}
+  ${inp("supAutre","Autres fournisseurs (non évalués)","Ex. : hébergeur du site Web")}</div>
+  ${hs.length&&!e.hors?`<div class="hint hot">${hs.length} fournisseur${hs.length>1?"s":""} sélectionné${hs.length>1?"s":""} héberge${hs.length>1?"nt":""} les données hors Québec. Cochez la case ci-dessous si des renseignements personnels lui seront communiqués.</div>`:""}
+  ${sw("hors","Des renseignements personnels seront communiqués ou hébergés hors Québec","Active l'analyse exigée par l'art. 17, y compris l'infonuagique et les fournisseurs d'IA hébergés ailleurs.")}
+  ${e.hors?`${inp("dest","État ou pays de destination","Ex. : Ontario, États-Unis, Irlande")}${sel("regime","Conclusion sur la protection dans l'État de destination",[["adeq","Adéquate, avec les mesures prévues"],["incert","Incertaine : mesures supplémentaires requises"],["insuf","Insuffisante : communication à éviter"]],"L'art. 17 permet la communication seulement si l'évaluation conclut que les renseignements bénéficieraient d'une protection adéquate.")}${ta("regimeAnalyse","Analyse du régime juridique et des mesures de protection","Principes de protection applicables, accès possible par les autorités étrangères, chiffrement, clauses contractuelles…")}`:""}
+  ${qhtml("flux")}`}
+ if(k==="collecte")return `<h2>4. Collecte et consentement</h2><p class="intro">Les personnes savent-elles ce qu'on fait de leurs renseignements, et ont-elles consenti valablement ?</p>${qhtml("collecte")}`;
+ if(k==="necess")return `<h2>5. Nécessité, proportionnalité et conservation</h2><p class="intro">Recueillir moins, garder moins longtemps : c'est la façon la plus efficace de réduire les risques.</p>${qhtml("necess")}${ta("conserv","Durées de conservation prévues","Ex. : candidatures non retenues : 12 mois, puis destruction ; dossiers des employés embauchés : selon la politique RH.")}`;
+ if(k==="secu")return `<h2>6. Sécurité et droits des personnes</h2><p class="intro">Les mesures de protection et la capacité de respecter les droits d'accès, de rectification et de portabilité.</p>${qhtml("secu")}${ta("mesures","Mesures de sécurité prévues","Ex. : chiffrement au repos, MFA pour tous les utilisateurs, journalisation des consultations, revue trimestrielle des accès.")}`;
+ if(k==="ia")return `<h2>7. Intelligence artificielle</h2><p class="intro">Les points propres aux systèmes d'IA : réutilisation des données, usage par le fournisseur, décisions automatisées, biais, conservation.</p>${qhtml("ia")}${ta("iaDetail","Description du système d'IA","Ex. : tri automatique des CV par un modèle du fournisseur ; les recruteurs voient un score de pertinence.")}`;
+ if(k==="risques"){const R=e.risques||[];return `<h2>${e.ia?8:7}. Risques et mesures d'atténuation</h2><p class="intro">Pour chaque risque : probabilité et gravité avant les mesures, mesure d'atténuation, puis niveau résiduel. Les écarts des étapes précédentes peuvent être transformés en risques.</p>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px"><button class="pri" id="sug">Proposer des risques à partir des écarts (${gaps(e).filter(q=>!R.some(r=>r.q===q.id)).length})</button><button id="addr">+ Ajouter un risque</button></div>
+  ${R.length?R.map((r,i)=>{const L=lvl((+r.p||0)*(+r.g||0));return `<div class="risk"><div class="rh"><b>Risque ${i+1}</b><span><span class="tag t-${L[1]}">Initial : ${L[0]}</span> <button data-delr="${i}" style="min-height:36px;padding:2px 10px;border-color:var(--line)" aria-label="Retirer ce risque">✕</button></span></div>
+   <label class="f">Description du risque<input data-r="${i}" data-rk="d" value="${esc(r.d)}"></label>
+   <div class="r4"><label>Probabilité<select data-r="${i}" data-rk="p">${[["1","Faible"],["2","Moyenne"],["3","Élevée"]].map(o=>`<option value="${o[0]}" ${r.p==o[0]?"selected":""}>${o[1]}</option>`).join("")}</select></label><label>Gravité<select data-r="${i}" data-rk="g">${[["1","Faible"],["2","Moyenne"],["3","Élevée"]].map(o=>`<option value="${o[0]}" ${r.g==o[0]?"selected":""}>${o[1]}</option>`).join("")}</select></label><label>Responsable<input data-r="${i}" data-rk="resp" value="${esc(r.resp)}"></label><label>Échéance<input type="date" data-r="${i}" data-rk="ech" value="${esc(r.ech)}"></label></div>
+   <label class="f" style="margin-top:10px">Mesure d'atténuation<textarea data-r="${i}" data-rk="m" style="min-height:64px">${esc(r.m)}</textarea></label>
+   <label class="f" style="margin:0">Niveau résiduel après la mesure<select data-r="${i}" data-rk="res">${["","Faible","Modéré","Élevé"].map(o=>`<option value="${o}" ${(r.res||"")===o?"selected":""}>${o||"Non évalué : niveau initial retenu"}</option>`).join("")}</select></label></div>`}).join(""):'<p class="note">Aucun risque consigné. Utilisez le bouton de proposition ou ajoutez vos propres risques.</p>'}`}
+ if(k==="decision"){const hi=resid(e).filter(x=>x==="Élevé").length,cg=gaps(e).filter(q=>q.crit).length;return `<h2>${e.ia?9:8}. Avis du responsable et décision</h2><p class="intro">Le responsable de la protection des renseignements personnels donne son avis ; la direction décide, en connaissance des risques résiduels.</p>
+  ${hi||cg||e.regime==="insuf"?`<div class="hint hot">${[hi?`${hi} risque${hi>1?"s":""} résiduel${hi>1?"s":""} élevé${hi>1?"s":""}`:"",cg?`${cg} exigence${cg>1?"s":""} essentielle${cg>1?"s":""} non satisfaite${cg>1?"s":""}`:"",e.regime==="insuf"?"protection insuffisante hors Québec":""].filter(Boolean).join(" · ")}. Une approbation sans conditions serait difficile à justifier.</div>`:(e.risques||[]).length?'<div class="hint ok">Aucun risque résiduel élevé ni exigence essentielle manquante.</div>':""}
+  ${ta("avis","Avis du responsable de la protection des renseignements personnels","Constats, recommandations, conditions.")}
+  <div class="g2">${inp("avisNom","Nom du responsable")}${inp("avisDate","Date de l'avis","","date")}</div>
+  ${sel("decision","Décision",[["ok","Approuvé"],["cond","Approuvé sous conditions"],["rev","À revoir"],["non","Non approuvé"]])}
+  ${ta("conditions","Conditions et suivi","Ex. : lancement autorisé une fois l'entente avec le fournisseur signée et l'entraînement sur nos données désactivé.")}
+  <div class="g2">${inp("decNom","Décision prise par")}${inp("revision","Date de révision de l'EFVP","","date","À revoir en cas de changement important du projet.")}</div>`}}
+function draw(){const e=X(),V=visSteps(e);if(step>=V.length)step=V.length-1;$("e-title").textContent=e.titre||"Nouvelle EFVP";
+ $("steps").innerHTML=V.map((s,i)=>`<button role="tab" data-step="${i}" ${i===step?'aria-current="step"':""} class="${done(e,s[0])?"done":""}"><b>${done(e,s[0])&&i!==step?"✓":i+1}</b>${s[1]}</button>`).join("");
+ $("body").innerHTML=body();$("prev").disabled=step===0;$("next").textContent=step===V.length-1?"Terminer":"Étape suivante →";side();
+ $("steps").querySelector('[aria-current=step]')?.scrollIntoView({block:"nearest",inline:"nearest"})}
+function side(){const e=X(),V=visSteps(e),s=sens(e),sc=score(e),R=resid(e),hi=R.filter(x=>x==="Élevé").length,d=DEC[e.decision||""];
+ $("sprog").style.width=(V.filter(x=>done(e,x[0])).length/V.length*100)+"%";
+ $("skv").innerHTML=`<dt>Sensibilité</dt><dd class="t-${s[1]}">${s[0]}</dd><dt>Hors Québec</dt><dd>${e.hors?"Oui":"Non"}</dd><dt>Conformité</dt><dd>${sc===null?"–":Math.round(sc*100)+" %"}</dd><dt>Écarts</dt><dd>${gaps(e).length} dont ${gaps(e).filter(q=>q.crit).length} essentiels</dd><dt>Risques consignés</dt><dd>${R.length}</dd><dt>Résiduels élevés</dt><dd class="${hi?"t-hot":""}">${hi}</dd><dt>Décision</dt><dd class="t-${d[1]}">${d[0]}</dd>`;
+ $("shint").innerHTML=s[0]==="Élevée"?'<div class="hint">Sensibilité élevée : l\'analyse doit être approfondie et documentée, et le consentement exprès (art. 14).</div>':""}
+const ed=$("v-ed");
+ed.addEventListener("input",ev=>{const el=ev.target,e=X();if(!e)return;let redraw=false;
+ if(el.dataset.k){e[el.dataset.k]=el.value;if(el.dataset.k==="titre")$("e-title").textContent=el.value||"Nouvelle EFVP";if(["vol","stock","regime","decision"].includes(el.dataset.k))redraw=true}
+ else if(el.dataset.arr){const a=e[el.dataset.arr]=e[el.dataset.arr]||[];if(el.checked){if(!a.includes(el.value))a.push(el.value)}else e[el.dataset.arr]=a.filter(x=>x!==el.value);redraw=true}
+ else if(el.dataset.bool){e[el.dataset.bool]=el.checked;redraw=true}
+ else if(el.dataset.r!=null){e.risques[+el.dataset.r][el.dataset.rk]=el.value;if(["p","g"].includes(el.dataset.rk)){const L=lvl((+e.risques[+el.dataset.r].p||0)*(+e.risques[+el.dataset.r].g||0));el.closest(".risk").querySelector(".rh .tag").className="tag t-"+L[1];el.closest(".risk").querySelector(".rh .tag").textContent="Initial : "+L[0]}}
+ e.modifie=new Date().toISOString();save();
+ if(redraw&&el.tagName!=="TEXTAREA"&&el.type!=="text"){const y=scrollY;draw();scrollTo({top:y})}else{side();$("steps").innerHTML=visSteps(e).map((s,i)=>`<button role="tab" data-step="${i}" ${i===step?'aria-current="step"':""} class="${done(e,s[0])?"done":""}"><b>${done(e,s[0])&&i!==step?"✓":i+1}</b>${s[1]}</button>`).join("")}});
+ed.addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b)return;const e=X();
+ if(b.dataset.q){e.ans[b.dataset.q]=e.ans[b.dataset.q]===b.dataset.v?undefined:b.dataset.v;if(!e.ans[b.dataset.q])delete e.ans[b.dataset.q];e.modifie=new Date().toISOString();save();const box=b.closest(".q"),v=e.ans[b.dataset.q];box.classList.toggle("gap",["non","nsp","partiel"].includes(v));box.querySelectorAll(".opts button").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.v===v)));ed.dispatchEvent(new Event("refresh"))}
+ else if(b.dataset.step!=null){step=+b.dataset.step;draw();scrollTo({top:0})}
+ else if(b.id==="next"){if(step<visSteps(e).length-1){step++;draw();scrollTo({top:0})}else{cur=null;show("list");list();say("EFVP enregistrée.")}}
+ else if(b.id==="prev"){step--;draw();scrollTo({top:0})}
+ else if(b.id==="back"){if(!e.titre&&!Object.keys(e.ans).length&&!(e.cats||[]).length){E=E.filter(x=>x.id!==e.id);save()}cur=null;show("list");list()}
+ else if(b.id==="sug"){const ex=new Set((e.risques||[]).map(r=>r.q));let n=0;for(const q of gaps(e)){if(ex.has(q.id))continue;e.risques.push({q:q.id,d:q.rk,p:"2",g:q.crit?"3":"2",m:q.r,resp:"",ech:"",res:""});n++}save();draw();say(n?`${n} risque${n>1?"s":""} ajouté${n>1?"s":""} : ajustez la probabilité, la gravité et le niveau résiduel.`:"Aucun nouvel écart à transformer en risque.",!n,"emsg")}
+ else if(b.id==="addr"){e.risques.push({d:"",p:"2",g:"2",m:"",resp:"",ech:"",res:""});save();draw();const ins=$("body").querySelectorAll('[data-rk="d"]');ins[ins.length-1]?.focus()}
+ else if(b.dataset.delr!=null){e.risques.splice(+b.dataset.delr,1);save();draw()}
+ else if(b.id==="del"){$("conf").classList.remove("hide");b.classList.add("hide")}else if(b.id==="no"){$("conf").classList.add("hide");$("del").classList.remove("hide")}
+ else if(b.id==="yes"){E=E.filter(x=>x.id!==cur);save();cur=null;show("list");list();say("EFVP supprimée.")}
+ else if(b.id==="pdf"){pdfGo(b)}});
+ed.addEventListener("refresh",()=>{side();const e=X();$("steps").querySelectorAll("button").forEach((x,i)=>{const s=visSteps(e)[i];const d=done(e,s[0]);x.classList.toggle("done",d);x.querySelector("b").textContent=d&&i!==step?"✓":i+1})});
+$("new").onclick=()=>openE();
+$("list").addEventListener("click",ev=>{if(ev.target.closest("[data-new]"))return openE();const tr=ev.target.closest("tr[data-id]");if(tr)openE(tr.dataset.id)});
+$("list").addEventListener("keydown",ev=>{const tr=ev.target.closest("tr[data-id]");if(tr&&(ev.key==="Enter"||ev.key===" ")){ev.preventDefault();openE(tr.dataset.id)}});
+$("b-exp").onclick=()=>{if(!E.length)return say("Aucune EFVP à exporter.",1);const t=JSON.stringify({outil:"efvp",version:1,exporte:today(),efvp:E},null,2);$("boxt").value=t;$("box").classList.add("on");try{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([t],{type:"application/json"}));a.download=`efvp-${today()}.json`;document.body.append(a);a.click();a.remove();say("Sauvegarde téléchargée. Le texte est aussi affiché ci-dessous.")}catch(err){say("Copiez le texte ci-dessous pour le conserver.")}};
+$("b-imp").onclick=()=>$("file").click();
+$("file").onchange=ev=>{const f=ev.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result),L=Array.isArray(d)?d:d.efvp;if(!Array.isArray(L))throw 0;let n=0;for(const x of L){if(!x||!x.id)continue;const i=E.findIndex(y=>y.id===x.id);if(i>=0)E[i]=x;else E.push(x);n++}save();list();say(`${n} EFVP importée${n>1?"s":""}.`)}catch(err){say("Fichier non reconnu.",1)}};r.readAsText(f);ev.target.value=""};
+$("b-ex").onclick=()=>{if(E.some(e=>e.exemple)){E=E.filter(e=>!e.exemple);save();list();return say("Exemple supprimé.")}
+ E.push({id:"ex"+Math.random().toString(36).slice(2,7),exemple:true,titre:"Logiciel de recrutement avec tri des CV par IA",desc:"Acquisition d'un logiciel infonuagique de gestion des candidatures. Un module d'IA attribue un score de pertinence à chaque CV.",types:["acq"],fins:"Recevoir les candidatures, présélectionner les candidats, communiquer avec eux pendant le processus d'embauche.",chef:"Directrice des RH",debut:today(),ia:true,cats:["id","rh","comp"],catDetail:"Nom, coordonnées, CV, lettre de motivation, score de pertinence calculé.",pers:"Candidats",vol:"2",sources:["pers","gen"],stock:"hors",acces:"Équipe RH (3 personnes) et gestionnaires concernés.",tiers:"Aucune.",sup:[],supAutre:"Éditeur du logiciel (hébergement aux États-Unis)",hors:true,dest:"États-Unis",regime:"incert",regimeAnalyse:"Hébergement chez un grand fournisseur infonuagique américain. Chiffrement au repos. Clauses contractuelles à négocier.",ans:{p1:"oui",f1:"partiel",f2:"non",c1:"partiel",c2:"oui",c3:"so",c5:"oui",c6:"so",c7:"non",n1:"partiel",n2:"non",n3:"non",n4:"so",s1:"oui",s2:"oui",s3:"oui",s4:"nsp",s5:"oui",x1:"so",x2:"nsp",x3:"non",x4:"non",x5:"nsp"},risques:[],conserv:"",mesures:"Chiffrement, MFA pour tous les utilisateurs, journalisation.",modifie:new Date().toISOString()});save();list();say("Exemple ajouté : ouvrez-le pour voir une EFVP en cours.")};
+
+/* PDF */
+let LIB=null;
+function lib(){if(window.jspdf)return Promise.resolve();if(LIB)return LIB;LIB=new Promise((ok,ko)=>{const x=document.createElement("script");x.src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js";x.onload=ok;x.onerror=()=>{LIB=null;ko()};document.head.append(x)});return LIB}
+async function pdfGo(b){b.disabled=true;const t=b.textContent;b.textContent="Préparation du PDF…";try{await lib();pdf();say("Rapport d'EFVP téléchargé.",0,"emsg")}catch(err){console.error(err);say("Le PDF n'a pas pu être créé (connexion ou navigateur).",1,"emsg")}finally{b.disabled=false;b.textContent=t}}
+function pdf(){const e=X(),{jsPDF}=window.jspdf,doc=new jsPDF({unit:"mm",format:"a4"}),M=18,W=174,B=278;let y=22;
+ const C={ink:[6,34,46],hot:[255,46,126],ok:[11,122,90],mid:[163,95,0],mute:[70,98,110],line:[200,226,235],ice:[223,241,247],white:[255,255,255]};
+ const col=c=>doc.setTextColor(...C[c]),fill=c=>doc.setFillColor(...C[c]),f=(s,st)=>{doc.setFont("helvetica",st||"normal");doc.setFontSize(s)},need=h=>{if(y+h>B){doc.addPage();y=22}};
+ const p=(t,o={})=>{const x=o.x??M,w=o.w??W,lh=o.lh??4.9;f(o.sz??10,o.st);col(o.c??"ink");for(const l of doc.splitTextToSize(String(t),w)){need(lh);doc.text(l,x,y);y+=lh}};
+ let hn=0;const h=t=>{need(18);y+=4;hn++;f(14,"bold");col("ink");doc.text(`${hn}. ${t}`,M,y);fill("hot");doc.rect(M,y+2,14,1,"F");y+=9};
+ const kv=(k,v)=>{f(10);const ls=doc.splitTextToSize(String(v||"—"),W-58);need(ls.length*4.8+1.5);col("mute");doc.text(k,M,y);f(10,"bold");col(v?"ink":"mute");doc.text(ls,M+58,y);y+=ls.length*4.8+1.5};
+ const ql=k=>{for(const q of qs(e).filter(q=>q.st===k)){const v=e.ans[q.id],a=v?O.find(o=>o[0]===v)[1]:"Sans réponse",bad=["non","nsp","partiel"].includes(v);f(9.5);const ls=doc.splitTextToSize(q.x,W-34);need(ls.length*4.5+6);col("ink");doc.text(ls,M,y);f(9,"bold");col(v==="oui"?"ok":v==="partiel"?"mid":bad?"hot":"mute");doc.text(a,M+W,y,{align:"right"});f(8);col("mute");doc.text(q.a+(q.crit?" · exigence essentielle":""),M,y+ls.length*4.5);y+=ls.length*4.5+3.5;if(bad){p("À faire : "+q.r,{sz:9,st:"bold",x:M+3,w:W-3,lh:4.4})}y+=2.5}};
+ let org="";try{org=localStorage.getItem("loi25-org")||""}catch(err){}
+ fill("ice");doc.rect(0,0,210,48,"F");fill("hot");doc.rect(M,13,4,24,"F");f(19,"bold");col("ink");doc.text("Évaluation des facteurs relatifs",M+9,21);doc.text("à la vie privée (EFVP)",M+9,28);f(11);col("ink");doc.text(doc.splitTextToSize(e.titre||"Projet",W-12)[0],M+9,35);f(9);col("mute");doc.text(`${org?org+"  ·  ":""}Analyse commencée le ${fmt(e.debut)||"—"}  ·  Rapport du ${fmt(today())}`,M+9,41);y=60;
+ const s=sens(e),sc=score(e),R=resid(e),d=DEC[e.decision||""];
+ fill(d[1]==="mute"?"mute":d[1]);doc.roundedRect(M,y-6,W,18,2,2,"F");f(14,"bold");col("white");doc.text(`Décision : ${d[0]}`,M+5,y+1);f(9);doc.text(`Sensibilité ${s[0].toLowerCase()}  ·  Conformité ${sc===null?"–":Math.round(sc*100)+" %"}  ·  ${gaps(e).length} écart(s)  ·  ${R.filter(x=>x==="Élevé").length} risque(s) résiduel(s) élevé(s)`,M+5,y+7);y+=20;
+ h("Description du projet");kv("Projet",e.titre);kv("Description",e.desc);kv("Type",(e.types||[]).map(t=>TYPES.find(x=>x[0]===t)?.[1]).join(", "));kv("Fins poursuivies",e.fins);kv("Responsable du projet",e.chef);kv("Intelligence artificielle",e.ia?"Oui":"Non");kv("Responsable PRP consulté le",fmt(e.rprpDate));y+=2;ql("projet");
+ h("Renseignements personnels visés");kv("Catégories",(e.cats||[]).map(c=>{const x=CATS.find(z=>z[0]===c);return x?x[1]+(x[2]?" (sensible)":""):""}).join(", "));kv("Précisions",e.catDetail);kv("Personnes concernées",e.pers);kv("Nombre",(VOL.find(v=>v[0]===e.vol)||[])[1]);kv("Sources",(e.sources||[]).map(x=>({pers:"auprès de la personne",tiers:"auprès de tiers",gen:"générés par le système",exist:"déjà détenus"})[x]).join(", "));kv("Sensibilité évaluée",s[0]);
+ h("Flux et hébergement");kv("Lieu de conservation",{qc:"Au Québec",ca:"Ailleurs au Canada",hors:"Hors du Canada",mix:"Plusieurs endroits",nsp:"Inconnu"}[e.stock]);kv("Accès",e.acces);kv("Communications à des tiers",e.tiers);
+ kv("Fournisseurs",[...SUP.filter(x=>(e.sup||[]).includes(x.id)).map(x=>`${x.nom} (${HEBL[x.heb]||"?"})`),e.supAutre].filter(Boolean).join(" ; "));kv("Communication hors Québec",e.hors?"Oui":"Non");
+ if(e.hors){kv("Destination",e.dest);kv("Conclusion (art. 17)",{adeq:"Protection adéquate avec les mesures prévues",incert:"Incertaine : mesures supplémentaires requises",insuf:"Insuffisante : communication à éviter"}[e.regime]);kv("Analyse",e.regimeAnalyse)}y+=2;ql("flux");
+ h("Collecte et consentement");ql("collecte");
+ h("Nécessité, proportionnalité et conservation");ql("necess");kv("Durées de conservation",e.conserv);
+ h("Sécurité et droits des personnes");ql("secu");kv("Mesures prévues",e.mesures);
+ if(e.ia){h("Intelligence artificielle");kv("Système d'IA",e.iaDetail);y+=2;ql("ia")}
+ h("Risques et mesures d'atténuation");const RR=e.risques||[];if(!RR.length)p("Aucun risque consigné.",{c:"mute"});
+ RR.forEach((r,i)=>{const L=lvl((+r.p||0)*(+r.g||0)),res=r.res||L[0]+" (non réévalué)";need(28);const y0=y-4;f(10,"bold");col("ink");const tl=doc.splitTextToSize(`${i+1}. ${r.d||"(sans description)"}`,W-62);doc.text(tl,M+4,y);f(8.5,"bold");col(L[1]);doc.text(`Initial : ${L[0]}`,M+W,y,{align:"right"});col(res.startsWith("Élevé")?"hot":res.startsWith("Modéré")?"mid":"ok");doc.text(`Résiduel : ${res}`,M+W,y+4.4,{align:"right"});y+=Math.max(tl.length*4.8,9)+1.5;
+  p("Mesure : "+(r.m||"—"),{x:M+4,w:W-4,sz:9.5});if(r.resp||r.ech)p(`Responsable : ${r.resp||"—"}  ·  Échéance : ${fmt(r.ech)||"—"}`,{x:M+4,w:W-4,sz:9,c:"mute"});fill(L[1]);doc.rect(M,y0,1.3,y-y0-2,"F");y+=4});
+ h("Avis du responsable et décision");kv("Avis du responsable",e.avis);kv("Responsable",e.avisNom);kv("Date de l'avis",fmt(e.avisDate));kv("Décision",d[0]);kv("Conditions et suivi",e.conditions);kv("Décision prise par",e.decNom);kv("Révision prévue",fmt(e.revision));
+ y+=4;p("Cette EFVP doit être revue si le projet change de façon importante (nouvelles fins, nouveaux renseignements, nouveau fournisseur, nouveau lieu d'hébergement).",{sz:9,c:"mute",st:"italic"});
+ const N=doc.getNumberOfPages();for(let i=1;i<=N;i++){doc.setPage(i);f(8);col("mute");doc.text("Outil indépendant de la Trousse conformité Loi 25 · ne constitue pas un avis juridique",M,289);doc.text(`Page ${i} / ${N}`,M+W,289,{align:"right"})}
+ doc.save(`efvp-${(e.titre||"projet").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9]+/g,"-").slice(0,40)}-${today()}.pdf`)}
+list();
+}
+</script>
+</body>
+</html>
