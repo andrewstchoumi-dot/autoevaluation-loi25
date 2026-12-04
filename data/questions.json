@@ -1,0 +1,197 @@
+{
+  "version": "0.1.0",
+  "loi": "LPRPSP (RLRQ c. P-39.1), Loi 25",
+  "avertissement": "Outil d’information, ne constitue pas un avis juridique.",
+  "sections": [
+    {
+      "titre": "Gouvernance",
+      "questions": [
+        {
+          "id": "g1",
+          "poids": 3,
+          "article": "art. 3.1",
+          "question": "Un responsable de la protection des renseignements personnels est désigné (la personne ayant la plus haute autorité, ou une délégation par écrit).",
+          "action": "Désignez le responsable. Si ce n'est pas la personne ayant la plus haute autorité, faites la délégation par écrit."
+        },
+        {
+          "id": "g2",
+          "poids": 2,
+          "article": "art. 3.1",
+          "question": "Le titre et les coordonnées de ce responsable sont publiés sur votre site Web.",
+          "action": "Publiez le titre et les coordonnées du responsable sur votre site (pied de page ou page Confidentialité)."
+        },
+        {
+          "id": "g3",
+          "poids": 3,
+          "article": "art. 3.2",
+          "question": "Vous avez des politiques de gouvernance des renseignements personnels (conservation, destruction, rôles et responsabilités, traitement des plaintes), approuvées par le responsable.",
+          "action": "Rédigez une politique de gouvernance couvrant conservation, destruction, rôles et plaintes, puis faites-la approuver par le responsable."
+        },
+        {
+          "id": "g4",
+          "poids": 2,
+          "article": "art. 3.2",
+          "question": "Une information détaillée sur ces politiques est publiée en termes simples et clairs.",
+          "action": "Publiez un résumé clair de vos politiques de gouvernance sur votre site."
+        },
+        {
+          "id": "g5",
+          "poids": 2,
+          "article": "bonne pratique",
+          "question": "Vous savez quels renseignements personnels vous détenez, où ils sont stockés et qui y a accès (inventaire).",
+          "action": "Dressez un inventaire : catégories de renseignements, systèmes, emplacements, accès. C'est la base de toutes les autres obligations."
+        }
+      ]
+    },
+    {
+      "titre": "Transparence et consentement",
+      "questions": [
+        {
+          "id": "t1",
+          "poids": 3,
+          "article": "art. 8.2",
+          "question": "Une politique de confidentialité, rédigée en termes simples et clairs, est publiée sur votre site.",
+          "action": "Publiez une politique de confidentialité en langage clair, à jour avec vos pratiques réelles."
+        },
+        {
+          "id": "t2",
+          "poids": 2,
+          "article": "art. 8",
+          "question": "Lors de la collecte, vous informez les personnes des fins, des moyens, de leurs droits, des tiers concernés et de la possibilité d'une communication hors Québec.",
+          "action": "Ajoutez un avis à chaque point de collecte (formulaires, embauche, inscription) qui précise fins, droits, tiers et transferts hors Québec."
+        },
+        {
+          "id": "t3",
+          "poids": 3,
+          "article": "art. 14",
+          "question": "Le consentement est demandé pour chaque fin, distinctement, et il est exprès pour les renseignements sensibles.",
+          "action": "Revoyez vos formulaires : une case par fin, aucune case précochée, consentement exprès pour les données sensibles (santé, finances, etc.)."
+        },
+        {
+          "id": "t4",
+          "poids": 2,
+          "article": "art. 8.1",
+          "question": "Les technologies permettant d'identifier, de localiser ou de profiler une personne (témoins de suivi, géolocalisation) sont désactivées par défaut.",
+          "action": "Désactivez par défaut les témoins non nécessaires et toute fonction de localisation ou de profilage ; demandez une activation volontaire.",
+          "sans_objet_possible": true
+        },
+        {
+          "id": "t5",
+          "poids": 2,
+          "article": "art. 9.1",
+          "question": "Vos produits ou services technologiques offerts au public ont les paramètres de confidentialité les plus protecteurs par défaut.",
+          "action": "Réglez par défaut vos applications et services sur le niveau de confidentialité le plus élevé.",
+          "sans_objet_possible": true
+        }
+      ]
+    },
+    {
+      "titre": "EFVP et fournisseurs",
+      "questions": [
+        {
+          "id": "e1",
+          "poids": 3,
+          "article": "art. 3.3",
+          "question": "Vous réalisez une évaluation des facteurs relatifs à la vie privée (EFVP) pour tout projet d'acquisition, de développement ou de refonte d'un système impliquant des renseignements personnels.",
+          "action": "Adoptez un gabarit d'EFVP et intégrez-le à vos projets TI, en consultant le responsable dès le départ."
+        },
+        {
+          "id": "e2",
+          "poids": 3,
+          "article": "art. 17",
+          "question": "Avant de communiquer des renseignements hors Québec (infonuagique, logiciels SaaS, fournisseurs d'IA), vous faites une EFVP et concluez une entente écrite.",
+          "action": "Listez vos fournisseurs qui hébergent des données hors Québec, faites une EFVP pour chacun et encadrez-les par une entente écrite."
+        },
+        {
+          "id": "e3",
+          "poids": 2,
+          "article": "art. 18.3",
+          "question": "Vos fournisseurs et sous-traitants qui accèdent aux renseignements sont liés par un contrat écrit précisant les mesures de protection.",
+          "action": "Ajoutez à vos contrats des clauses de confidentialité, de sécurité, de restriction d'usage et de destruction en fin de mandat."
+        }
+      ]
+    },
+    {
+      "titre": "Sécurité et incidents",
+      "questions": [
+        {
+          "id": "s1",
+          "poids": 3,
+          "article": "art. 10",
+          "question": "Vous appliquez des mesures de sécurité raisonnables et proportionnées à la sensibilité des renseignements (accès, chiffrement, sauvegardes).",
+          "action": "Évaluez vos contrôles de base : gestion des accès, MFA, chiffrement, sauvegardes, mises à jour. Les contrôles de base du Centre canadien pour la cybersécurité sont un bon point de départ."
+        },
+        {
+          "id": "s2",
+          "poids": 3,
+          "article": "art. 3.5",
+          "question": "Vous avez une procédure écrite pour contenir un incident de confidentialité et réduire les risques de préjudice.",
+          "action": "Rédigez une procédure d'incident : qui alerter, comment contenir, comment documenter, qui décide."
+        },
+        {
+          "id": "s3",
+          "poids": 3,
+          "article": "art. 3.5 et 3.7",
+          "question": "Vous savez évaluer le « risque de préjudice sérieux » (sensibilité, conséquences, probabilité) et aviser avec diligence la CAI et les personnes concernées.",
+          "action": "Préparez une grille d'évaluation basée sur les trois facteurs de l'art. 3.7 et repérez le formulaire de déclaration de la CAI."
+        },
+        {
+          "id": "s4",
+          "poids": 3,
+          "article": "art. 3.8",
+          "question": "Vous tenez un registre de tous les incidents, même ceux sans risque sérieux, conservé au moins 5 ans.",
+          "action": "Créez un registre des incidents dès maintenant ; il doit pouvoir être remis à la CAI sur demande."
+        },
+        {
+          "id": "s5",
+          "poids": 1,
+          "article": "bonne pratique",
+          "question": "Vos employés sont formés à la protection des renseignements personnels et savent signaler un incident.",
+          "action": "Offrez une courte formation annuelle et un canal simple pour signaler un incident."
+        }
+      ]
+    },
+    {
+      "titre": "Cycle de vie et droits",
+      "questions": [
+        {
+          "id": "c1",
+          "poids": 2,
+          "article": "art. 23",
+          "question": "Des durées de conservation sont définies, et les renseignements sont détruits ou anonymisés une fois les fins accomplies.",
+          "action": "Fixez un calendrier de conservation par type de renseignement et planifiez la destruction ou l'anonymisation."
+        },
+        {
+          "id": "c2",
+          "poids": 2,
+          "article": "art. 27 et suiv.",
+          "question": "Vous avez un processus pour répondre aux demandes d'accès et de rectification dans les 30 jours.",
+          "action": "Désignez qui reçoit les demandes, comment vérifier l'identité et comment respecter le délai de 30 jours."
+        },
+        {
+          "id": "c3",
+          "poids": 1,
+          "article": "art. 27",
+          "question": "Vous pouvez remettre les renseignements informatisés d'une personne dans un format technologique structuré et couramment utilisé (portabilité).",
+          "action": "Vérifiez que vos systèmes peuvent exporter les données d'une personne (CSV, JSON, etc.)."
+        },
+        {
+          "id": "c4",
+          "poids": 2,
+          "article": "art. 12.1",
+          "question": "Si vous prenez des décisions fondées exclusivement sur un traitement automatisé, vous en informez les personnes, pouvez expliquer les facteurs et offrez une révision par un humain.",
+          "action": "Repérez les décisions automatisées (IA, filtrage de candidatures, crédit) et ajoutez avis, explication et révision humaine.",
+          "sans_objet_possible": true
+        },
+        {
+          "id": "c5",
+          "poids": 2,
+          "article": "LCCJTI, art. 44-45",
+          "question": "Si vous utilisez la biométrie (empreintes, reconnaissance faciale), vous obtenez un consentement exprès et déclarez la banque à la CAI au moins 60 jours avant sa mise en service.",
+          "action": "Obtenez un consentement exprès et faites la déclaration à la CAI avant toute mise en service biométrique.",
+          "sans_objet_possible": true
+        }
+      ]
+    }
+  ]
+}

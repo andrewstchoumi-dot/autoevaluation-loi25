@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Autoévaluation Loi 25</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: clair, sérieux, rassurant — un outil de travail pour PME, pas une pub.
+   IDEA: une fiche d'audit que l'on coche, avec le verdict qui se met à jour en marge.
+   PICTURE: l'outil lui-même — questions à gauche, jauge de score et priorités à droite.
+   COLOUR and TYPE: glace #dff1f7, encre #06222e, rose vif #ff2e7e ; Space Grotesk + Inter.
+   LAYOUT: deux colonnes au-delà de 900px (panneau collant), une colonne en dessous. */
+:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--card:light-dark(#ffffff,#0c3242);--ink:light-dark(#06222e,#e6f4f9);--mute:light-dark(#3d5a66,#9dbcc8);--line:light-dark(#b9dbe7,#1d4b5c);--hot:#ff2e7e;--ok:light-dark(#0b7a5a,#4fd1a5);--mid:light-dark(#a35f00,#ffb547)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;line-height:1.1;text-wrap:balance;margin:0}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header.band{padding-bottom:12px}
+header h1{font-size:clamp(32px,5vw,48px)}
+header p{max-width:68ch;color:var(--mute);margin:12px 0 0;font-size:17px}
+.note{font-size:13px;color:var(--mute);margin-top:10px}
+</style>
+<header class="band"><div class="wrap">
+  <h1>Votre PME est-elle conforme à la Loi 25&nbsp;?</h1>
+  <p>Une vingtaine de questions sur les obligations de la Loi sur la protection des renseignements personnels dans le secteur privé (LPRPSP). Répondez honnêtement : à la fin, vous obtenez un score, vos écarts les plus importants et un rapport à copier.</p>
+  <p class="note">Outil d'information, pas un avis juridique. Vos réponses restent dans votre navigateur.</p>
+</div></header>
+
+<style>
+.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;align-items:start}
+@media(min-width:900px){.grid{grid-template-columns:minmax(0,1fr) 360px}.side{position:sticky;top:16px}}
+.sec{margin-bottom:28px}
+.sec h2{font-size:22px;margin:0 0 12px;display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.sec h2 small{font:500 13px Inter,sans-serif;color:var(--mute);white-space:nowrap}
+.q{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:10px}
+.q.done{border-color:color-mix(in srgb,var(--line) 40%,var(--ok))}
+.q h3{font:500 16px/1.45 Inter,sans-serif}
+.q .ref{font-size:13px;color:var(--mute);margin:4px 0 12px}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.opts button{min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:transparent;font-size:15px}
+.opts button:hover{border-color:var(--ink)}
+.opts button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.opts button[data-v=non][aria-pressed=true],.opts button[data-v=nsp][aria-pressed=true]{background:var(--hot);border-color:var(--hot);color:#fff}
+.tip{display:none;margin-top:12px;font-size:14px;padding:10px 12px;border-radius:8px;background:color-mix(in srgb,var(--hot) 10%,transparent);border-left:3px solid var(--hot)}
+.q.gap .tip{display:block}
+</style>
+
+<style>
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.panel h2{font-size:20px}
+.gauge{display:flex;align-items:center;gap:16px;margin:16px 0}
+.gauge svg{width:120px;height:120px;flex:none}
+.big{font-size:44px}
+.lvl{font-weight:600;font-size:17px}
+.sub{font-size:14px;color:var(--mute)}
+.prog{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin:6px 0 16px}
+.prog i{display:block;height:100%;background:var(--ink);transition:width .4s}
+.rows{display:grid;gap:8px;margin-bottom:18px}
+.row{font-size:14px}
+.row div{display:flex;justify-content:space-between;gap:8px}
+.bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin-top:3px}
+.bar i{display:block;height:100%;transition:width .4s}
+.pri{margin:0 0 16px;padding-left:20px;font-size:14px}
+.pri li{margin-bottom:8px}
+.pri b{font-weight:600}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.acts button{min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:600}
+.acts button.ghost{background:transparent;color:var(--ink)}
+.msg{font-size:13px;color:var(--ok);min-height:18px;margin-top:8px}
+textarea{width:100%;min-height:160px;margin-top:10px;font:13px/1.4 ui-monospace,monospace;display:none;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px}
+.confirm{display:none;margin-top:10px;font-size:14px}
+.confirm.on{display:block}
+</style>
+
+<main class="band" style="padding-top:12px"><div class="wrap grid">
+  <div id="qs"></div>
+  <aside class="side">
+    <div class="panel" aria-live="polite">
+      <h2>Votre résultat</h2>
+      <div class="gauge">
+        <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" fill="none" stroke="var(--line)" stroke-width="12"/><circle id="arc" cx="60" cy="60" r="50" fill="none" stroke="var(--hot)" stroke-width="12" stroke-linecap="round" stroke-dasharray="0 314.16" transform="rotate(-90 60 60)" style="transition:stroke-dasharray .5s"/></svg>
+        <div><div class="big" id="pct">–</div><div class="lvl" id="lvl">Commencez à répondre</div></div>
+      </div>
+      <div class="sub" id="count"></div>
+      <div class="prog"><i id="progbar" style="width:0"></i></div>
+      <div class="rows" id="rows"></div>
+      <h3 style="font-size:16px;margin-bottom:8px">Vos priorités</h3>
+      <ol class="pri" id="pri"><li class="sub">Elles apparaîtront ici dès votre premier écart.</li></ol>
+      <div class="acts">
+        <button id="copy">Copier le rapport</button>
+        <button id="reset" class="ghost">Recommencer</button>
+      </div>
+      <div class="confirm" id="conf">Effacer toutes les réponses&nbsp;? <button id="yes" class="ghost" style="min-height:44px;padding:6px 12px;border-radius:8px;border:1px solid var(--hot);background:transparent">Oui, effacer</button> <button id="no" style="min-height:44px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:transparent">Annuler</button></div>
+      <div class="msg" id="msg"></div>
+      <textarea id="out" readonly aria-label="Rapport à copier"></textarea>
+    </div>
+  </aside>
+</div></main>
+
+<style>
+footer{font-size:14px;color:var(--mute)}
+footer p{max-width:75ch;margin:0 0 8px}
+footer a{color:var(--ink)}
+</style>
+<footer class="band" style="padding-top:0"><div class="wrap">
+  <p>Références : <a href="https://www.legisquebec.gouv.qc.ca/fr/document/lc/P-39.1">LPRPSP sur LégisQuébec</a> · <a href="https://www.cai.gouv.qc.ca/">Commission d'accès à l'information</a>. Les articles cités sont ceux de la LPRPSP, sauf mention contraire.</p>
+  <p>Ce questionnaire couvre les obligations principales du secteur privé. Il ne remplace ni une analyse complète ni un conseil juridique, surtout pour un incident ou une décision à fort enjeu. Les organismes publics relèvent de la Loi sur l'accès.</p>
+  <p>Projet open source · code sous licence MIT, contenu sous licence CC BY 4.0. Suggestions et corrections bienvenues sur GitHub.</p>
+</div></footer>
+
+<script>
+{
+let S=[];
+const O=[["oui","Oui",1],["partiel","En partie",.5],["non","Non",0],["nsp","Je ne sais pas",0],["so","Sans objet",null]];
+let ALL=[];
+let A={};
+try{A=JSON.parse(localStorage.getItem("loi25-auto")||"{}")||{}}catch(e){A={}}
+const save=()=>{try{localStorage.setItem("loi25-auto",JSON.stringify(A))}catch(e){}};
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+function build(){
+ALL=S.flatMap(s=>s.q.map(q=>({...q,sec:s.t})));
+$("qs").innerHTML=S.map(s=>`<section class="sec"><h2>${esc(s.t)}<small>${s.q.length} questions</small></h2>${s.q.map(q=>`<div class="q" id="q-${esc(q.id)}"><h3>${esc(q.x)}</h3><div class="ref">${esc(q.a)}</div><div class="opts" role="group" aria-label="Réponse">${O.filter(o=>o[0]!=="so"||q.na).map(o=>`<button type="button" data-q="${esc(q.id)}" data-v="${o[0]}" aria-pressed="false">${o[1]}</button>`).join("")}</div><div class="tip"><b>À faire :</b> ${esc(q.r)}</div></div>`).join("")}</section>`).join("");
+}
+
+const val=v=>(O.find(o=>o[0]===v)||[])[2];
+function calc(list){let got=0,max=0;for(const q of list){const v=A[q.id];if(!v||v==="so")continue;max+=q.w;got+=q.w*val(v)}return max?got/max:null}
+function level(p){return p<.4?["Exposé","var(--hot)"]:p<.7?["En chantier","var(--mid)"]:p<.9?["Solide, à peaufiner","var(--ok)"]:["Bien avancé","var(--ok)"]}
+function gaps(){return ALL.filter(q=>["non","nsp","partiel"].includes(A[q.id])).sort((a,b)=>b.w-a.w||(val(A[a.id])-val(A[b.id])))}
+
+function render(){
+  for(const q of ALL){const el=$("q-"+q.id),v=A[q.id];el.classList.toggle("done",!!v);el.classList.toggle("gap",["non","nsp","partiel"].includes(v));
+    el.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.v===v)))}
+  const n=ALL.filter(q=>A[q.id]).length,p=calc(ALL);
+  $("count").textContent=`${n} sur ${ALL.length} questions répondues`;
+  $("progbar").style.width=(n/ALL.length*100)+"%";
+  if(p===null){$("pct").textContent="–";$("lvl").textContent="Commencez à répondre";$("arc").setAttribute("stroke-dasharray","0 314.16")}
+  else{const [l,c]=level(p);$("pct").textContent=Math.round(p*100)+" %";$("lvl").textContent=l;$("lvl").style.color=c;$("arc").setAttribute("stroke",c);$("arc").setAttribute("stroke-dasharray",(p*314.16).toFixed(1)+" 314.16")}
+  $("rows").innerHTML=S.map(s=>{const r=calc(s.q);const w=r===null?0:Math.round(r*100);const c=r===null?"var(--line)":level(r)[1];return `<div class="row"><div><span>${esc(s.t)}</span><span>${r===null?"–":w+" %"}</span></div><div class="bar"><i style="width:${w}%;background:${c}"></i></div></div>`}).join("");
+  const g=gaps().slice(0,5);
+  $("pri").innerHTML=g.length?g.map(q=>`<li><b>${esc(q.sec)} (${esc(q.a)})</b> : ${esc(q.r)}</li>`).join(""):`<li class="sub">${n?"Aucun écart pour l'instant. Continuez !":"Elles apparaîtront ici dès votre premier écart."}</li>`;
+}
+
+$("qs").addEventListener("click",e=>{const b=e.target.closest("button[data-q]");if(!b)return;const id=b.dataset.q;A[id]=A[id]===b.dataset.v?undefined:b.dataset.v;if(!A[id])delete A[id];save();render()});
+
+function report(){
+  const p=calc(ALL),n=ALL.filter(q=>A[q.id]).length,d=new Date();
+  const date=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+  let t=`AUTOÉVALUATION LOI 25 (LPRPSP), ${date}\nQuestions répondues : ${n}/${ALL.length}\nScore global : ${p===null?"–":Math.round(p*100)+" % ("+level(p)[0]+")"}\n\nPar section :\n`;
+  for(const s of S){const r=calc(s.q);t+=`- ${s.t} : ${r===null?"–":Math.round(r*100)+" %"}\n`}
+  const g=gaps();t+=`\nÉcarts à corriger (${g.length}), par ordre de priorité :\n`;
+  g.forEach((q,i)=>{t+=`${i+1}. [${q.a}] ${q.x}\n   Réponse : ${O.find(o=>o[0]===A[q.id])[1]}\n   À faire : ${q.r}\n`});
+  const un=ALL.filter(q=>!A[q.id]);if(un.length)t+=`\nQuestions sans réponse : ${un.length}\n`;
+  return t+`\nOutil d'information, ne constitue pas un avis juridique.`;
+}
+$("copy").addEventListener("click",async()=>{const t=report();try{await navigator.clipboard.writeText(t);$("msg").textContent="Rapport copié. Collez-le dans un courriel ou un document.";$("out").style.display="none"}catch(e){const o=$("out");o.value=t;o.style.display="block";o.focus();o.select();$("msg").textContent="Copie automatique bloquée : sélectionnez le texte ci-dessous."}});
+$("reset").addEventListener("click",()=>$("conf").classList.add("on"));
+$("no").addEventListener("click",()=>$("conf").classList.remove("on"));
+$("yes").addEventListener("click",()=>{A={};save();$("conf").classList.remove("on");$("msg").textContent="";$("out").style.display="none";render();window.scrollTo({top:0,behavior:"smooth"})});
+fetch("data/questions.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
+  S=d.sections.map(s=>({t:s.titre,q:s.questions.map(q=>({id:q.id,w:q.poids,a:q.article,x:q.question,r:q.action,na:q.sans_objet_possible}))}));
+  build();render();
+}).catch(()=>{$("qs").innerHTML='<div class="q"><h3>Impossible de charger les questions.</h3><div class="ref">Ouvrez cette page par GitHub Pages ou un petit serveur local (par exemple « python3 -m http.server »), pas en double-cliquant sur le fichier.</div></div>'});
+}
+</script>
+</body>
+</html>
