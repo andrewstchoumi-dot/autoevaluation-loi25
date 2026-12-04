@@ -1,5 +1,10 @@
 # Historique des versions
 
+## 0.4.0 (2026-12-04)
+
+- Nouvel outil : autoévaluation des contrôles cyber de base (`/cyber/`), 28 questions sur les 13 contrôles du Centre canadien pour la cybersécurité, avec rapport PDF.
+- Le moteur d'autoévaluation est maintenant paramétrable : un même code sert à plusieurs questionnaires.
+
 ## 0.3.0 (2026-12-04)
 
 - Barre d'onglets commune en haut de chaque outil.

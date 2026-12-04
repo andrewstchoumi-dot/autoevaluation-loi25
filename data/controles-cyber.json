@@ -1,0 +1,60 @@
+{
+  "version": "0.1.0",
+  "reference": "Contrôles de cybersécurité de base pour les petites et moyennes organisations, Centre canadien pour la cybersécurité, v1.2 (2020)",
+  "avertissement": "Outil indépendant, non affilié au Centre canadien pour la cybersécurité.",
+  "sections": [
+    {
+      "titre": "Préparation et sensibilisation",
+      "questions": [
+        {"id": "p1", "poids": 3, "article": "BC.1", "question": "Vous avez un plan d'intervention en cas d'incident écrit, qui précise les rôles et les coordonnées à joindre, avec une copie papier accessible même si les systèmes sont en panne.", "action": "Rédigez un plan court : qui décide, qui fait quoi, qui appeler (fournisseur TI, assureur, police, conseiller juridique). Imprimez-en une copie."},
+        {"id": "p2", "poids": 2, "article": "BC.1", "question": "Vous savez à qui faire appel pour un incident que vous ne pouvez pas gérer seuls, et vous avez évalué une assurance cyber (ou consigné pourquoi vous n'en prenez pas).", "action": "Repérez un fournisseur de réponse aux incidents avant d'en avoir besoin et évaluez une assurance cyber ; consignez votre décision."},
+        {"id": "p3", "poids": 1, "article": "Section 2.3", "question": "Vous savez quels systèmes et quelles informations sont essentiels à vos activités, et quel serait le préjudice s'ils étaient compromis.", "action": "Dressez la liste de vos systèmes et données essentiels et évaluez le préjudice possible (confidentialité, intégrité, disponibilité)."},
+        {"id": "p4", "poids": 3, "article": "BC.6", "question": "Tous les employés reçoivent au moins une fois par année une formation de base : mots de passe, courriels et liens malveillants, logiciels approuvés, usage d'Internet et des médias sociaux.", "action": "Offrez une courte formation annuelle et intégrez-la à l'accueil des nouveaux employés."},
+        {"id": "p5", "poids": 1, "article": "BC.6", "question": "Les employés savent comment signaler un courriel suspect ou un incident, et le font sans crainte de reproches.", "action": "Créez un canal simple de signalement (adresse courriel, bouton dans la messagerie) et remerciez ceux qui signalent."}
+      ]
+    },
+    {
+      "titre": "Appareils et logiciels",
+      "questions": [
+        {"id": "a1", "poids": 3, "article": "BC.2", "question": "Les mises à jour automatiques sont activées sur tous les systèmes d'exploitation, applications et appareils.", "action": "Activez les mises à jour automatiques partout ; à défaut, planifiez une vérification mensuelle des correctifs."},
+        {"id": "a2", "poids": 2, "article": "BC.2", "question": "Les appareils et logiciels qui ne reçoivent plus de mises à jour sont repérés et remplacés, ou mis à jour manuellement selon un calendrier.", "action": "Faites l'inventaire des appareils en fin de vie (anciens Windows, routeurs, NAS) et planifiez leur remplacement."},
+        {"id": "a3", "poids": 3, "article": "BC.3", "question": "Un antimaliciel est installé sur tous les postes et serveurs, avec mises à jour et analyses automatiques.", "action": "Déployez un antimaliciel géré sur tous les appareils et vérifiez qu'il se met à jour seul."},
+        {"id": "a4", "poids": 2, "article": "BC.3", "question": "Le coupe-feu intégré est activé sur tous les appareils.", "action": "Activez le coupe-feu de Windows ou de macOS sur chaque poste et empêchez sa désactivation."},
+        {"id": "a5", "poids": 2, "article": "BC.4", "question": "Les mots de passe par défaut ont été changés sur tous les appareils (routeurs, imprimantes, caméras, objets connectés) et les fonctions inutiles sont désactivées.", "action": "Changez tous les mots de passe par défaut et désactivez les services non utilisés (accès à distance, partages, UPnP)."},
+        {"id": "a6", "poids": 1, "article": "BC.13", "sans_objet_possible": true, "question": "Seuls des supports amovibles (clés USB, disques externes) chiffrés et fournis par l'organisation sont utilisés, ils sont inventoriés et effacés avant d'être jetés.", "action": "Fournissez des clés chiffrées, tenez-en l'inventaire et effacez-les de façon sécuritaire avant élimination."}
+      ]
+    },
+    {
+      "titre": "Identités et accès",
+      "questions": [
+        {"id": "i1", "poids": 3, "article": "BC.5", "question": "L'authentification multifacteur est activée sur les comptes importants : courriel, comptes financiers, administrateurs et direction.", "action": "Activez l'authentification multifacteur, en commençant par le courriel, les banques et les comptes administrateurs."},
+        {"id": "i2", "poids": 2, "article": "BC.5", "question": "Vous avez des règles claires sur les mots de passe (longueur, pas de réutilisation) et encouragez l'usage d'un gestionnaire de mots de passe.", "action": "Adoptez une règle simple (phrases de passe longues, une par compte) et fournissez un gestionnaire de mots de passe."},
+        {"id": "i3", "poids": 3, "article": "BC.12", "question": "Chaque personne a son propre compte, sans comptes partagés, et n'a accès qu'à ce dont elle a besoin pour son travail.", "action": "Supprimez les comptes partagés et revoyez les droits d'accès selon le principe du moindre privilège."},
+        {"id": "i4", "poids": 2, "article": "BC.12", "question": "Les comptes administrateurs servent uniquement aux tâches d'administration, pas au courriel ni à la navigation Web.", "action": "Donnez aux administrateurs un compte normal pour le travail quotidien et un compte distinct pour l'administration."},
+        {"id": "i5", "poids": 2, "article": "BC.12", "question": "Les accès sont retirés sans délai au départ d'un employé ou d'un fournisseur, ou lors d'un changement de poste.", "action": "Ajoutez la désactivation des comptes à votre procédure de départ et revoyez les accès chaque trimestre."}
+      ]
+    },
+    {
+      "titre": "Données et mobilité",
+      "questions": [
+        {"id": "d1", "poids": 3, "article": "BC.7", "question": "Les données essentielles sont sauvegardées régulièrement, de façon chiffrée, dans un emplacement hors site.", "action": "Mettez en place des sauvegardes automatiques, chiffrées et hors site de toutes vos données essentielles."},
+        {"id": "d2", "poids": 3, "article": "BC.7", "question": "Au moins une copie de sauvegarde est conservée hors ligne, inaccessible depuis le réseau, pour résister à un rançongiciel.", "action": "Ajoutez une copie hors ligne ou immuable, déconnectée du réseau, renouvelée régulièrement."},
+        {"id": "d3", "poids": 2, "article": "BC.7", "question": "Vous testez périodiquement la restauration de vos sauvegardes.", "action": "Planifiez un test de restauration au moins deux fois par année et notez le temps nécessaire."},
+        {"id": "d4", "poids": 2, "article": "BC.8", "sans_objet_possible": true, "question": "Vous avez choisi un modèle pour les appareils mobiles (fournis par l'entreprise ou personnels), les données professionnelles y sont séparées et chiffrées, et seules des applications de sources fiables sont installées.", "action": "Documentez votre modèle d'appareils mobiles et utilisez une gestion des appareils pour séparer et chiffrer les données professionnelles."},
+        {"id": "d5", "poids": 1, "article": "BC.8", "question": "Les employés évitent les réseaux Wi-Fi publics non sécurisés ou utilisent un RPV (VPN) lorsqu'ils y sont obligés.", "action": "Fournissez un RPV aux employés mobiles et sensibilisez-les aux risques des Wi-Fi publics."}
+      ]
+    },
+    {
+      "titre": "Réseau, nuage et Web",
+      "questions": [
+        {"id": "r1", "poids": 2, "article": "BC.9", "question": "Un coupe-feu protège la frontière de votre réseau et un filtrage DNS bloque les sites malveillants (par exemple le Bouclier canadien de l'ACEI, gratuit).", "action": "Vérifiez la configuration du coupe-feu de votre routeur et activez un filtrage DNS protecteur."},
+        {"id": "r2", "poids": 3, "article": "BC.9", "question": "Les accès à distance au réseau passent par un RPV avec authentification multifacteur, sans bureau à distance exposé sur Internet.", "action": "Fermez tout accès à distance exposé directement (RDP) et exigez un RPV avec authentification multifacteur."},
+        {"id": "r3", "poids": 2, "article": "BC.9", "question": "Le Wi-Fi des invités est séparé du réseau interne, et le Wi-Fi interne utilise un chiffrement robuste (WPA2-Enterprise ou mieux).", "action": "Créez un réseau invité isolé et passez le Wi-Fi interne au WPA2-Enterprise ou au WPA3."},
+        {"id": "r4", "poids": 2, "article": "BC.9", "question": "Votre courriel est protégé par un filtrage antipourriel et antihameçonnage, et votre domaine utilise DMARC (avec SPF et DKIM).", "action": "Activez le filtrage de votre messagerie et configurez SPF, DKIM et DMARC sur votre domaine."},
+        {"id": "r5", "poids": 2, "article": "BC.9", "sans_objet_possible": true, "question": "Vos terminaux de paiement sont isolés du reste du réseau et respectent la norme PCI DSS.", "action": "Isolez les terminaux de paiement sur un réseau distinct et confirmez la conformité PCI DSS avec votre fournisseur."},
+        {"id": "r6", "poids": 2, "article": "BC.10", "sans_objet_possible": true, "question": "Vos fournisseurs infonuagiques et de TI externalisés ont été évalués (rapport SOC, lieu d'hébergement, avis en cas de bris, destruction des données en fin de contrat), et leurs comptes d'administration sont protégés par l'authentification multifacteur.", "action": "Demandez un rapport SOC à vos fournisseurs, vérifiez où sont hébergées vos données (voir aussi l'art. 17 de la Loi 25) et protégez les comptes d'administration."},
+        {"id": "r7", "poids": 1, "article": "BC.11", "sans_objet_possible": true, "question": "Votre site Web est maintenu à jour (CMS, extensions), utilise HTTPS et tient compte des dix principales vulnérabilités de l'OWASP.", "action": "Mettez à jour votre site et ses extensions, imposez HTTPS et demandez à votre fournisseur de vérifier le Top 10 de l'OWASP."}
+      ]
+    }
+  ]
+}

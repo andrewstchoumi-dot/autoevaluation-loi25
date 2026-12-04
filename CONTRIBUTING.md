@@ -8,7 +8,7 @@ Ouvrez une **issue** (onglet *Issues* → *New issue*) et choisissez le modèle 
 
 ## Modifier une question
 
-Toutes les questions se trouvent dans [`data/questions.json`](data/questions.json). Chaque question a cette forme :
+Les questions se trouvent dans deux fichiers : [`data/questions.json`](data/questions.json) pour la Loi 25 et [`data/controles-cyber.json`](data/controles-cyber.json) pour les contrôles cyber de base. Chaque question a cette forme :
 
 ```json
 {
@@ -25,7 +25,7 @@ Toutes les questions se trouvent dans [`data/questions.json`](data/questions.jso
 |---|---|
 | `id` | Identifiant unique et stable. Ne le changez pas : il sert à retrouver les réponses enregistrées. |
 | `poids` | Importance de 1 à 3. Le 3 est réservé aux obligations dont le manquement expose le plus l'entreprise. |
-| `article` | Référence à la LPRPSP (ou à une autre loi, en le précisant), ou « bonne pratique ». |
+| `article` | Référence à la LPRPSP (ou à une autre loi, en le précisant), au contrôle de base (BC.1 à BC.13), ou « bonne pratique ». |
 | `question` | Une seule obligation par question, en langage simple. |
 | `action` | Une action concrète, qui commence par un verbe. |
 | `sans_objet_possible` | Facultatif. Ajoute la réponse « Sans objet » quand l'obligation ne vise pas toutes les entreprises. |

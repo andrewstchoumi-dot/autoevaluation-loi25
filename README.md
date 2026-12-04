@@ -6,8 +6,9 @@
 |---|---|---|
 | Autoévaluation Loi 25 | Mesurer sa conformité et obtenir ses priorités | `/` |
 | Registre des incidents de confidentialité | Consigner chaque incident comme l'exige l'art. 3.8, avec aide à l'évaluation du risque de préjudice sérieux | `/registre/` |
+| Contrôles cyber de base | Mesurer sa maturité en cybersécurité selon les 13 contrôles de base du Centre canadien pour la cybersécurité | `/cyber/` |
 
-D'autres outils suivront : autoévaluation des contrôles de base en cybersécurité, plan de réponse aux incidents, évaluation des fournisseurs, EFVP guidée.
+D'autres outils suivront : plan de réponse aux incidents, évaluation des fournisseurs, EFVP guidée.
 
 ## Autoévaluation Loi 25
 
@@ -45,6 +46,12 @@ Toute entreprise doit consigner **chaque** incident touchant des renseignements 
 
 Les données restent dans le navigateur. **Exportez une sauvegarde régulièrement** : vider le navigateur effacerait le registre.
 
+## Contrôles cyber de base
+
+Une trentaine de questions fondées sur les *Contrôles de cybersécurité de base pour les petites et moyennes organisations* du Centre canadien pour la cybersécurité (v1.2), qui servent aussi de fondement à la certification CyberSécuritaire Canada. Chaque question renvoie à son contrôle (BC.1 à BC.13). Score par domaine, priorités et rapport PDF, comme pour l'autoévaluation Loi 25.
+
+Outil indépendant, non affilié au Centre canadien pour la cybersécurité. Les questions sont dans [`data/controles-cyber.json`](data/controles-cyber.json).
+
 ## Utiliser les outils
 
 **En ligne :** activez GitHub Pages sur ce dépôt (voir plus bas), puis ouvrez l'adresse fournie.
@@ -75,7 +82,7 @@ Les contributions sont les bienvenues, surtout de la part de professionnels de l
 - [ ] Rapport téléchargeable en PDF
 - [ ] Gabarits liés à chaque écart : politique de confidentialité, registre des incidents, EFVP
 - [ ] Module pour les organismes publics (Loi sur l'accès)
-- [ ] Correspondance avec les contrôles de base du Centre canadien pour la cybersécurité
+- [x] Autoévaluation des contrôles de base du Centre canadien pour la cybersécurité
 
 ## Références
 

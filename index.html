@@ -39,7 +39,7 @@ button:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
 @media(max-width:700px){.topnav .in{flex-direction:column;align-items:stretch;gap:0;padding-top:8px}.tabs{padding-bottom:8px}}
 @media(min-width:900px){.side{top:76px!important;max-height:calc(100vh - 92px);overflow-y:auto;border-radius:16px}}
 </style>
-<nav class="topnav" aria-label="Outils de la trousse"><div class="in"><a class="brand" href="./"><i></i>Trousse conformité Loi 25</a><div class="tabs"><a href="./" aria-current="page">Autoévaluation Loi 25</a><a href="registre/">Registre des incidents</a><span>Contrôles cyber · bientôt</span><span>Réponse aux incidents · bientôt</span></div></div></nav>
+<nav class="topnav" aria-label="Outils de la trousse"><div class="in"><a class="brand" href="./"><i></i>Trousse conformité Loi 25</a><div class="tabs"><a href="./" aria-current="page">Autoévaluation Loi 25</a><a href="registre/">Registre des incidents</a><a href="cyber/">Contrôles cyber de base</a><span>Réponse aux incidents · bientôt</span></div></div></nav>
 
 <style>
 header.band{padding-bottom:12px}
@@ -49,7 +49,7 @@ header p{max-width:68ch;color:var(--mute);margin:12px 0 0;font-size:17px}
 </style>
 <header class="band"><div class="wrap">
   <h1>Votre PME est-elle conforme à la Loi 25&nbsp;?</h1>
-  <p>Une vingtaine de questions sur les obligations de la Loi sur la protection des renseignements personnels dans le secteur privé (LPRPSP). Répondez honnêtement : à la fin, vous obtenez un score, vos écarts les plus importants et un rapport à copier.</p>
+  <p>Une vingtaine de questions sur les obligations de la Loi sur la protection des renseignements personnels dans le secteur privé (LPRPSP). Répondez honnêtement : à la fin, vous obtenez un score, vos écarts les plus importants et un rapport PDF à télécharger.</p>
   <p class="note">Outil d'information, pas un avis juridique. Vos réponses restent dans votre navigateur.</p>
 </div></header>
 
@@ -140,12 +140,13 @@ footer a{color:var(--ink)}
 
 <script>
 {
+const CFG={data:"data/questions.json",key:"loi25-auto",title:"Autoévaluation Loi 25",sub:"Rapport de conformité · LPRPSP (RLRQ, c. P-39.1)",file:"autoevaluation-loi25",txt:"AUTOÉVALUATION LOI 25 (LPRPSP)",foot:"Outil d'information, ne constitue pas un avis juridique. Trousse conformité Loi 25, projet open source."};
 let S=[];
 const O=[["oui","Oui",1],["partiel","En partie",.5],["non","Non",0],["nsp","Je ne sais pas",0],["so","Sans objet",null]];
 let ALL=[];
 let A={};
-try{A=JSON.parse(localStorage.getItem("loi25-auto")||"{}")||{}}catch(e){A={}}
-const save=()=>{try{localStorage.setItem("loi25-auto",JSON.stringify(A))}catch(e){}};
+try{A=JSON.parse(localStorage.getItem(CFG.key)||"{}")||{}}catch(e){A={}}
+const save=()=>{try{localStorage.setItem(CFG.key,JSON.stringify(A))}catch(e){}};
 const $=id=>document.getElementById(id);
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
@@ -177,7 +178,7 @@ $("qs").addEventListener("click",e=>{const b=e.target.closest("button[data-q]");
 function report(){
   const p=calc(ALL),n=ALL.filter(q=>A[q.id]).length,d=new Date();
   const date=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
-  let t=`AUTOÉVALUATION LOI 25 (LPRPSP), ${date}\nQuestions répondues : ${n}/${ALL.length}\nScore global : ${p===null?"–":Math.round(p*100)+" % ("+level(p)[0]+")"}\n\nPar section :\n`;
+  let t=`${CFG.txt}, ${date}\nQuestions répondues : ${n}/${ALL.length}\nScore global : ${p===null?"–":Math.round(p*100)+" % ("+level(p)[0]+")"}\n\nPar section :\n`;
   for(const s of S){const r=calc(s.q);t+=`- ${s.t} : ${r===null?"–":Math.round(r*100)+" %"}\n`}
   const g=gaps();t+=`\nÉcarts à corriger (${g.length}), par ordre de priorité :\n`;
   g.forEach((q,i)=>{t+=`${i+1}. [${q.a}] ${q.x}\n   Réponse : ${O.find(o=>o[0]===A[q.id])[1]}\n   À faire : ${q.r}\n`});
@@ -198,8 +199,8 @@ function pdf(){
   const date=`${String(d.getDate()).padStart(2,"0")}/${String(d.getMonth()+1).padStart(2,"0")}/${d.getFullYear()}`;
   const org=$("org").value.trim();
   fill("ice");doc.rect(0,0,210,50,"F");fill("hot");doc.rect(M,14,4,22,"F");
-  f(22,"bold");col("ink");doc.text("Autoévaluation Loi 25",M+9,23);
-  f(11);col("mute");doc.text("Rapport de conformité · LPRPSP (RLRQ, c. P-39.1)",M+9,30);
+  f(22,"bold");col("ink");doc.text(CFG.title,M+9,23);
+  f(11);col("mute");doc.text(CFG.sub,M+9,30);
   f(10);col("ink");doc.text((org?org+"  ·  ":"")+"Rapport du "+date,M+9,36);
   y=66;
   if(p===null){para("Aucune réponse pour l'instant.",M,W,12,"bold","ink",6)}
@@ -224,9 +225,9 @@ function pdf(){
       const v=A[q.id],t=v?O.find(o=>o[0]===v)[1]:"Sans réponse";f(9,"bold");col(v==="oui"?"ok":v==="partiel"?"mid":v==="so"||!v?"mute":"hot");doc.text(t,M+W,y,{align:"right"});
       f(8);col("mute");doc.text(q.a,M,y+ls.length*4.5);y+=ls.length*4.5+6}
     y+=3}
-  const N=doc.getNumberOfPages();for(let i=1;i<=N;i++){doc.setPage(i);f(8);col("mute");doc.text("Outil d'information, ne constitue pas un avis juridique. Trousse conformité Loi 25, projet open source.",M,290);doc.text(`Page ${i} / ${N}`,M+W,290,{align:"right"})}
+  const N=doc.getNumberOfPages();for(let i=1;i<=N;i++){doc.setPage(i);f(8);col("mute");doc.text(CFG.foot,M,290);doc.text(`Page ${i} / ${N}`,M+W,290,{align:"right"})}
   const dd=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
-  doc.save(`autoevaluation-loi25-${dd}.pdf`);
+  doc.save(`${CFG.file}-${dd}.pdf`);
 }
 $("pdf").addEventListener("click",async()=>{const b=$("pdf");b.disabled=true;b.textContent="Préparation du PDF…";
   try{await lib();pdf();$("msg").style.color="var(--ok)";$("msg").textContent="Rapport PDF téléchargé.";$("out").style.display="none"}
@@ -237,7 +238,7 @@ $("org").addEventListener("input",()=>{try{localStorage.setItem("loi25-org",$("o
 $("reset").addEventListener("click",()=>$("conf").classList.add("on"));
 $("no").addEventListener("click",()=>$("conf").classList.remove("on"));
 $("yes").addEventListener("click",()=>{A={};save();$("conf").classList.remove("on");$("msg").textContent="";$("out").style.display="none";render();window.scrollTo({top:0,behavior:"smooth"})});
-fetch("data/questions.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
+fetch(CFG.data).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
   S=d.sections.map(s=>({t:s.titre,q:s.questions.map(q=>({id:q.id,w:q.poids,a:q.article,x:q.question,r:q.action,na:q.sans_objet_possible}))}));
   build();render();
 }).catch(()=>{$("qs").innerHTML='<div class="q"><h3>Impossible de charger les questions.</h3><div class="ref">Ouvrez cette page par GitHub Pages ou un petit serveur local (par exemple « python3 -m http.server »), pas en double-cliquant sur le fichier.</div></div>'});
