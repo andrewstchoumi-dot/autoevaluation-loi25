@@ -10,8 +10,9 @@
 | Réponse aux incidents | Bâtir son plan d'intervention (PDF à imprimer) et animer des exercices sur table avec compte rendu | `/reponse/` |
 | Évaluation des fournisseurs | Évaluer le risque de chaque fournisseur, préparer les clauses contractuelles et envoyer un questionnaire de sécurité | `/fournisseurs/` |
 | EFVP guidée | Réaliser une évaluation des facteurs relatifs à la vie privée pas à pas, avec registre des risques et rapport PDF | `/efvp/` |
+| Politique IA générative | Générer une politique d'usage de l'IA générative (outils approuvés, niveaux de données, Loi 25) avec attestation à signer | `/ia/` |
 
-Prochain outil prévu : politique d'usage de l'IA générative.
+Les sept outils se répondent : les fournisseurs évalués alimentent l'EFVP et la politique IA, les incidents renvoient au registre, et les autoévaluations pointent vers les outils qui corrigent les écarts.
 
 ## Autoévaluation Loi 25
 
@@ -79,6 +80,14 @@ Une évaluation des facteurs relatifs à la vie privée (LPRPSP, art. 3.3 et 17)
 - L'analyse de l'art. 17 apparaît dès qu'une communication hors Québec est prévue.
 - Les écarts se transforment en un clic en registre de risques (probabilité, gravité, mesure, responsable, niveau résiduel).
 - Le rapport PDF reprend toute l'analyse, l'avis du responsable et la décision.
+
+## Politique d'usage de l'IA générative
+
+Un générateur de politique : approche (outils approuvés seulement, usage avec règles, ou interdiction), liste des outils approuvés avec le niveau de données permis pour chacun (publiques, internes, confidentielles, renseignements personnels), usages permis et interdits, obligations de la Loi 25 (art. 3.3, 8.1, 12, 12.1, 17), processus d'ajout d'un outil et signalement des incidents.
+
+- Les outils d'IA évalués dans l'outil Fournisseurs peuvent être importés.
+- L'aperçu se met à jour à chaque choix.
+- Export en PDF, avec une attestation de lecture à faire signer, ou en texte à coller dans Word ou Google Docs.
 
 ## Utiliser les outils
 

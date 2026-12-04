@@ -1,5 +1,10 @@
 # Historique des versions
 
+## 0.8.0 (2026-12-04)
+
+- Nouvel outil : politique d'usage de l'IA générative (`/ia/`), avec aperçu en direct, import des outils d'IA du registre Fournisseurs, PDF avec attestation et export texte.
+- Barre d'onglets : « Trousse Loi 25 », « Conformité Loi 25 », sept outils.
+
 ## 0.7.0 (2026-12-04)
 
 - Nouvel outil : EFVP guidée (`/efvp/`), en étapes, avec analyse de l'art. 17, volet IA, lien avec le registre des fournisseurs, registre des risques généré à partir des écarts et rapport PDF.

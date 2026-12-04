@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Politique IA générative</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: clair et applicable — une politique qu'un employé lit en cinq minutes et comprend.
+   IDEA: le guide de l'employé : des règles nettes, un tableau « quoi mettre dans quel outil ».
+   PICTURE: l'outil lui-même — choix à gauche, aperçu vivant de la politique en dessous, panneau d'export à droite.
+   COLOUR and TYPE: glace #dff1f7, encre #06222e, rose vif #ff2e7e ; Space Grotesk + Inter (identité de la trousse).
+   LAYOUT: formulaire + panneau collant au-delà de 900px ; aperçu en pleine largeur, comme un document. */
+:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--card:light-dark(#fff,#0c3242);--ink:light-dark(#06222e,#e6f4f9);--mute:light-dark(#3d5a66,#9dbcc8);--line:light-dark(#b9dbe7,#1d4b5c);--hot:#ff2e7e;--ok:light-dark(#0b7a5a,#4fd1a5);--mid:light-dark(#a35f00,#ffb547)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;line-height:1.1;text-wrap:balance;margin:0}
+.band{padding:clamp(20px,3.5vw,48px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--ink);background:transparent;font-weight:500}
+button.pri{background:var(--ink);color:var(--bg);font-weight:600}button:disabled{opacity:.5}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+input,select,textarea{font-size:16px;min-height:44px;padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);width:100%}
+textarea{min-height:72px;resize:vertical}.hide{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.topnav{background:var(--ink);color:var(--bg);position:sticky;top:0;z-index:10}
+.topnav .in{max-width:1240px;margin:0 auto;width:100%;display:flex;align-items:center;gap:16px;min-height:60px;padding:0 max(5vw,16px)}
+.brand{font:600 17px "Space Grotesk",Inter,sans-serif;color:var(--bg);text-decoration:none;white-space:nowrap;display:flex;align-items:center;gap:8px}
+.brand i{width:12px;height:12px;border-radius:3px;background:var(--hot);display:block}
+.tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1}
+.tabs a{flex:none;display:flex;align-items:center;min-height:44px;padding:0 10px;border-radius:999px;font-size:14.5px;font-weight:500;color:var(--bg);text-decoration:none;white-space:nowrap}
+.tabs a:hover{background:color-mix(in srgb,var(--bg) 14%,transparent)}
+.tabs a[aria-current=page]{background:var(--bg);color:var(--ink)}
+@media(max-width:700px){.topnav .in{flex-direction:column;align-items:stretch;gap:0;padding-top:8px}.tabs{padding-bottom:8px}}
+</style>
+<nav class="topnav" aria-label="Outils de la trousse"><div class="in"><a class="brand" href="../"><i></i>Trousse Loi 25</a><div class="tabs"><a href="../">Conformité Loi 25</a><a href="../registre/">Registre des incidents</a><a href="../cyber/">Contrôles cyber</a><a href="../reponse/">Réponse aux incidents</a><a href="../fournisseurs/">Fournisseurs</a><a href="../efvp/">EFVP</a><a href="./" aria-current="page">Politique IA</a></div></div></nav>
+
+<style>
+header.band{padding-bottom:8px}header h1{font-size:clamp(30px,4.6vw,46px)}
+header p{max-width:72ch;color:var(--mute);margin:10px 0 0;font-size:17px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;align-items:start}
+@media(min-width:900px){.grid{grid-template-columns:minmax(0,1fr) 320px}.side{position:sticky;top:76px}}
+fieldset{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:18px;margin:0 0 16px}
+legend{font:600 18px "Space Grotesk",Inter,sans-serif;padding:0 6px}
+.lead{font-size:14px;color:var(--mute);margin:0 0 12px}
+label.f{display:block;margin-bottom:12px;font-weight:500;font-size:15px}label.f>input,label.f>select,label.f>textarea{margin-top:6px;font-weight:400}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}@media(max-width:640px){.g2{grid-template-columns:minmax(0,1fr)}}
+.radios{display:grid;gap:8px}
+.radios label{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border:1px solid var(--line);border-radius:10px;cursor:pointer}
+.radios input{width:20px;min-height:20px;height:20px;flex:none;margin-top:2px}.radios small{display:block;color:var(--mute);font-size:13px}
+.radios label:has(input:checked){border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.checks{display:grid;gap:6px}
+.checks label{display:flex;gap:10px;align-items:flex-start;font-size:15px;padding:6px 0;cursor:pointer}
+.checks input{width:20px;min-height:20px;height:20px;flex:none;margin-top:2px}
+.tool{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1.6fr) minmax(0,1.3fr) 44px;gap:8px;margin-bottom:8px;align-items:start}
+@media(max-width:700px){.tool{grid-template-columns:minmax(0,1fr);padding-bottom:10px;border-bottom:1px solid var(--line)}}
+.tool button{padding:0;border-color:var(--line)}
+.lv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:13px;margin-top:8px}
+.lv div{background:var(--card);padding:8px 10px}.lv b{display:block;font-size:14px}
+@media(max-width:700px){.lv{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.col{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.sub{font-size:14px;color:var(--mute)}.msg{font-size:14px;color:var(--ok);min-height:20px;margin-top:8px}
+.box{display:none;margin-top:10px}.box.on{display:block}.box textarea{font:12.5px/1.4 ui-monospace,monospace;min-height:160px}
+.small{font-size:14px;min-height:40px;padding:6px 12px;border-color:var(--line)}
+</style>
+<header class="band"><div class="wrap">
+  <h1>Politique d'usage de l'IA générative</h1>
+  <p>ChatGPT, Copilot, Gemini, Claude et les assistants intégrés aux logiciels : vos employés les utilisent probablement déjà. Faites vos choix ci-dessous ; la politique s'écrit au fur et à mesure dans l'aperçu, prête à télécharger en PDF avec une attestation à faire signer.</p>
+</div></header>
+
+<main class="band" style="padding-top:12px"><div class="wrap grid">
+<form id="pf" onsubmit="return false" autocomplete="off">
+  <fieldset><legend>Organisation</legend>
+    <div class="g2">
+      <label class="f">Nom de l'organisation<input name="org"></label>
+      <label class="f">Date d'entrée en vigueur<input type="date" name="date"></label>
+      <label class="f">Responsable de la politique (titre)<input name="resp" placeholder="Ex. : directrice des opérations"></label>
+      <label class="f">Personne à joindre pour les questions<input name="contact" placeholder="Nom et courriel"></label>
+    </div>
+  </fieldset>
+
+  <fieldset><legend>Approche</legend>
+    <div class="radios">
+      <label><input type="radio" name="appr" value="liste"><span><b>Seuls les outils approuvés sont permis</b><small>Recommandé. Les employés utilisent uniquement les outils de la liste ci-dessous, avec leurs comptes d'entreprise.</small></span></label>
+      <label><input type="radio" name="appr" value="regles"><span><b>Usage permis avec des règles</b><small>Tout outil est permis pour les données publiques ; les outils approuvés seulement pour les autres données.</small></span></label>
+      <label><input type="radio" name="appr" value="interdit"><span><b>Usage interdit pour le travail</b><small>Aucun outil d'IA générative n'est permis avec les données ou pour les tâches de l'organisation, sauf autorisation écrite.</small></span></label>
+    </div>
+  </fieldset>
+
+  <fieldset id="fs-tools"><legend>Outils approuvés</legend>
+    <p class="lead">Pour chaque outil, indiquez le type de données le plus sensible qu'on peut y entrer. Un outil qui reçoit des renseignements personnels devrait avoir fait l'objet d'une <a href="../efvp/">EFVP</a> et d'une <a href="../fournisseurs/">évaluation du fournisseur</a>.</p>
+    <div class="lv"><div><b>1. Publiques</b>Déjà publiées : site Web, communiqués</div><div><b>2. Internes</b>Non publiques, sans renseignements personnels ni secrets</div><div><b>3. Confidentielles</b>Secrets d'affaires, finances, contrats, code source</div><div><b>4. Renseignements personnels</b>Sur des clients, employés, candidats…</div></div>
+    <div id="tools" style="margin-top:14px"></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="small" id="addt">+ Ajouter un outil</button><button class="small" id="impt">Importer les outils d'IA du registre Fournisseurs</button></div>
+  </fieldset>
+
+  <fieldset><legend>Usages permis</legend><div class="checks" id="ok"></div><label class="f" style="margin-top:8px">Autres usages permis<input name="okAutre"></label></fieldset>
+  <fieldset><legend>Usages interdits</legend><div class="checks" id="no"></div><label class="f" style="margin-top:8px">Autres usages interdits<input name="noAutre"></label></fieldset>
+
+  <fieldset><legend>Options</legend><div class="checks" id="opt"></div></fieldset>
+</form>
+
+<aside class="side"><div class="panel">
+  <h3 style="font-size:19px">Votre politique</h3>
+  <p class="sub" id="stat"></p>
+  <div class="col">
+    <button class="pri" id="pdf">Télécharger la politique (PDF)</button>
+    <button id="txt">Copier en texte (pour Word ou Google Docs)</button>
+    <button class="small" id="reset">Revenir aux choix par défaut</button>
+  </div>
+  <div class="box" id="box"><textarea id="boxt" readonly aria-label="Texte de la politique"></textarea></div>
+  <div class="msg" id="msg" aria-live="polite"></div>
+  <p class="sub" style="margin-top:12px">Le PDF inclut une attestation de lecture à faire signer par chaque employé. Révisez la politique chaque année ou lors de l'ajout d'un outil.</p>
+</div></aside>
+</div></main>
+
+<style>
+.doc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(20px,4vw,56px);max-width:860px;margin:0 auto}
+.doc h2{font-size:clamp(26px,3.6vw,36px);margin-bottom:6px}.doc .meta{color:var(--mute);font-size:14px;margin-bottom:24px}
+.doc h3{font-size:19px;margin:24px 0 8px}.doc p{margin:0 0 10px;max-width:70ch}.doc ul{margin:0 0 10px;padding-left:22px}.doc li{margin-bottom:5px}
+.doc table{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0 12px}.doc th,.doc td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}.doc th{color:var(--mute);font-size:13px}
+.scrollx{overflow-x:auto}
+.ptitle{display:flex;justify-content:space-between;align-items:baseline;gap:12px;max-width:860px;margin:0 auto 12px}
+</style>
+<section class="band" style="padding-top:0"><div class="wrap">
+  <div class="ptitle"><h2 style="font-size:22px">Aperçu</h2><span class="sub">Mis à jour à chaque modification</span></div>
+  <article class="doc" id="doc" aria-live="off"></article>
+</div></section>
+
+<style>footer{font-size:14px;color:var(--mute)}footer p{max-width:78ch;margin:0 0 8px}footer a{color:var(--ink)}</style>
+<footer class="band" style="padding-top:0"><div class="wrap">
+  <p>Références : <a href="https://www.legisquebec.gouv.qc.ca/fr/document/lc/P-39.1">LPRPSP</a>, notamment art. 3.3, 3.5, 8.1, 12, 12.1 et 17. Modèle à adapter à votre organisation ; faites-le réviser au besoin par un conseiller juridique.</p>
+  <p>Outil indépendant, pas un avis juridique. Projet open source : code MIT, contenu CC BY 4.0.</p>
+</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pad=n=>String(n).padStart(2,"0");
+const today=()=>{const d=new Date();return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`};
+const fmt=s=>{if(!s)return "";const [y,m,d]=s.split("-");return `${d}/${m}/${y}`};
+const LV=[["1","Publiques"],["2","Internes"],["3","Confidentielles"],["4","Renseignements personnels"]];
+const OK=[["redac","Rédiger des brouillons de courriels, de textes ou de présentations, à partir d'informations permises"],["resume","Résumer ou reformuler des documents publics ou internes non confidentiels"],["idees","Trouver des idées, structurer une réflexion, préparer une réunion"],["trad","Traduire ou corriger des textes ne contenant ni renseignements personnels ni informations confidentielles"],["code","Expliquer ou générer du code non confidentiel, revu par un humain avant usage"],["form","Apprendre un sujet, se former, poser des questions générales"]];
+const NO=[["rp","Entrer des renseignements personnels sur des clients, des employés ou des candidats dans un outil qui n'est pas approuvé pour ce niveau de données"],["conf","Entrer des informations confidentielles (secrets d'affaires, finances, contrats, code source, mots de passe) dans un outil non approuvé pour ce niveau"],["perso","Utiliser un compte personnel ou gratuit pour des tâches de l'organisation"],["decision","Prendre ou appuyer une décision sur une personne (embauche, crédit, discipline, prix) sans révision par un humain"],["trompe","Créer du contenu trompeur, des imitations de personnes réelles (voix, image, texte) ou de fausses preuves"],["secu","Contourner des mesures de sécurité ou installer des extensions et outils d'IA sans autorisation"],["publier","Publier ou envoyer à l'externe un contenu généré sans l'avoir vérifié"]];
+const OPT=[["transp","Indiquer aux clients lorsqu'un contenu important leur est fourni principalement par l'IA"],["histo","Exiger la désactivation de l'historique ou de l'entraînement sur nos données lorsque l'outil le permet"],["form","Exiger une formation avant d'utiliser les outils d'IA"],["registre","Tenir un registre des cas d'usage d'IA approuvés"]];
+const DEF={org:"",date:today(),resp:"",contact:"",appr:"liste",tools:[{n:"",u:"",l:"2"}],ok:OK.map(x=>x[0]),no:NO.map(x=>x[0]),opt:["histo","form"],okAutre:"",noAutre:""};
+let P;try{P=JSON.parse(localStorage.getItem("politique-ia"))}catch(e){}P=P&&typeof P==="object"?{...DEF,...P}:JSON.parse(JSON.stringify(DEF));
+try{if(!P.org)P.org=localStorage.getItem("loi25-org")||""}catch(e){}
+const save=()=>{try{localStorage.setItem("politique-ia",JSON.stringify(P))}catch(e){}};
+const box=(arr,list,id)=>$(id).innerHTML=list.map(x=>`<label><input type="checkbox" data-arr="${arr}" value="${x[0]}" ${P[arr].includes(x[0])?"checked":""}><span>${x[1]}</span></label>`).join("");
+function tools(){$("tools").innerHTML=P.tools.map((t,i)=>`<div class="tool"><input data-t="${i}" data-k="n" value="${esc(t.n)}" placeholder="Outil (ex. : Copilot, version entreprise)" aria-label="Outil"><input data-t="${i}" data-k="u" value="${esc(t.u)}" placeholder="Usages permis (ex. : rédaction, résumés)" aria-label="Usages permis"><select data-t="${i}" data-k="l" aria-label="Données permises jusqu'au niveau">${LV.map(l=>`<option value="${l[0]}" ${t.l===l[0]?"selected":""}>Jusqu'à : ${l[1].toLowerCase()}</option>`).join("")}</select><button data-del="${i}" aria-label="Retirer cet outil">✕</button></div>`).join("")}
+function fill(){const F=$("pf");for(const el of F.querySelectorAll("input[name]:not([type=radio])"))el.value=P[el.name]||"";for(const r of F.querySelectorAll("input[name=appr]"))r.checked=r.value===P.appr;
+ box("ok",OK,"ok");box("no",NO,"no");box("opt",OPT,"opt");tools();$("fs-tools").style.opacity=P.appr==="interdit"?.55:1}
+
+/* génération : une seule structure pour l'aperçu, le texte et le PDF */
+function build(){const org=P.org||"l'organisation",T=P.tools.filter(t=>t.n.trim()),S=[];const o=k=>P.opt.includes(k);
+ const sec=(h,items)=>S.push({h,items});
+ sec("Objet",[["p",`La présente politique encadre l'utilisation des outils d'intelligence artificielle générative chez ${org}. Elle vise à profiter de ces outils tout en protégeant les renseignements personnels, les informations confidentielles et la réputation de ${org}, et en respectant la Loi sur la protection des renseignements personnels dans le secteur privé (Loi 25).`]]);
+ sec("Portée",[["p",`Elle s'applique à toute personne qui travaille pour ${org} ou en son nom : employés, gestionnaires, stagiaires, contractuels et consultants.`],["p","Elle vise tout outil capable de générer du texte, des images, du son, de la vidéo ou du code : assistants conversationnels, fonctions d'IA intégrées aux logiciels de bureautique, de courriel ou de clavardage, générateurs d'images et extensions de navigateur."]]);
+ sec("Principes",[["ul",["Une personne demeure responsable de tout ce qui est produit avec l'aide de l'IA.","On ne confie à un outil que les données que cette politique permet pour cet outil.","Les résultats de l'IA peuvent être faux, incomplets ou biaisés : ils sont vérifiés avant usage.","En cas de doute, on s'abstient et on demande."]]]);
+ if(P.appr==="interdit")sec("Outils autorisés",[["p",`L'utilisation d'outils d'IA générative pour les tâches ou avec les données de ${org} est interdite, sauf autorisation écrite de ${P.resp||"la personne responsable de la présente politique"}.`]]);
+ else{const it=[["p",P.appr==="liste"?`Seuls les outils ci-dessous sont permis, avec les comptes fournis par ${org}. Tout autre outil doit être approuvé avant usage (section « Ajout d'un nouvel outil »).`:`Tout outil d'IA générative peut être utilisé avec des données publiques. Pour toute autre donnée, seuls les outils ci-dessous sont permis, avec les comptes fournis par ${org}, et seulement jusqu'au niveau indiqué.`]];
+  it.push(T.length?["table",[["Outil","Usages permis","Données permises jusqu'au niveau"],...T.map(t=>[t.n,t.u||"—",LV.find(l=>l[0]===t.l)[1]])]]:["p","Aucun outil n'est approuvé pour le moment."]);sec("Outils autorisés",it)}
+ sec("Données qu'on peut confier à un outil",[["p","Les données sont classées en quatre niveaux. On ne peut entrer dans un outil que des données d'un niveau égal ou inférieur à celui permis pour cet outil."],["table",[["Niveau","Exemples","Règle"],["1. Publiques","Contenu du site Web, communiqués, documentation publique",P.appr==="regles"?"Tout outil":"Outils approuvés"],["2. Internes","Procédures, notes de réunion sans renseignements personnels","Outils approuvés pour le niveau 2 ou plus"],["3. Confidentielles","Secrets d'affaires, données financières, contrats, code source, stratégies","Outils approuvés pour le niveau 3 ou plus, jamais un outil gratuit ou personnel"],["4. Renseignements personnels","Tout renseignement sur un client, un employé, un candidat ou un fournisseur qui permet de l'identifier","Uniquement les outils approuvés pour le niveau 4, ayant fait l'objet d'une EFVP et d'une entente écrite avec le fournisseur"]]],["p","Les mots de passe, clés d'accès et autres secrets techniques ne sont jamais entrés dans un outil d'IA."]]);
+ if(P.appr!=="interdit"){const ok=OK.filter(x=>P.ok.includes(x[0])).map(x=>x[1]);if(P.okAutre)ok.push(P.okAutre);if(ok.length)sec("Usages permis",[["p","Dans le respect des règles sur les données, les usages suivants sont encouragés :"],["ul",ok]])}
+ const no=NO.filter(x=>P.no.includes(x[0])).map(x=>x[1]);if(P.noAutre)no.push(P.noAutre);if(no.length)sec("Usages interdits",[["ul",no]]);
+ sec("Vérification et responsabilité",[["ul",["Vérifier l'exactitude des faits, des chiffres, des références et des citations produits par l'IA.","Relire tout contenu avant de l'envoyer à l'externe ou de le publier.","Ne pas présenter comme vérifiée une information qui ne l'a pas été.",...(o("transp")?["Indiquer aux clients lorsqu'un contenu important leur est fourni principalement par l'IA."]:[])]]]);
+ sec("Sécurité des comptes",[["ul",[`Utiliser uniquement les comptes fournis par ${org}, protégés par l'authentification multifacteur.`,...(o("histo")?["Désactiver l'historique ou l'utilisation de nos données pour entraîner les modèles lorsque l'outil le permet."]:[]),"Ne pas installer d'extension de navigateur ou d'application d'IA sans autorisation."]]]);
+ sec("Protection des renseignements personnels (Loi 25)",[["ul",["Avant d'utiliser un nouvel outil avec des renseignements personnels, une évaluation des facteurs relatifs à la vie privée (EFVP) est réalisée (art. 3.3).","Si l'outil héberge ou traite les renseignements hors du Québec, l'EFVP tient compte du régime juridique applicable, et une entente écrite encadre la communication (art. 17).","Les renseignements personnels déjà détenus ne sont pas réutilisés pour une nouvelle fin, comme alimenter un outil d'IA, sans consentement ou exception prévue par la loi (art. 12).","Toute décision fondée exclusivement sur un traitement automatisé doit être signalée à la personne concernée, qui peut connaître les principaux facteurs et obtenir une révision par un membre du personnel (art. 12.1).","Les fonctions de profilage ou de localisation sont désactivées par défaut (art. 8.1)."]]]);
+ sec("Propriété intellectuelle et confidentialité",[["ul",["Ne pas entrer de documents protégés par une entente de confidentialité avec un client ou un partenaire sans son autorisation.","Vérifier qu'un contenu généré ne reproduit pas l'œuvre d'un tiers avant de l'utiliser commercialement.","Le travail produit avec l'IA dans le cadre de l'emploi appartient à "+org+", selon les règles habituelles."]]]);
+ sec("Ajout d'un nouvel outil",[["p",`Toute demande d'ajout d'un outil est adressée à ${P.resp||"la personne responsable de la présente politique"}. Avant l'approbation :`],["ul",["le fournisseur est évalué : sécurité, lieu d'hébergement, usage de nos données pour l'entraînement, conservation des requêtes ;","une EFVP est réalisée si l'outil recevra des renseignements personnels ;","le niveau de données permis et les usages autorisés sont fixés et ajoutés à la liste des outils approuvés."]],...(o("registre")?[["p","Les cas d'usage approuvés sont consignés dans un registre tenu à jour."]]:[])]);
+ sec("Signalement des incidents",[["p",`Si des renseignements personnels ou des informations confidentielles ont été entrés par erreur dans un outil non approuvé, ou si un outil a produit un résultat préjudiciable, avisez sans délai ${P.contact||"la personne responsable"}. Il peut s'agir d'un incident de confidentialité à évaluer et à inscrire au registre des incidents (Loi 25, art. 3.5 à 3.8). Signaler rapidement permet de limiter les conséquences ; aucune sanction n'est liée à un signalement fait de bonne foi.`]]);
+ if(o("form"))sec("Formation",[["p","Toute personne suit une courte formation sur la présente politique et sur les limites de l'IA avant d'utiliser les outils approuvés, puis une mise à jour chaque année."]]);
+ sec("Non-respect",[["p","Le non-respect de la présente politique peut entraîner le retrait de l'accès aux outils et des mesures disciplinaires proportionnées à la gravité du manquement."]]);
+ sec("Révision et questions",[["p",`La présente politique est révisée au moins une fois par année et lors de l'ajout d'un outil. Responsable : ${P.resp||"à préciser"}. Questions : ${P.contact||"à préciser"}.`]]);
+ const fx=t=>String(t).replace(/\.\./g,".");for(const x of S)x.items=x.items.map(it=>it[0]==="p"?["p",fx(it[1])]:it[0]==="ul"?["ul",it[1].map(fx)]:it);
+ return S}
+function render(){const S=build();
+ $("doc").innerHTML=`<h2>Politique d'usage de l'intelligence artificielle générative</h2><div class="meta">${esc(P.org||"Organisation")} · En vigueur le ${esc(fmt(P.date)||"—")}</div>`+S.map((s,i)=>`<h3>${i+1}. ${esc(s.h)}</h3>`+s.items.map(it=>it[0]==="p"?`<p>${esc(it[1])}</p>`:it[0]==="ul"?`<ul>${it[1].map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:`<div class="scrollx"><table><thead><tr>${it[1][0].map(h=>`<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${it[1].slice(1).map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`).join("")).join("");
+ const T=P.tools.filter(t=>t.n.trim()).length;$("stat").textContent=`${S.length} sections · ${P.appr==="interdit"?"usage interdit":T+" outil"+(T>1?"s":"")+" approuvé"+(T>1?"s":"")}`+(P.org?"":" · nom de l'organisation à préciser")}
+function text(){const S=build();let t=`POLITIQUE D'USAGE DE L'INTELLIGENCE ARTIFICIELLE GÉNÉRATIVE\n${P.org||"Organisation"} — En vigueur le ${fmt(P.date)||"—"}\n`;
+ S.forEach((s,i)=>{t+=`\n${i+1}. ${s.h.toUpperCase()}\n`;for(const it of s.items){if(it[0]==="p")t+=it[1]+"\n";else if(it[0]==="ul")t+=it[1].map(x=>"• "+x).join("\n")+"\n";else t+=it[1].map(r=>r.join(" | ")).join("\n")+"\n"}});
+ return t+`\nATTESTATION\nJ'ai lu la Politique d'usage de l'intelligence artificielle générative de ${P.org||"l'organisation"} et je m'engage à la respecter.\nNom : ____________________   Signature : ____________________   Date : ____________\n`}
+
+const F=$("pf");
+F.addEventListener("input",e=>{const el=e.target;
+ if(el.name==="appr"){P.appr=el.value;$("fs-tools").style.opacity=P.appr==="interdit"?.55:1}
+ else if(el.name)P[el.name]=el.value;
+ else if(el.dataset.arr){const a=P[el.dataset.arr];if(el.checked){if(!a.includes(el.value))a.push(el.value)}else P[el.dataset.arr]=a.filter(x=>x!==el.value)}
+ else if(el.dataset.t!=null)P.tools[+el.dataset.t][el.dataset.k]=el.value;
+ save();render()});
+F.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+ if(b.id==="addt"){P.tools.push({n:"",u:"",l:"2"});save();tools();render();const ins=$("tools").querySelectorAll('[data-k="n"]');ins[ins.length-1]?.focus()}
+ else if(b.dataset.del!=null){P.tools.splice(+b.dataset.del,1);if(!P.tools.length)P.tools.push({n:"",u:"",l:"2"});save();tools();render()}
+ else if(b.id==="impt"){let R=[];try{R=JSON.parse(localStorage.getItem("fournisseurs-registre")||"[]")}catch(err){}const ia=(Array.isArray(R)?R:[]).filter(f=>f.cat==="ia"&&f.nom);
+  if(!ia.length){$("msg").style.color="var(--hot)";$("msg").textContent="Aucun outil d'IA dans le registre Fournisseurs.";return}
+  let n=0;P.tools=P.tools.filter(t=>t.n.trim());for(const f of ia){if(P.tools.some(t=>t.n.toLowerCase()===f.nom.toLowerCase()))continue;const lvl=+f.data>=2?"4":+f.data===1?"2":"1";P.tools.push({n:f.nom,u:f.service||"",l:lvl});n++}
+  if(!P.tools.length)P.tools.push({n:"",u:"",l:"2"});save();tools();render();$("msg").style.color="var(--ok)";$("msg").textContent=n?`${n} outil${n>1?"s":""} importé${n>1?"s":""}. Vérifiez le niveau de données permis : il reprend ce que vous avez déclaré dans l'évaluation.`:"Ces outils sont déjà dans la liste."}});
+$("reset").onclick=()=>{const keep={org:P.org,date:P.date,resp:P.resp,contact:P.contact,tools:P.tools};P={...JSON.parse(JSON.stringify(DEF)),...keep};save();fill();render();$("msg").style.color="var(--ok)";$("msg").textContent="Choix par défaut rétablis (organisation et outils conservés)."};
+$("txt").onclick=async()=>{const t=text();$("boxt").value=t;try{await navigator.clipboard.writeText(t);$("box").classList.remove("on");$("msg").style.color="var(--ok)";$("msg").textContent="Texte copié : collez-le dans Word ou Google Docs."}catch(e){$("box").classList.add("on");$("boxt").select();$("msg").style.color="var(--ok)";$("msg").textContent="Sélectionnez le texte ci-dessous et copiez-le."}};
+
+let LIB=null;
+function lib(){if(window.jspdf)return Promise.resolve();if(LIB)return LIB;LIB=new Promise((ok,ko)=>{const x=document.createElement("script");x.src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js";x.onload=ok;x.onerror=()=>{LIB=null;ko()};document.head.append(x)});return LIB}
+function pdf(){const S=build(),{jsPDF}=window.jspdf,doc=new jsPDF({unit:"mm",format:"a4"}),M=20,W=170,B=276;let y=22;
+ const C={ink:[6,34,46],hot:[255,46,126],mute:[70,98,110],line:[200,226,235],ice:[223,241,247]};
+ const col=c=>doc.setTextColor(...C[c]),fill=c=>doc.setFillColor(...C[c]),f=(s,st)=>{doc.setFont("helvetica",st||"normal");doc.setFontSize(s)},need=h=>{if(y+h>B){doc.addPage();y=22}};
+ const p=(t,o={})=>{const x=o.x??M,w=o.w??W,lh=o.lh??5.2;f(o.sz??10.5,o.st);col(o.c??"ink");for(const l of doc.splitTextToSize(String(t),w)){need(lh);doc.text(l,x,y);y+=lh}};
+ fill("ice");doc.rect(0,0,210,52,"F");fill("hot");doc.rect(M,14,4,28,"F");f(20,"bold");col("ink");doc.text("Politique d'usage de",M+9,23);doc.text("l'intelligence artificielle générative",M+9,31);f(11);col("ink");doc.text(P.org||"Organisation",M+9,38);f(9.5);col("mute");doc.text(`En vigueur le ${fmt(P.date)||"—"}${P.resp?"  ·  Responsable : "+P.resp:""}`,M+9,44);y=66;
+ S.forEach((s,i)=>{need(16);y+=3;f(13,"bold");col("ink");doc.text(`${i+1}. ${s.h}`,M,y);fill("hot");doc.rect(M,y+2,12,0.9,"F");y+=8.5;
+  for(const it of s.items){if(it[0]==="p"){p(it[1]);y+=2}
+   else if(it[0]==="ul"){for(const x of it[1]){f(10.5);const ls=doc.splitTextToSize(x,W-7);need(ls.length*5.2);col("hot");f(10.5,"bold");doc.text("•",M+1,y);f(10.5);col("ink");doc.text(ls,M+7,y);y+=ls.length*5.2+1.2}y+=1.5}
+   else{const rows=it[1],n=rows[0].length,ws=n===3?[W*.26,W*.37,W*.37]:rows[0].map(()=>W/n);rows.forEach((r,ri)=>{f(9.5,ri?"normal":"bold");const cells=r.map((c,ci)=>doc.splitTextToSize(String(c),ws[ci]-3));const h=Math.max(...cells.map(c=>c.length))*4.6+3;need(h+1);
+     if(!ri){fill("ice");doc.rect(M,y-4,W,h,"F")}let x=M;cells.forEach((c,ci)=>{col(ri?"ink":"mute");if(ri&&ci===0)f(9.5,"bold");else f(9.5,ri?"normal":"bold");doc.text(c,x+1.5,y);x+=ws[ci]});doc.setDrawColor(...C.line);doc.line(M,y+h-4,M+W,y+h-4);y+=h});y+=3}}});
+ doc.addPage();y=30;f(16,"bold");col("ink");doc.text("Attestation de lecture",M,y);fill("hot");doc.rect(M,y+2.5,12,0.9,"F");y+=14;
+ p(`J'ai lu et compris la Politique d'usage de l'intelligence artificielle générative de ${P.org||"l'organisation"}, en vigueur le ${fmt(P.date)||"—"}, et je m'engage à la respecter. Je sais à qui m'adresser en cas de question ou d'incident.`,{sz:11,lh:6});y+=14;
+ f(11);col("ink");for(const l of ["Nom","Poste","Signature","Date"]){doc.text(l+" :",M,y);doc.setDrawColor(...C.ink);doc.line(M+28,y+1,M+W,y+1);y+=16}
+ y+=6;p("Conservez une copie signée au dossier de l'employé.",{sz:9,c:"mute"});
+ const N=doc.getNumberOfPages();for(let i=1;i<=N;i++){doc.setPage(i);f(8);col("mute");doc.text(`${P.org||"Organisation"} · Politique d'usage de l'IA générative`,M,289);doc.text(`Page ${i} / ${N}`,M+W,289,{align:"right"})}
+ doc.save(`politique-ia-generative-${today()}.pdf`)}
+$("pdf").onclick=async()=>{const b=$("pdf");b.disabled=true;b.textContent="Préparation du PDF…";try{await lib();pdf();$("msg").style.color="var(--ok)";$("msg").textContent="Politique PDF téléchargée."}catch(e){console.error(e);$("msg").style.color="var(--hot)";$("msg").textContent="Le PDF n'a pas pu être créé : utilisez « Copier en texte »."}finally{b.disabled=false;b.textContent="Télécharger la politique (PDF)"}};
+fill();render();
+}
+</script>
+</body>
+</html>
