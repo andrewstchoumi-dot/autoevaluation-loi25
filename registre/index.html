@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Registre des incidents</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sobre et précis — un registre officiel qu'on peut remettre à la CAI.
+   IDEA: le cahier de bord d'un responsable : chaque ligne est un incident, chaque fiche suit le Règlement.
+   PICTURE: l'outil lui-même — compteurs, puis le registre en tableau, la fiche s'ouvre à la place.
+   COLOUR and TYPE: glace #dff1f7, encre #06222e, rose vif #ff2e7e ; Space Grotesk + Inter (même famille que l'autoévaluation).
+   LAYOUT: une colonne jusqu'à 1240px ; tableau empilé sous 600px ; formulaire en sections numérotées par le Règlement. */
+:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--card:light-dark(#fff,#0c3242);--ink:light-dark(#06222e,#e6f4f9);--mute:light-dark(#3d5a66,#9dbcc8);--line:light-dark(#b9dbe7,#1d4b5c);--hot:#ff2e7e;--ok:light-dark(#0b7a5a,#4fd1a5);--mid:light-dark(#a35f00,#ffb547)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.num{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;line-height:1.1;text-wrap:balance;margin:0}
+.band{padding:clamp(20px,3.5vw,48px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--ink);background:transparent;font-weight:500}
+button.pri{background:var(--ink);color:var(--bg);font-weight:600}button.danger{border-color:var(--hot);color:var(--hot)}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+input,select,textarea{font-size:16px;min-height:44px;padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);width:100%}
+textarea{min-height:96px;resize:vertical}
+.scroll{overflow-x:auto}.hide{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header.band{padding-bottom:8px}
+.crumb{font-size:14px;margin-bottom:10px}.crumb a{color:var(--ink)}
+header h1{font-size:clamp(30px,4.6vw,46px)}
+header p{max-width:70ch;color:var(--mute);margin:10px 0 0;font-size:17px}
+.priv{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:14px;padding:10px 14px;border-radius:10px;background:var(--card);border:1px solid var(--line);max-width:80ch}
+.priv b{white-space:nowrap;flex:none}
+</style>
+<header class="band"><div class="wrap">
+  <div class="crumb hide" id="crumb"><a href="../">← Autoévaluation Loi 25</a></div>
+  <h1>Registre des incidents de confidentialité</h1>
+  <p>Toute entreprise doit consigner chaque incident touchant des renseignements personnels, même sans risque de préjudice sérieux (LPRPSP, art. 3.8). Chaque fiche couvre les huit éléments exigés par le Règlement sur les incidents de confidentialité, et chaque incident doit être conservé cinq ans.</p>
+  <div class="priv"><b>🔒 Local</b><span>Le registre est enregistré uniquement dans ce navigateur. Rien n'est envoyé. <strong>Exportez-le régulièrement</strong> : vider le navigateur l'effacerait. <span id="lastexp"></span></span></div>
+</div></header>
+
+<style>
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.stat{background:var(--card);padding:16px 18px}
+.num{font-size:clamp(28px,4vw,40px)}.stat span{display:block;font-size:14px;color:var(--mute)}
+.stat.alert .num{color:var(--hot)}
+@media(max-width:640px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band" style="padding-block:12px" id="v-list-stats"><div class="wrap stats" id="stats"></div></section>
+
+<style>
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+.bar .grow{flex:1 1 220px}.bar select{width:auto;flex:0 0 auto}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tools button{font-size:14px;min-height:40px;padding:6px 12px;border-color:var(--line)}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;font-weight:600;color:var(--mute)}
+tbody tr{cursor:pointer}tbody tr:hover{background:color-mix(in srgb,var(--line) 35%,transparent)}
+td.n{text-align:right;white-space:nowrap}.nw{white-space:nowrap}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;border:1px solid currentColor;white-space:nowrap}
+.t-hot{color:var(--hot)}.t-ok{color:var(--ok)}.t-mid{color:var(--mid)}.t-mute{color:var(--mute)}
+.empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:32px;text-align:center}
+.empty p{color:var(--mute);margin:8px auto 16px;max-width:52ch}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:14px}
+.panel textarea{font:13px/1.4 ui-monospace,monospace;min-height:140px}
+.msg{font-size:14px;color:var(--ok);min-height:20px;margin-top:8px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 12px;padding-inline-start:9em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:8.5em;margin-inline-start:-9em;color:var(--mute);white-space:normal}.stack td:empty{display:none}.stack tr{border-bottom:1px solid var(--line)}}
+</style>
+<main class="band" style="padding-top:8px" id="v-list"><div class="wrap">
+  <div class="bar">
+    <button class="pri" id="new">+ Nouvel incident</button>
+    <input class="grow" id="q" type="search" placeholder="Rechercher (réf., titre, circonstances…)" aria-label="Rechercher">
+    <select id="fy" aria-label="Année"></select>
+    <select id="fs" aria-label="Statut"><option value="">Tous les statuts</option><option value="ouvert">Ouverts</option><option value="ferme">Fermés</option><option value="incomplet">Incomplets</option></select>
+  </div>
+  <div id="list"></div>
+  <div class="tools">
+    <button id="b-exp">Exporter (sauvegarde)</button>
+    <button id="b-csv">Exporter en CSV</button>
+    <button id="b-imp">Importer une sauvegarde</button>
+    <input type="file" id="file" accept=".json,application/json" class="hide">
+    <button id="b-ex">Charger des exemples</button>
+  </div>
+  <div class="panel hide" id="out">
+    <h3 style="font-size:17px" id="out-t"></h3>
+    <p style="font-size:14px;color:var(--mute);margin:6px 0 10px" id="out-d"></p>
+    <textarea id="out-x" readonly aria-label="Contenu exporté"></textarea>
+    <div class="tools"><button class="pri" id="out-dl" style="border-color:var(--ink)">Télécharger</button><button id="out-cp">Copier</button><button id="out-close">Fermer</button></div>
+  </div>
+  <div class="msg" id="msg" aria-live="polite"></div>
+</div></main>
+
+<style>
+form{max-width:880px}
+.fh{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap;margin-bottom:16px}
+.fh h2{font-size:clamp(24px,3.4vw,32px)}
+fieldset{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:18px;margin:0 0 16px}
+legend{font:600 18px "Space Grotesk",Inter,sans-serif;padding:0 6px}
+.req{font-size:12px;font-weight:500;color:var(--mute);margin-left:6px}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(max-width:600px){.g2{grid-template-columns:minmax(0,1fr)}}
+label.f{display:block;margin-bottom:14px;font-weight:500;font-size:15px}
+label.f>input,label.f>select,label.f>textarea{margin-top:6px;font-weight:400}
+.help{font-size:13px;color:var(--mute);font-weight:400;margin-top:4px}
+.chk{display:flex;gap:8px;align-items:center;font-size:15px;min-height:36px;font-weight:400}
+.chk input{width:20px;min-height:20px;height:20px;flex:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.chips label{display:flex;gap:6px;align-items:center;border:1px solid var(--line);border-radius:999px;padding:6px 12px;min-height:40px;font-weight:400;font-size:14px;cursor:pointer}
+.chips input{width:18px;min-height:18px;height:18px}
+.chips label:has(input:checked){background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.fac{margin-bottom:16px}.fac>b{display:block;font-size:15px;font-weight:600;margin-bottom:2px}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:6px}
+@media(max-width:600px){.seg{grid-template-columns:minmax(0,1fr)}}
+.seg label{border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:14px;cursor:pointer;min-height:44px}
+.seg label b{display:block;font-weight:600}.seg label span{color:var(--mute);font-size:13px}
+.seg label{position:relative}.seg input{position:absolute;left:0;top:0;width:1px;min-height:0;height:1px;padding:0;opacity:0;pointer-events:none}
+.seg label:has(input:checked){border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.seg label:has(input:focus-visible){outline:3px solid var(--hot)}
+.ind{border-radius:10px;padding:12px 14px;margin:4px 0 16px;font-size:15px;border-left:4px solid var(--line);background:color-mix(in srgb,var(--line) 30%,transparent)}
+.ind b{display:block;font-family:"Space Grotesk",Inter,sans-serif;font-size:18px}
+.ind.hot{border-color:var(--hot)}.ind.mid{border-color:var(--mid)}.ind.ok{border-color:var(--ok)}
+.warn{font-size:14px;padding:10px 12px;border-radius:8px;border-left:3px solid var(--hot);background:color-mix(in srgb,var(--hot) 10%,transparent);margin-bottom:14px}
+.miss{font-size:14px;margin:0 0 16px;padding:12px 14px;border-radius:10px;background:var(--card);border:1px solid var(--line)}
+.miss ul{margin:6px 0 0;padding-left:20px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;position:sticky;bottom:0;background:var(--bg);padding:12px 0}
+.confirm{font-size:14px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+</style>
+<section class="band hide" style="padding-top:8px" id="v-form"><div class="wrap">
+<form id="form" novalidate>
+  <div class="fh"><h2 id="f-title">Nouvel incident</h2><span class="tag t-mute" id="f-ref"></span></div>
+  <div class="miss hide" id="f-miss"></div>
+
+  <fieldset><legend>Identification</legend>
+    <label class="f">Titre court<input name="titre" maxlength="120" placeholder="Ex. : Courriel envoyé au mauvais client"></label>
+    <div class="g2">
+      <label class="f">Statut<select name="statut"><option value="ouvert">Ouvert (en traitement)</option><option value="ferme">Fermé</option></select></label>
+      <label class="f">Référence interne<input name="ref" maxlength="40"><div class="help">Générée automatiquement, modifiable.</div></label>
+    </div>
+    <div class="f" style="font-weight:500;font-size:15px">Nature de l'atteinte <span class="help">(art. 3.6)</span>
+      <div class="chips" id="cats"></div></div>
+  </fieldset>
+
+  <fieldset><legend>Faits <span class="req">éléments 1 à 5 du registre</span></legend>
+    <div class="g2">
+      <label class="f">Date (ou début) de l'incident<input type="date" name="dDeb"></label>
+      <label class="f">Fin de la période, s'il y a lieu<input type="date" name="dFin"></label>
+    </div>
+    <label class="chk"><input type="checkbox" name="dApprox"> La date de l'incident est approximative</label>
+    <label class="f" style="margin-top:10px">Date où l'entreprise a pris connaissance de l'incident<input type="date" name="dConn"><div class="help">Point de départ de la conservation de 5 ans.</div></label>
+    <label class="f">Brève description des circonstances<textarea name="circ" placeholder="Que s'est-il passé, comment l'incident a-t-il été découvert ?"></textarea></label>
+    <label class="f">Renseignements personnels visés<textarea name="rp" placeholder="Ex. : nom, adresse courriel, numéro de dossier, montant de facture"></textarea><div class="help">Si impossible à décrire, indiquez pourquoi.</div></label>
+    <div class="g2">
+      <label class="f">Nombre de personnes concernées<input type="number" min="0" name="nb" inputmode="numeric"></label>
+      <label class="chk" style="align-self:center"><input type="checkbox" name="nbApprox"> Nombre approximatif</label>
+    </div>
+  </fieldset>
+
+  <fieldset><legend>Évaluation du risque de préjudice sérieux <span class="req">élément 6 · art. 3.7</span></legend>
+    <div id="facs"></div>
+    <div class="ind" id="ind"><b>Indication</b><span>Choisissez les trois facteurs pour obtenir une indication.</span></div>
+    <label class="chk"><input type="checkbox" name="consulte"> Le responsable de la protection des renseignements personnels a été consulté (art. 3.7)</label>
+    <label class="f" style="margin-top:12px">Conclusion de l'entreprise<select name="decision"><option value="">À déterminer</option><option value="non">Pas de risque de préjudice sérieux</option><option value="oui">Risque de préjudice sérieux</option></select><div class="help">L'indication ci-dessus est une aide. La conclusion revient à l'entreprise.</div></label>
+    <label class="f">Éléments qui justifient la conclusion<textarea name="analyse" placeholder="Ex. : données peu sensibles, destinataire connu qui a confirmé la suppression, aucun usage malveillant probable."></textarea></label>
+  </fieldset>
+
+  <fieldset id="fs-avis"><legend>Avis <span class="req">élément 7 · art. 3.5</span></legend>
+    <div class="warn hide" id="avis-warn">Risque de préjudice sérieux : la CAI et les personnes concernées doivent être avisées <strong>avec diligence</strong>.</div>
+    <p class="help" id="avis-na" style="margin:0 0 10px">À remplir seulement si l'incident présente un risque de préjudice sérieux.</p>
+    <div class="g2">
+      <label class="f">Date de l'avis à la CAI<input type="date" name="avCAI"></label>
+      <label class="f">Date de l'avis aux personnes concernées<input type="date" name="avPers"></label>
+    </div>
+    <label class="chk"><input type="checkbox" name="avPub"> Un avis public a été donné</label>
+    <label class="f" style="margin-top:10px">Motif de l'avis public<input name="avPubMotif" placeholder="Ex. : impossible de joindre individuellement les personnes"></label>
+  </fieldset>
+
+  <fieldset><legend>Mesures <span class="req">élément 8</span></legend>
+    <label class="f">Mesures prises ou prévues pour diminuer les risques de préjudice et éviter de nouveaux incidents<textarea name="mesures" placeholder="Ex. : rappel du courriel, confirmation écrite de suppression, ajout d'une vérification avant l'envoi."></textarea></label>
+  </fieldset>
+
+  <div class="acts">
+    <button type="submit" class="pri">Enregistrer</button>
+    <button type="button" id="f-cancel">Annuler</button>
+    <button type="button" id="f-copy">Copier la fiche</button>
+    <button type="button" class="danger" id="f-del">Supprimer</button>
+    <span class="confirm hide" id="f-conf">Supprimer définitivement ? <button type="button" class="danger" id="f-yes">Oui</button><button type="button" id="f-no">Non</button></span>
+  </div>
+</form>
+</div></section>
+
+<style>
+footer{font-size:14px;color:var(--mute)}footer p{max-width:78ch;margin:0 0 8px}footer a{color:var(--ink)}
+</style>
+<footer class="band" style="padding-top:0"><div class="wrap">
+  <p>Références : <a href="https://www.legisquebec.gouv.qc.ca/fr/document/lc/P-39.1">LPRPSP, art. 3.5 à 3.8</a> · Règlement sur les incidents de confidentialité · <a href="https://www.cai.gouv.qc.ca/">Commission d'accès à l'information</a> (formulaire de déclaration d'incident).</p>
+  <p>Outil d'information, pas un avis juridique. En cas d'incident important, consultez un conseiller juridique. Projet open source : code MIT, contenu CC BY 4.0.</p>
+</div></footer>
+
+<script>
+{
+const KEY="loi25-registre",KEYX="loi25-registre-export";
+const CATS=[["acces","Accès non autorisé"],["util","Utilisation non autorisée"],["comm","Communication non autorisée"],["perte","Perte"],["autre","Autre atteinte à la protection"]];
+const FAC=[
+ ["sens","Sensibilité des renseignements",[["Faible","Coordonnées professionnelles, info déjà publique"],["Moyenne","Coordonnées personnelles, date de naissance, historique d'achats"],["Élevée","Santé, finances, NAS, permis, biométrie, mots de passe"]]],
+ ["cons","Conséquences appréhendées",[["Mineures","Désagrément passager"],["Modérées","Sollicitations, inconvénients, perte de temps"],["Graves","Fraude, vol d'identité, perte financière, atteinte à la réputation"]]],
+ ["prob","Probabilité d'une utilisation préjudiciable",[["Faible","Données chiffrées ou récupérées, destinataire de confiance"],["Moyenne","Destinataire inconnu, sans intention connue"],["Élevée","Acte malveillant, données publiées ou mises en vente"]]]];
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`};
+const fmt=s=>{if(!s)return "";const [y,m,d]=s.split("-");return `${d}/${m}/${y}`};
+const plus5=s=>{if(!s)return "";const [y,m,d]=s.split("-");return `${+y+5}-${m}-${d}`};
+let R=[];try{R=JSON.parse(localStorage.getItem(KEY)||"[]");if(!Array.isArray(R))R=[]}catch(e){R=[]}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(R))}catch(e){say("Enregistrement impossible dans ce navigateur : exportez vos données.",1)}};
+let cur=null,blob=null;
+function say(t,bad){const m=$("msg");m.textContent=t;m.style.color=bad?"var(--hot)":"var(--ok)";clearTimeout(say.t);say.t=setTimeout(()=>m.textContent="",6000)}
+if(/github\.io$/.test(location.hostname))$("crumb").classList.remove("hide");
+
+function missing(r){const m=[];
+ if(!r.rp)m.push("1. Renseignements personnels visés");if(!r.circ)m.push("2. Circonstances");if(!r.dDeb)m.push("3. Date de l'incident");
+ if(!r.dConn)m.push("4. Date de prise de connaissance");if(r.nb===""||r.nb==null)m.push("5. Nombre de personnes");
+ if(!r.decision||!r.analyse)m.push("6. Conclusion et justification du risque");
+ if(r.decision==="oui"&&(!r.avCAI||!r.avPers))m.push("7. Dates des avis (CAI et personnes)");
+ if(r.decision==="oui"&&r.avPub&&!r.avPubMotif)m.push("7. Motif de l'avis public");
+ if(!r.mesures)m.push("8. Mesures prises");return m}
+function indic(r){const v=["sens","cons","prob"].map(k=>+r[k]||0);if(v.includes(0))return null;const s=v[0]+v[1]+v[2];
+ if((v[0]===3&&v[2]>=2)||v.filter(x=>x===3).length>=2||s>=7)return["hot","Risque sérieux probable","Préparez les avis à la CAI et aux personnes concernées, et documentez votre analyse."];
+ if(s<=4)return["ok","Risque sérieux peu probable","Consignez l'incident et votre justification. Aucun avis n'est requis si vous concluez à l'absence de risque sérieux."];
+ return["mid","À analyser attentivement","Le résultat dépend du contexte. Consultez le responsable et documentez votre raisonnement."]}
+function nextRef(y){const p=`INC-${y}-`;const n=R.filter(r=>(r.ref||"").startsWith(p)).map(r=>+r.ref.slice(p.length)||0);return p+String((n.length?Math.max(...n):0)+1).padStart(3,"0")}
+
+function renderStats(){const open=R.filter(r=>r.statut!=="ferme").length,ser=R.filter(r=>r.decision==="oui").length,
+ due=R.filter(r=>r.decision==="oui"&&(!r.avCAI||!r.avPers)).length;
+ $("stats").innerHTML=[[R.length,"Incidents consignés"],[open,"Ouverts"],[ser,"Avec risque de préjudice sérieux"],[due,"Avis à transmettre",due]].map(s=>`<div class="stat${s[2]?" alert":""}"><div class="num">${s[0]}</div><span>${s[1]}</span></div>`).join("");
+ let le="";try{le=localStorage.getItem(KEYX)||""}catch(e){}$("lastexp").textContent=le?`Dernière sauvegarde : ${fmt(le)}.`:R.length?"Aucune sauvegarde exportée pour l'instant.":""}
+function renderYears(){const ys=[...new Set(R.map(r=>(r.dConn||r.dDeb||"").slice(0,4)).filter(Boolean))].sort().reverse(),v=$("fy").value;
+ $("fy").innerHTML=`<option value="">Toutes les années</option>`+ys.map(y=>`<option${y===v?" selected":""}>${y}</option>`).join("")}
+function renderList(){renderStats();renderYears();
+ const q=$("q").value.trim().toLowerCase(),fy=$("fy").value,fs=$("fs").value;
+ const L=R.filter(r=>(!fy||(r.dConn||r.dDeb||"").startsWith(fy))&&(!fs||(fs==="incomplet"?missing(r).length:fs==="ferme"?r.statut==="ferme":r.statut!=="ferme"))&&(!q||[r.ref,r.titre,r.circ,r.rp].join(" ").toLowerCase().includes(q)))
+  .sort((a,b)=>(b.dConn||b.dDeb||"").localeCompare(a.dConn||a.dDeb||""));
+ $("b-ex").textContent=R.some(r=>r.exemple)?"Supprimer les exemples":"Charger des exemples";
+ if(!R.length){$("list").innerHTML=`<div class="empty"><h3 style="font-size:20px">Aucun incident consigné</h3><p>Un courriel envoyé au mauvais destinataire, un ordinateur portable perdu, un accès non autorisé à un dossier : tout incident touchant des renseignements personnels doit être inscrit ici.</p><button class="pri" data-new>+ Consigner un premier incident</button></div>`;return}
+ if(!L.length){$("list").innerHTML=`<div class="empty"><p>Aucun incident ne correspond à ces filtres.</p></div>`;return}
+ $("list").innerHTML=`<div class="scroll"><table class="stack"><thead><tr><th>Réf.</th><th>Incident</th><th>Connu le</th><th>Personnes</th><th>Risque sérieux</th><th>Statut</th><th>Conserver jusqu'au</th></tr></thead><tbody>${L.map(r=>{const m=missing(r).length,d=r.decision;
+  return `<tr data-id="${esc(r.id)}" tabindex="0"><td class="nw">${esc(r.ref)}</td><td>${esc(r.titre||"(sans titre)")}${r.exemple?` <span class="tag t-mute">Exemple</span>`:""}${m?`<br><span class="tag t-mid">${m} élément${m>1?"s":""} manquant${m>1?"s":""}</span>`:""}</td><td class="nw">${fmt(r.dConn)}</td><td class="n">${r.nb===""||r.nb==null?"":(r.nbApprox?"≈ ":"")+esc(r.nb)}</td><td>${d==="oui"?`<span class="tag t-hot">Oui</span>${!r.avCAI||!r.avPers?`<br><span class="tag t-hot">Avis à faire</span>`:""}`:d==="non"?`<span class="tag t-ok">Non</span>`:`<span class="tag t-mute">À déterminer</span>`}</td><td>${r.statut==="ferme"?"Fermé":"Ouvert"}</td><td class="nw">${fmt(plus5(r.dConn))}</td></tr>`}).join("")}</tbody></table></div>`}
+
+$("cats").innerHTML=CATS.map(c=>`<label><input type="checkbox" name="cat" value="${c[0]}"> ${c[1]}</label>`).join("");
+$("facs").innerHTML=FAC.map(f=>`<div class="fac" role="radiogroup" aria-label="${f[1]}"><b>${f[1]}</b><div class="seg">${f[2].map((o,i)=>`<label><input type="radio" name="${f[0]}" value="${i+1}"><b>${o[0]}</b><span>${o[1]}</span></label>`).join("")}</div></div>`).join("");
+
+const F=$("form");
+function readForm(){const fd=new FormData(F),o={};for(const k of ["titre","statut","ref","dDeb","dFin","dConn","circ","rp","nb","decision","analyse","avCAI","avPers","avPubMotif","mesures","sens","cons","prob"])o[k]=(fd.get(k)||"").toString().trim();
+ for(const k of ["dApprox","nbApprox","consulte","avPub"])o[k]=fd.get(k)==="on";o.cat=fd.getAll("cat");return o}
+function fillForm(r){F.reset();for(const [k,v] of Object.entries(r)){const el=F.elements[k];if(!el||k==="cat")continue;
+  if(el instanceof RadioNodeList){for(const x of el)x.checked=x.value===String(v)}else if(el.type==="checkbox")el.checked=!!v;else el.value=v??""}
+ for(const x of F.querySelectorAll('input[name=cat]'))x.checked=(r.cat||[]).includes(x.value)}
+function liveForm(){const r=readForm(),i=indic(r),el=$("ind");
+ el.className="ind"+(i?" "+i[0]:"");el.innerHTML=i?`<b>${i[1]}</b><span>${i[2]}</span>`:`<b>Indication</b><span>Choisissez les trois facteurs pour obtenir une indication.</span>`;
+ const oui=r.decision==="oui";$("avis-warn").classList.toggle("hide",!(oui&&(!r.avCAI||!r.avPers)));$("avis-na").classList.toggle("hide",oui);
+ F.elements.avPubMotif.closest("label").classList.toggle("hide",!r.avPub);
+ const m=cur?missing({...r}):[];$("f-miss").classList.toggle("hide",!m.length);$("f-miss").innerHTML=m.length?`<b>Éléments du registre à compléter</b><ul>${m.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}
+F.addEventListener("input",liveForm);F.addEventListener("change",liveForm);
+
+function show(view){$("v-list").classList.toggle("hide",view!=="list");$("v-list-stats").classList.toggle("hide",view!=="list");$("v-form").classList.toggle("hide",view!=="form");window.scrollTo({top:0})}
+function openForm(id){const r=R.find(x=>x.id===id);$("f-out")?.remove();$("f-conf").classList.add("hide");
+ if(r){cur=id;fillForm(r);$("f-title").textContent=r.titre||"Incident";$("f-ref").textContent=r.ref;$("f-del").classList.remove("hide")}
+ else{cur=null;fillForm({statut:"ouvert",dConn:today(),ref:nextRef(new Date().getFullYear())});$("f-title").textContent="Nouvel incident";$("f-ref").textContent="";$("f-del").classList.add("hide")}
+ liveForm();show("form");F.elements.titre.focus({preventScroll:true})}
+F.addEventListener("submit",e=>{e.preventDefault();const o=readForm();const now=new Date().toISOString();
+ if(!o.ref)o.ref=nextRef((o.dConn||today()).slice(0,4));
+ if(cur){const i=R.findIndex(x=>x.id===cur);R[i]={...R[i],...o,modifie:now}}else R.push({id:"i"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),...o,cree:now,modifie:now});
+ save();show("list");renderList();const m=missing(o).length;say(m?`Incident ${o.ref} enregistré. ${m} élément${m>1?"s":""} du registre reste${m>1?"nt":""} à compléter.`:`Incident ${o.ref} enregistré.`)});
+$("f-cancel").onclick=()=>{show("list");renderList()};
+$("f-del").onclick=()=>$("f-conf").classList.remove("hide");$("f-no").onclick=()=>$("f-conf").classList.add("hide");
+$("f-yes").onclick=()=>{R=R.filter(x=>x.id!==cur);save();show("list");renderList();say("Incident supprimé.")};
+
+function fiche(r){const c=(r.cat||[]).map(k=>(CATS.find(x=>x[0]===k)||[,""])[1]).join(", ");const fl=k=>{const f=FAC.find(x=>x[0]===k);return r[k]?f[2][r[k]-1][0]:"non évalué"};
+ return `FICHE D'INCIDENT DE CONFIDENTIALITÉ — ${r.ref}\n${r.titre||""}\nStatut : ${r.statut==="ferme"?"Fermé":"Ouvert"}${c?"\nNature : "+c:""}\n\n1. Renseignements personnels visés : ${r.rp||"—"}\n2. Circonstances : ${r.circ||"—"}\n3. Date de l'incident : ${fmt(r.dDeb)||"—"}${r.dFin?" au "+fmt(r.dFin):""}${r.dApprox?" (approximative)":""}\n4. Date de prise de connaissance : ${fmt(r.dConn)||"—"}\n5. Personnes concernées : ${r.nb===""?"—":(r.nbApprox?"environ ":"")+r.nb}\n6. Risque de préjudice sérieux : ${r.decision==="oui"?"Oui":r.decision==="non"?"Non":"À déterminer"}\n   Sensibilité : ${fl("sens")} · Conséquences : ${fl("cons")} · Probabilité : ${fl("prob")}\n   Responsable consulté : ${r.consulte?"Oui":"Non"}\n   Justification : ${r.analyse||"—"}\n7. Avis à la CAI : ${fmt(r.avCAI)||"—"} · Avis aux personnes : ${fmt(r.avPers)||"—"} · Avis public : ${r.avPub?"Oui ("+(r.avPubMotif||"motif non précisé")+")":"Non"}\n8. Mesures : ${r.mesures||"—"}\n\nConserver jusqu'au : ${fmt(plus5(r.dConn))||"—"}`}
+async function copy(t,ok){try{await navigator.clipboard.writeText(t);say(ok)}catch(e){if(!$("v-form").classList.contains("hide")){let ta=$("f-out");if(!ta){ta=document.createElement("textarea");ta.id="f-out";ta.readOnly=true;ta.style.cssText="font:13px/1.4 ui-monospace,monospace;min-height:200px;margin-top:8px";F.append(ta)}ta.value=t;ta.focus();ta.select()}else openOut("Copier le texte","Sélectionnez le texte ci-dessous puis copiez-le.",t,null)}}
+$("f-copy").onclick=()=>{const r={...(R.find(x=>x.id===cur)||{}),...readForm()};copy(fiche(r),"Fiche copiée.")};
+
+function openOut(t,d,x,file){$("out-t").textContent=t;$("out-d").textContent=d;$("out-x").value=x;blob=file;$("out-dl").classList.toggle("hide",!file);
+ $("out").classList.remove("hide");$("out").scrollIntoView({block:"nearest"})}
+$("out-close").onclick=()=>$("out").classList.add("hide");
+$("out-cp").onclick=()=>copy($("out-x").value,"Copié.");
+$("out-dl").onclick=()=>{if(!blob)return;try{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([$("out-x").value],{type:blob[1]}));a.download=blob[0];document.body.append(a);a.click();a.remove();
+ if(blob[0].endsWith(".json")){try{localStorage.setItem(KEYX,today())}catch(e){}renderStats()}say("Téléchargement lancé. S'il ne démarre pas, utilisez Copier.")}catch(e){say("Téléchargement bloqué ici : utilisez Copier.",1)}};
+$("b-exp").onclick=()=>{if(!R.length)return say("Le registre est vide.",1);openOut("Sauvegarde du registre (JSON)","Gardez ce fichier en lieu sûr : il permet de restaurer le registre avec « Importer une sauvegarde ».",JSON.stringify({outil:"registre-incidents-loi25",version:1,exporte:today(),incidents:R},null,2),[`registre-incidents-${today()}.json`,"application/json"])};
+$("b-csv").onclick=()=>{if(!R.length)return say("Le registre est vide.",1);const H=["Référence","Titre","Statut","Renseignements visés","Circonstances","Date incident","Fin période","Date approximative","Date de connaissance","Nb personnes","Nb approximatif","Risque sérieux","Justification","Responsable consulté","Avis CAI","Avis personnes","Avis public","Motif avis public","Mesures","Conserver jusqu'au"];
+ const q=v=>`"${String(v??"").replace(/"/g,'""')}"`;const rows=R.map(r=>[r.ref,r.titre,r.statut==="ferme"?"Fermé":"Ouvert",r.rp,r.circ,r.dDeb,r.dFin,r.dApprox?"Oui":"Non",r.dConn,r.nb,r.nbApprox?"Oui":"Non",r.decision==="oui"?"Oui":r.decision==="non"?"Non":"À déterminer",r.analyse,r.consulte?"Oui":"Non",r.avCAI,r.avPers,r.avPub?"Oui":"Non",r.avPubMotif,r.mesures,plus5(r.dConn)].map(q).join(";"));
+ openOut("Registre au format CSV","Pour Excel ou une remise à la CAI sur demande. Séparateur : point-virgule.","﻿"+[H.map(q).join(";"),...rows].join("\n"),[`registre-incidents-${today()}.csv`,"text/csv"])};
+$("b-imp").onclick=()=>$("file").click();
+$("file").onchange=e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{try{const d=JSON.parse(rd.result);const L=Array.isArray(d)?d:d.incidents;if(!Array.isArray(L))throw 0;
+ let n=0;for(const x of L){if(!x||typeof x!=="object"||!x.id)continue;const i=R.findIndex(r=>r.id===x.id);if(i>=0)R[i]=x;else R.push(x);n++}save();renderList();say(`${n} incident${n>1?"s":""} importé${n>1?"s":""}.`)}catch(err){say("Fichier non reconnu : choisissez une sauvegarde exportée par cet outil.",1)}};rd.readAsText(f);e.target.value=""};
+
+const y=new Date().getFullYear();
+const EX=[
+ {titre:"Courriel envoyé au mauvais client",statut:"ferme",cat:["comm"],dDeb:`${y}-03-12`,dConn:`${y}-03-12`,circ:"Une facture a été envoyée par erreur à un autre client portant un nom semblable. Le destinataire nous a avisés le jour même.",rp:"Nom, adresse, numéro de client, montant de la facture",nb:"1",sens:"2",cons:"1",prob:"1",consulte:true,decision:"non",analyse:"Renseignements peu sensibles, destinataire connu qui a confirmé par écrit la suppression du courriel. Aucun usage malveillant probable.",mesures:"Confirmation écrite de suppression ; ajout d'une vérification du destinataire avant l'envoi des factures."},
+ {titre:"Ordinateur portable volé dans une voiture",statut:"ouvert",cat:["perte","acces"],dDeb:`${y}-05-02`,dConn:`${y}-05-03`,circ:"Vol d'un portable d'employé contenant des fichiers RH. Le disque n'était pas chiffré.",rp:"Noms, NAS, coordonnées bancaires pour la paie, dates de naissance",nb:"42",sens:"3",cons:"3",prob:"2",consulte:true,decision:"oui",analyse:"NAS et coordonnées bancaires : sensibilité élevée, risque de vol d'identité et de fraude. Appareil non chiffré entre les mains d'un tiers.",avCAI:`${y}-05-05`,avPers:"",mesures:"Plainte à la police, réinitialisation des accès, chiffrement obligatoire de tous les portables, offre de surveillance du crédit aux employés touchés."}];
+$("b-ex").onclick=()=>{if(R.some(r=>r.exemple)){R=R.filter(r=>!r.exemple);save();renderList();return say("Exemples supprimés.")}
+ for(const e of EX){const o={statut:"ouvert",ref:"",dFin:"",dApprox:false,nbApprox:false,avCAI:"",avPers:"",avPub:false,avPubMotif:"",...e};o.ref=nextRef(y);o.id="ex"+Math.random().toString(36).slice(2,8);o.exemple=true;o.titre=o.titre;R.push(o)}
+ save();renderList();say("Deux incidents fictifs ajoutés, marqués « Exemple ».")};
+
+$("new").onclick=()=>openForm();
+$("list").addEventListener("click",e=>{if(e.target.closest("[data-new]"))return openForm();const tr=e.target.closest("tr[data-id]");if(tr)openForm(tr.dataset.id)});
+$("list").addEventListener("keydown",e=>{const tr=e.target.closest("tr[data-id]");if(tr&&(e.key==="Enter"||e.key===" ")){e.preventDefault();openForm(tr.dataset.id)}});
+for(const id of ["q","fy","fs"])$(id).addEventListener("input",renderList);
+new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document.body,{childList:true,subtree:true});
+renderList();
+}
+</script>
+</body>
+</html>

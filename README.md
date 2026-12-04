@@ -1,6 +1,15 @@
-# Autoévaluation Loi 25
+# Trousse conformité Loi 25
 
-**Un outil gratuit et open source pour aider les PME du Québec à mesurer leur conformité à la Loi 25.**
+**Des outils gratuits et open source pour aider les PME du Québec à se conformer à la Loi 25 et à améliorer leur maturité en cybersécurité.**
+
+| Outil | À quoi il sert | Adresse |
+|---|---|---|
+| Autoévaluation Loi 25 | Mesurer sa conformité et obtenir ses priorités | `/` |
+| Registre des incidents de confidentialité | Consigner chaque incident comme l'exige l'art. 3.8, avec aide à l'évaluation du risque de préjudice sérieux | `/registre/` |
+
+D'autres outils suivront : autoévaluation des contrôles de base en cybersécurité, plan de réponse aux incidents, évaluation des fournisseurs, EFVP guidée.
+
+## Autoévaluation Loi 25
 
 Une vingtaine de questions sur les obligations de la *Loi sur la protection des renseignements personnels dans le secteur privé* (LPRPSP), telle que modifiée par la Loi 25. À la fin, l'outil donne :
 
@@ -12,7 +21,7 @@ Les réponses restent dans le navigateur de la personne. **Aucune donnée n'est 
 
 > ⚠️ Outil d'information. Il ne remplace ni une analyse complète ni un avis juridique.
 
-## Ce qui est couvert
+### Ce qui est couvert
 
 | Section | Exemples d'obligations |
 |---|---|
@@ -24,7 +33,19 @@ Les réponses restent dans le navigateur de la personne. **Aucune donnée n'est 
 
 Les questions et les recommandations se trouvent dans [`data/questions.json`](data/questions.json). On peut les améliorer sans toucher au code.
 
-## Utiliser l'outil
+## Registre des incidents de confidentialité
+
+Toute entreprise doit consigner **chaque** incident touchant des renseignements personnels, même sans risque de préjudice sérieux (LPRPSP, art. 3.8), et conserver chaque inscription cinq ans. Le registre :
+
+- couvre les huit éléments exigés par le Règlement sur les incidents de confidentialité, et signale ceux qui manquent ;
+- guide l'évaluation du risque de préjudice sérieux selon les trois facteurs de l'art. 3.7 (sensibilité, conséquences, probabilité) ;
+- rappelle les avis à transmettre à la CAI et aux personnes concernées ;
+- calcule la date de fin de conservation ;
+- exporte une sauvegarde (JSON) et un fichier CSV pour Excel ou une remise à la CAI.
+
+Les données restent dans le navigateur. **Exportez une sauvegarde régulièrement** : vider le navigateur effacerait le registre.
+
+## Utiliser les outils
 
 **En ligne :** activez GitHub Pages sur ce dépôt (voir plus bas), puis ouvrez l'adresse fournie.
 

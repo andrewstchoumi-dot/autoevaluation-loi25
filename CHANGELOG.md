@@ -1,5 +1,10 @@
 # Historique des versions
 
+## 0.2.0 (2026-12-04)
+
+- Nouvel outil : registre des incidents de confidentialité (`/registre/`), conforme aux huit éléments du Règlement, avec aide à l'évaluation du risque, exports JSON et CSV.
+- Le projet devient une trousse de plusieurs outils.
+
 ## 0.1.0 (2026-12-04)
 
 - Première version publique.
